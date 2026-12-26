@@ -1,0 +1,14 @@
+# AEGIS repository: never track local data, environments or caches
+__pycache__/
+*.pyc
+.venv/
+venv/
+MUJOCO_LOG.TXT
+~$*
+*.bundle
+# raw simulation data lives outside the repository in ../Capstone_local_files (see README, Reproducibility)
+# Cups_Y1106
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

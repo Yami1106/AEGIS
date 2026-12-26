@@ -1,0 +1,7 @@
+{
+ "contradicts": false,
+ "detail": [
+  "complete system: strongest NMPC tracking, V4 +25.8 pp [+15.8, +35.8], conditions with V4 behind: none -> does not contradict",
+  "shared component: strongest NMPC tracking + prior03_w, V4 +18.3 pp [+9.2, +28.3], conditions with V4 behind: none -> does not contradict"
+ ]
+}

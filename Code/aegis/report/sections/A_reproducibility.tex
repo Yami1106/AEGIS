@@ -1,0 +1,30 @@
+\section{Reproducibility}\label{app:repro}
+
+\paragraph{Configurations.} \vfour{}: method \texttt{ours}, \texttt{Code/paper/config.json} settings (\texttt{k\_obs} 2.8827,
+\texttt{wn\_gust} 8.8835, \texttt{gust\_full} 0.0324, \texttt{zeta} 0.8007), \texttt{experiments.V4\_PERT}, handling \texttt{prior03\_w};
+frozen commit a5c377d; manifest \texttt{Plots/benchmark/addendum\_J\_v4\_manifest.json} (SHA-256 b3b18fad\dots). \aegis{}: identical except
+\texttt{"wind\_heading": true} replaced by \texttt{"v4i": \{"wind\_heading\_r": \{"governor\_deg": 60.0\}\}}; manifest
+\texttt{Plots/benchmark/V4G\_manifest.json} (ed16b669\dots). With the governor off, the hook reproduces \vfour{} bit for bit.
+
+\paragraph{Environment.} Flights: Python 3.14.6, MuJoCo 3.16.0 (archive interpreter). AdaptiveQuadBench d4c2738 with RotorPy 07e6e2c; MPC and
+L1-MPC in WSL with acados.
+
+\paragraph{Registered protocols and hashes.} \texttt{Code/paper/PREREGISTRATION.md} (Addendum K registered 84b4b77; Addendum J 75d167f and
+J-A1 84b4b77). Job-list SHA-256: K core 13f8694f\dots{} (14,120 jobs), K9 e652f00c\dots{} (1,600), J 65a80475\dots{} (15,600).
+
+\paragraph{Reproducing the principal claims.}
+\begin{itemize}
+\item K flights: \texttt{Code/paper/addk\_run.py --launch}, then \texttt{--launch --whgov} for \aegis{} (without \texttt{--launch} it
+only checks interpreter, job-list hash and manifests); analysis: \texttt{Code/paper/addk\_analysis.py}
+(refuses unless all validity gates pass) $\rightarrow$ \texttt{Plots/envelope/addendum\_K\_analysis.md}.
+\item J flights: \texttt{Code/paper/addj\_run.py run --launch}; analysis: \texttt{Code/paper/addj\_analysis.py test}.
+\item AdaptiveQuadBench: \texttt{Code/paper/aqb\_eval.py \{cells,when2fail,delay,report\} --seed 2026}.
+\item Heading replication: \texttt{Code/paper/v4i\_hrep.py}.
+\item Manifest, descriptive data and figures: \texttt{Code/aegis/results\_manifest.py}, \texttt{k\_descriptive.py}, \texttt{figures.py},
+\texttt{diagrams.py}.
+\end{itemize}
+Raw flight files (about 215,000 \texttt{.npz} files) are kept outside the repository; the analysis scripts read them by their registered
+paths. Every number in this report is traceable to \texttt{Plots/AEGIS/AEGIS\_results\_manifest.md} and
+\texttt{Plots/AEGIS/AEGIS\_claims\_vs\_evidence.md}.
+
+% Cups_Y1106

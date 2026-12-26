@@ -1,0 +1,204 @@
+{
+ "rates": {
+  "L1 (tuned)": {
+   "p10": 0.175,
+   "p01": 0.055,
+   "effect": 0.12,
+   "exact_power": [
+    0.9999999999999996,
+    0.9999540781770702
+   ]
+  },
+  "NMPC + DOB (tuned) + prior03_w": {
+   "p10": 0.165,
+   "p01": 0.095,
+   "effect": 0.07,
+   "exact_power": [
+    0.9998027643444795,
+    0.8285205344662004
+   ]
+  },
+  "NMPC + DOB (tuned)": {
+   "p10": 0.215,
+   "p01": 0.075,
+   "effect": 0.14,
+   "exact_power": [
+    0.9999999907698891,
+    0.9877051071158737
+   ]
+  },
+  "INDI (tuned)": {
+   "p10": 0.26,
+   "p01": 0.075,
+   "effect": 0.185,
+   "exact_power": [
+    0.9999999999999766,
+    0.9996675297393602
+   ]
+  },
+  "INDI (tuned) + prior03_w": {
+   "p10": 0.25,
+   "p01": 0.07,
+   "effect": 0.18,
+   "exact_power": [
+    0.9999999999999714,
+    0.9996648240116766
+   ]
+  },
+  "L1 (tuned) + prior03_w": {
+   "p10": 0.155,
+   "p01": 0.075,
+   "effect": 0.08,
+   "exact_power": [
+    0.9972068377027139,
+    0.7150769244853777
+   ]
+  },
+  "Neural-Fly (tuned)": {
+   "p10": 0.265,
+   "p01": 0.06,
+   "effect": 0.20500000000000002,
+   "exact_power": [
+    0.9999999999999997,
+    0.999992320031825
+   ]
+  },
+  "Neural-Fly (tuned) + prior03_w": {
+   "p10": 0.285,
+   "p01": 0.06,
+   "effect": 0.22499999999999998,
+   "exact_power": [
+    0.9999999999999997,
+    0.9999992961392543
+   ]
+  },
+  "PID + I (tuned)": {
+   "p10": 0.3,
+   "p01": 0.025,
+   "effect": 0.27499999999999997,
+   "exact_power": [
+    0.9999999999999997,
+    0.9999999999999983
+   ]
+  },
+  "PID + I (tuned) + prior03_w": {
+   "p10": 0.28,
+   "p01": 0.025,
+   "effect": 0.255,
+   "exact_power": [
+    1.0000000000000002,
+    0.9999999999999203
+   ]
+  }
+ },
+ "F1": {
+  "development effects": {
+   "hk_a": 1.0,
+   "hk_b": 1.0,
+   "both": 1.0,
+   "any": 1.0
+  },
+  "half the development effects": {
+   "hk_a": 1.0,
+   "hk_b": 0.8655,
+   "both": 0.8655,
+   "any": 1.0
+  }
+ },
+ "S1": {
+  "development effects": {
+   "per": {
+    "NMPC + DOB (tuned)": 1.0,
+    "INDI (tuned)": 1.0,
+    "INDI (tuned) + prior03_w": 1.0,
+    "L1 (tuned) + prior03_w": 0.998,
+    "Neural-Fly (tuned)": 1.0,
+    "Neural-Fly (tuned) + prior03_w": 1.0,
+    "PID + I (tuned)": 1.0,
+    "PID + I (tuned) + prior03_w": 1.0
+   },
+   "all": 0.998,
+   "any": 1.0
+  },
+  "half the development effects": {
+   "per": {
+    "NMPC + DOB (tuned)": 0.99,
+    "INDI (tuned)": 1.0,
+    "INDI (tuned) + prior03_w": 1.0,
+    "L1 (tuned) + prior03_w": 0.799,
+    "Neural-Fly (tuned)": 1.0,
+    "Neural-Fly (tuned) + prior03_w": 1.0,
+    "PID + I (tuned)": 1.0,
+    "PID + I (tuned) + prior03_w": 1.0
+   },
+   "all": 0.795,
+   "any": 1.0
+  }
+ },
+ "C": {
+  "L1 (tuned)": {
+   "c1": 1.0,
+   "c2": 1.0,
+   "c3_completion": 1.0,
+   "c3_exceedance": 0.99,
+   "claim": 0.99
+  },
+  "NMPC + DOB (tuned) + prior03_w": {
+   "c1": 1.0,
+   "c2": 1.0,
+   "c3_completion": 1.0,
+   "c3_exceedance": 0.995,
+   "claim": 0.995
+  }
+ },
+ "NI_zero": {
+  "L1 (tuned)": {
+   "completion": [
+    0.9952146611280633,
+    0.01098667696380806
+   ],
+   "exceedance": [
+    0.9936077952388032,
+    0.011236664374387369
+   ]
+  },
+  "NMPC + DOB (tuned) + prior03_w": {
+   "completion": [
+    0.9995268635049517,
+    0.009494815172056545
+   ],
+   "exceedance": [
+    0.9822982450279878,
+    0.012304019216861166
+   ]
+  }
+ },
+ "F2": {
+  "replication effect (+6.0 pp; 97 : 10 per 1440)": {
+   "independent": 1.0,
+   "dependent": 1.0
+  },
+  "half the replication effect": {
+   "independent": 1.0,
+   "dependent": 0.9935
+  },
+  "first-test gusts-x2 effect (+3.3 pp; 9 : 5 per 120)": {
+   "independent": 0.973,
+   "dependent": 0.7885
+  },
+  "half the first-test effect": {
+   "independent": 0.5555,
+   "dependent": 0.284
+  }
+ },
+ "K9_NI_zero": {
+  "completion": [
+   0.9995181790153241,
+   0.9607995529880915
+  ],
+  "exceedance": [
+   0.9835149755426178,
+   0.8247958493472369
+  ]
+ }
+}

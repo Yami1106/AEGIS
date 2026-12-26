@@ -1,0 +1,63 @@
+\section{System Modelling}\label{sec:model}
+
+\subsection{Robot}
+The robot (\figref{fig:geometry}) is a 1.05\,kg quadrotor body (diagonal inertia $\diag(1.797, 1.797, 3.454)\times10^{-3}$\,kg\,m$^2$)
+carrying a four-joint arm: an arm-yaw joint $q_1$ about the body $z$ axis (link 0.05\,m, 0.12\,kg), a shoulder $q_2$ and an elbow $q_3$ about
+the body $y$ axis (links 0.16\,m / 0.15\,kg and 0.14\,m / 0.10\,kg) and a wrist $q_4$ with a gripper (0.10\,kg). The robot mass without
+parcel is $M_r = 1.52$\,kg. Four rotors sit at $(\pm0.1, \pm0.1)$\,m, each limited to $[0, 10]$\,N, with yaw-drag coefficient
+$c_\tau = 0.016$\,m, so the largest yaw moment is $2\cdot10\cdot0.016 = 0.32$\,N\,m. Each joint has armature 0.005\,kg\,m$^2$. Joint
+servos produce at most 3\,N\,m at rest, falling linearly to zero at 10\,rad/s, with dry friction 0.04\,N\,m and viscous friction
+0.02\,N\,m\,s/rad.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig02_aerial_manipulator_geometry}
+\caption{Simulation model and geometry (model view, no experimental data). Left: MuJoCo render in the carrying pose for a 0.3\,kg
+parcel (arm angle $\phi_{\max}(0.3)=0.72$\,rad, wrist $+0.6$\,rad; the parcel box is drawn for illustration). Right: side view to scale,
+with the 6\,cm CoM offset that the payload-aware reach maintains.}
+\label{fig:geometry}
+\end{figure}
+
+\subsection{Dynamics}
+Let $\{W\}$ be the world frame ($z$ up) and $\{B\}$ the body frame, with $R\in SO(3)$ mapping body to world coordinates and $\bm\Omega$
+the body angular velocity. Let $\bm x$ denote the position of the CoM of the whole system (body, arm and parcel) and
+$m = M_r + m_p$ its mass. Because the arm forces are internal, the translational dynamics of the CoM are
+\begin{equation}
+m\ddot{\bm x} = f R\bm e_3 - m g\bm e_3 + \bm F_{\mathrm{w}},\label{eq:trans}
+\end{equation}
+with total thrust $f$, gravity $g$, $\bm e_3 = (0,0,1)^\top$ and the aerodynamic force $\bm F_{\mathrm w}$. For the rotational
+dynamics about the CoM, with composite inertia $J_c(\bm q, m_p)$ and arm angular momentum $\bm h$ about the CoM,
+\begin{equation}
+J_c\dot{\bm\Omega} + \bm\Omega\times J_c\bm\Omega = \bm M - \bm r_c\times f\bm e_3 - \dot{\bm h} - \bm\Omega\times\bm h + \bm\tau_{\mathrm w},
+\label{eq:rot}
+\end{equation}
+where $\bm M$ is the rotor moment about the body origin, $\bm r_c = R^\top(\bm x - \bm x_b)$ the CoM offset from the body origin
+$\bm x_b$ in $\{B\}$ (the thrust acts at the body, so about the CoM it produces $-\bm r_c\times f\bm e_3$, which the controller cancels in
+\eqref{eq:moment}), and $\bm\tau_{\mathrm w}$ the wind moment about the CoM.
+The arm obeys the standard manipulator equations $M_a(\bm q)\ddot{\bm q} + C(\bm q,\dot{\bm q})\dot{\bm q} + \bm g(\bm q; m_p) =
+\bm\tau_s$ with base coupling, all integrated by MuJoCo 3.16 \citep{todorov2012mujoco} at 500\,Hz.
+
+\subsection{Payload, grasp and parcel model}
+At $t = 5.0$\,s the gripper closes and the parcel is attached to the hand as a rigid point mass at the end effector (an \emph{attached-mass}
+model). There is no contact or friction model of the grasp, which is why delivery uses a payload acceleration threshold (0.5\,g sustained
+for 50\,ms, from the hand's acceleration, sampled every 10\,ms) as a surrogate for retention. Missions last 20\,s: take-off and approach,
+grasp at 5\,s, then transport along either a straight line or a 10-leg three-dimensional zigzag at a mean speed of 0.75\,m/s.
+
+\subsection{Actuator and sensor imperfections}
+Every flight draws its own plant errors, never known to the controller: rotor first-order lag 35\,ms ($\pm15$\,\%), thrust error
+$\pm5$\,\%, yaw-drag error $\pm10$\,\%, link masses $\pm5$\,\%, body mass $\pm1$\,\%, and a joint-torque reading off by a common
+$\sim$10\,\% plus 2\,\% per joint, 0.01\,N\,m offset and 0.03\,N\,m noise. The controller flies on an estimate that is 10\,ms old: a
+Kalman filter for position and velocity from motion capture (100\,Hz), IMU attitude (0.5$^\circ$ white noise plus 0.3$^\circ$ bias), gyro
+and filtered encoders.
+
+\subsection{Wind and disturbances}
+The wind velocity $\bm w$ follows a first-order Ornstein--Uhlenbeck process per axis, $\bm w_{k+1} = a\bm w_k + \bm\sigma\sqrt{1-a^2}\,
+\bm\xi_k$ with $a = e^{-\Delta t/1.5\,\mathrm s}$, $\bm\sigma = (1, 1, 0.3)$\,m/s and white $\bm\xi_k$, scaled by the gust level $L$. The
+measured horizontal RMS is 1.38\,m/s per unit level ($L = 1.5, 2, 2.5, 3$ give 2.07, 2.76, 3.45, 4.14\,m/s). The air-relative velocity
+$\bm v_a = \dot{\bm x}_b - \bm w$ produces the force $\bm F_{\mathrm w} = -m\,\diag(0.3,0.3,0.1)\bm v_a - \tfrac12\rho C\!A\,\lVert\bm
+v_a\rVert\bm v_a$ ($\rho = 1.2$\,kg/m$^3$, $C\!A = 0.02$\,m$^2$), applied at the body only; the arm and parcel carry no aerodynamic load
+in the model, so the wind moment about the CoM arises from the CoM offset. Disturbance conditions add a constant (0.10\,N\,m) or
+oscillating (0.10\,N\,m at 0.5--3\,Hz) external torque, $\pm10$\,\% motor errors, an off-centre parcel, a 2\,m/s steady crosswind or
+headwind, doubled sensor noise, or an added 20\,ms actuation latency.
+
+% Cups_Y1106

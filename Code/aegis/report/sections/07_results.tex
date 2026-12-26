@@ -1,0 +1,145 @@
+\section{Independent Transportation Results}\label{sec:results}
+
+All numbers in this section come from the registered Addendum K analysis on reserved seeds 24000--24799 (800 seed clusters) or from
+descriptive summaries of the same flight files through the frozen loader; descriptive quantities are marked as such.
+
+\subsection{Delivery: AEGIS against ten tuned configurations}
+\tabref{tab:kmain} and \figref{fig:kbars} summarize the primary set. \aegis{} delivered 1201 of 1600 missions (75.1\,\%). Against the
+strongest complete-system competitor, tuned L1 (886), the paired difference was $+19.7$\pp{} [$+17.3$, $+22.1$] (Holm-adjusted clustered
+McNemar $p = 1.2\times10^{-41}$). Against tuned NMPC+DOB with our shared mass handling (998), it was $+12.7$\pp{} [$+10.4$, $+15.1$]
+($p = 4.1\times10^{-24}$). Against the other eight configurations (800 missions each), the gains were $+15.5$ to $+32.8$\pp{}, every
+lower bound at least $+12.2$\pp{} (Holm over eight, largest adjusted $p = 4.3\times10^{-17}$). All comparisons met the claim rule
+(\figref{fig:forest}).
+
+\begin{table}[t]
+\centering\small
+\caption{Addendum K primary set (0.2--0.4\,kg, gusts $\times1.5$--$\times3$). Delivered: registered analysis. Completed, threshold exceeded,
+tracking and energy: descriptive, same flights. RMSE: median over own completed missions / failure-inclusive median (cm).}
+\label{tab:kmain}
+\begin{tabular}{lrrrrrr}
+\toprule
+Configuration & $n$ & Delivered & Completed & Exceeded & RMSE (cm) & Energy \\
+\midrule
+\textbf{\aegis{}} & 1600 & \textbf{1201} (75.1\,\%) & 1441 & 240 & 16.1 / 16.8 & 800 \\
+\vfour{} (\aegis{} w/o governor) & 1600 & 1104 (69.0\,\%) & 1353 & 249 & 15.9 / 17.1 & 798 \\
+NMPC+DOB (tuned) + shared & 1600 & 998 (62.4\,\%) & 1250 & 252 & 27.3 / 30.5 & 790 \\
+L1 (tuned) & 1600 & 886 (55.4\,\%) & 1151 & 265 & 21.1 / 24.8 & 796 \\
+L1 (tuned) + shared & 800 & 482 (60.2\,\%) & 595 & 113 & 21.0 / 24.3 & 792 \\
+NMPC+DOB (tuned) & 800 & 452 (56.5\,\%) & 610 & 158 & 28.1 / 32.0 & 796 \\
+INDI (tuned) + shared & 800 & 443 (55.4\,\%) & 504 & 61 & 22.1 / 30.1 & 789 \\
+INDI (tuned) & 800 & 415 (51.9\,\%) & 488 & 73 & 23.4 / 31.5 & 795 \\
+Neural-Fly (tuned) + shared & 800 & 416 (52.0\,\%) & 532 & 116 & 22.1 / 27.9 & 793 \\
+Neural-Fly (tuned) & 800 & 370 (46.2\,\%) & 496 & 126 & 23.7 / 31.0 & 797 \\
+PID+I (tuned) + shared & 800 & 374 (46.8\,\%) & 503 & 129 & 29.6 / 38.3 & 791 \\
+PID+I (tuned) & 800 & 344 (43.0\,\%) & 483 & 139 & 30.0 / 40.4 & 798 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{fig05_aegis_vs_competitors}
+\caption{Delivered fraction on the independent K missions with 95\,\% Wilson intervals (independent evidence).}
+\label{fig:kbars}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{fig07_paired_effect_sizes}
+\caption{Paired delivery differences with seed-cluster 95\,\% CIs and their correction families. Solid: Addendum K (0.2--0.4\,kg, strong
+gusts). Dashed: Addendum J (broader transport, \vfour{}), where superiority over NMPC with shared mass handling is \emph{not} established.}
+\label{fig:forest}
+\end{figure}
+
+\subsection{AEGIS against canonical V4: the effect of gradual heading recovery}
+On identical missions, \aegis{} delivered 1201 and \vfour{} 1104: $+6.1$\pp{} [$+4.8$, $+7.4$], clustered McNemar
+$p = 2.1\times10^{-18}$, with 109 missions delivered only by \aegis{} and 12 only by \vfour{} (\figref{fig:aegisv4}). The gain was positive
+in every stratum: $+1.8$, $+6.2$, $+7.0$ and $+9.2$\pp{} at gust levels $\times1.5$--$\times3$, and $+3.1$ to $+9.1$\pp{} across masses, every
+stratum CI above zero. Completion rose by $+5.5$\pp{} [$+4.3$, $+6.8$], threshold exceedances changed by $-0.6$\pp{} [$-1.8$, $+0.8$], and
+the median paired tracking difference on jointly completed missions was 0.00\,cm. No regression flag was raised and the K9.5 rule
+passed: \aegis{} is the recommended configuration. Heading-loss episodes were not logged in K; the mechanism evidence remains the
+development replication (\secref{sec:heading}). \figref{fig:example} shows a representative K mission chosen by a fixed rule.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{fig06_aegis_vs_canonical_v4}
+\caption{\aegis{} vs \vfour{} on identical independent missions, by gust level and parcel mass.}
+\label{fig:aegisv4}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{fig04_representative_flight}
+\caption{Representative independent K mission (seed 24481, line, 0.3\,kg, gusts $\times2.5$): \vfour{} departs the corridor near the end
+of the path and exceeds the payload threshold; \aegis{} delivers. Selected as the lowest seed where \vfour{} fails and \aegis{} delivers.}
+\label{fig:example}
+\end{figure}
+
+\subsection{Shared-component comparisons}
+Without the governor, \vfour{} beat complete-system L1 by $+13.6$\pp{} [$+11.3$, $+16.0$] (HK-A, Holm $p = 2.7\times10^{-25}$) and the
+other eight configurations by $+8.8$ to $+26.0$\pp{}. Within K, \vfour{} also beat NMPC+DOB with shared mass handling ($+6.6$\pp{} [$+4.5$, $+8.8$], Holm $p = 2.2\times10^{-9}$), so in the
+registered envelope the advantage is not explained by the shared mission layer alone. On development data this comparison had \emph{not}
+been established ($+7.0$\pp{} [$-5.3$, $+19.3$] with 30 clusters). Giving each competitor our mass handling helped NMPC and INDI and
+hardly affected the others (\figref{fig:shared}); \secref{sec:broader} reports the broader J result, where superiority over NMPC with shared
+mass handling was not established.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{fig11_complete_vs_shared}
+\caption{Complete-system vs shared-component configurations. Left: K delivery rates (descriptive). Right: registered J HJ3 effect of
+the shared mass handling per competitor.}
+\label{fig:shared}
+\end{figure}
+
+\subsection{Delivery across mass and wind}
+Against L1, the advantage of \vfour{} grew with mass: $-0.3$\pp{} [$-5.6$, $+5.0$] at 0.2\,kg (no advantage), $+7.2$ at 0.25, $+14.1$ at 0.3,
+$+21.2$ at 0.35 and $+25.9$\pp{} [$+20.6$, $+31.2$] at 0.4\,kg. Across gust levels it was $+11.5$, $+15.0$, $+15.8$ and $+12.2$\pp{}: no
+monotone growth with wind is claimed (\figref{fig:reliability}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.49\linewidth]{fig08_reliability_vs_wind}\hfill
+\includegraphics[width=0.49\linewidth]{fig09_reliability_vs_mass}
+\caption{Delivery reliability vs RMS gust speed (left; points observed, lines logistic fits within the tested range, ticks the registered
+90\,\% thresholds) and vs parcel mass (right). Independent K data.}
+\label{fig:reliability}
+\end{figure}
+
+\subsection{Tracking, completion and payload protection}
+The registered tracking claim C held against both primary comparators: on jointly completed missions the median paired RMSE difference
+(competitor minus \vfour{}) was $+4.9$\,cm [$+4.6$, $+5.2$] against L1 (1102 missions, 676 clusters) and $+10.8$\,cm [$+10.3$, $+11.2$]
+against NMPC+shared (1180, 697), with the failure-ranked sign test favouring \vfour{} 1263/139 and 1346/77; completion was higher
+($+12.6$ and $+6.4$\pp{}) and threshold exceedances were within the 5\pp{} margin ($-1.0$ [$-3.2$, $+1.2$] and $-0.2$ [$-2.2$, $+1.9$]).
+\figref{fig:tracking} and \figref{fig:completion} show all configurations descriptively.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{fig12_tracking}
+\caption{Tracking error on K (left, descriptive medians) and the registered paired RMSE differences of claim C (right).}
+\label{fig:tracking}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{fig13_completion_exceedance}
+\caption{Completion and payload-acceleration threshold exceedances on K (descriptive). Exceedance is a 0.5\,g/50\,ms threshold, not an
+observed loss of the parcel.}
+\label{fig:completion}
+\end{figure}
+
+\subsection{Energy and computation time}
+Median energy proxies of completed missions differed by less than 2\,\% across configurations (790--800\,N$^{1.5}$\,s;
+\figref{fig:energy}). The median per-call controller time of the Python implementation was 0.47\,ms for \aegis{} and 0.54\,ms for
+\vfour{} (the governor adds a few arithmetic operations; the difference reflects machine load during the two batches), against
+0.44\,ms for L1 and 0.89\,ms for NMPC+shared, whose 99th percentile reached 5\,ms (\figref{fig:time}). These are relative measurements on a
+loaded laptop, not embedded timings.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.49\linewidth]{fig18_energy}\hfill
+\includegraphics[width=0.49\linewidth]{fig19_computation_time}
+\caption{Energy proxy (left) and controller computation time (right), descriptive, K flights.}
+\label{fig:energy}\label{fig:time}
+\end{figure}
+
+% Cups_Y1106

@@ -1,0 +1,130 @@
+{
+ "interpreter": {
+  "python": "3.14.6",
+  "mujoco": "3.16.0",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "exe": "C:\\Users\\Yami\\.venvs\\aerial-contact\\Scripts\\python.exe"
+ },
+ "manifests": {
+  "canonical": "b3b18fad30e97e09e28d764969399edccd6b934e2bc5b72f8d1140e8a89176cb",
+  "v4g": "ed16b6697f74845ddf2b50ac774440e9db84983b3e9f40ee29e0a0719ef7d7d1",
+  "sanity": [
+   {
+    "check": "disabled (replica, no governor) vs stored canonical V4",
+    "flight": "ours_V4_m300_w2_line_0.3kg_seed350.npz",
+    "identical": true
+   },
+   {
+    "check": "disabled (replica, no governor) vs stored canonical V4",
+    "flight": "ours_V4_m400_w3_zigzag_0.4kg_seed350.npz",
+    "identical": true
+   },
+   {
+    "check": "enabled (60 deg governor) vs archived replication wh_gov",
+    "flight": "ours_whgov_nominal_w2_line_0.3kg_seed360.npz",
+    "identical": true
+   },
+   {
+    "check": "enabled (60 deg governor) vs archived replication wh_gov",
+    "flight": "ours_whgov_nominal_w2_zigzag_0.4kg_seed361.npz",
+    "identical": true
+   }
+  ],
+  "logging_check": [
+   {
+    "flight": "ours_V4_m300_w2_line_0.3kg_seed350.npz",
+    "stored_with_v4p_log": true,
+    "reflown_without": true,
+    "identical": {
+     "log": true,
+     "floor_t": true,
+     "blew_up": true,
+     "fmax": true,
+     "handling": true
+    },
+    "all_identical": true,
+    "energy_only_in_logged_run": true
+   },
+   {
+    "flight": "ours_V4_m400_w3_zigzag_0.4kg_seed350.npz",
+    "stored_with_v4p_log": true,
+    "reflown_without": true,
+    "identical": {
+     "log": true,
+     "floor_t": true,
+     "blew_up": true,
+     "fmax": true,
+     "handling": true
+    },
+    "all_identical": true,
+    "energy_only_in_logged_run": true
+   }
+  ]
+ },
+ "job_lists": {
+  "k_core": "13f8694fb9eb417d37df395825b823ea671e942b50f1053854589766df601708",
+  "k_parts": {
+   "addk/S-dist": {
+    "n": 720,
+    "sha256": "8e01b91d4cad8db854e83333468c91e929a17cea48163eccc9abea41b562571f"
+   },
+   "addk/S-x1": {
+    "n": 2200,
+    "sha256": "745fc99eaa66ab718cc50911e10c09a9f5fe746d37d27f2d0a22564d5bbfcb73"
+   },
+   "addk/primary": {
+    "n": 11200,
+    "sha256": "79eb3b87f30a9a747fc4b2c2a685f4252286a464f591d04286d6ace7414abe8b"
+   }
+  },
+  "k9": "e652f00c6c8a4983acdafb80903d13bc47ccbbaa70036f7394b57e87c4d842cd",
+  "j": "65a8047528ef08022af19a4a616912ed9796d6f4e1dd91502b511dd75665ab05",
+  "j_parts": {
+   "core": {
+    "sha256": "9b285456f169d9f7221f41921debd00cb5ef42fe6dff8fcd44a9a9be856eb549",
+    "n": 8800
+   },
+   "subsets": {
+    "sha256": "680d0bfee564357e169ea84a323d230a2575fdcf7c263f6b48cb03db134606cc",
+    "n": 3600
+   },
+   "grasp": {
+    "sha256": "95ca78bef52d4ea60d95fe2c593ab215c3a630fd6c8ba6db6dffca83ccce9f86",
+    "n": 3200
+   }
+  }
+ },
+ "settings": {
+  "Plots/envelope/specialised_tuning.json (K3)": "9518502da6830ac96b82f3b4d7fba42d4745e26b70f370d671f36c9c63a80071",
+  "Plots/benchmark/damping_factorial_setting.json (J2)": "e2ea43e442d7d64391adfac9900d7ba58da20c173611d823d2b39ea4c322927f",
+  "canonical_json_k3": "8720b75ed7950bee939d1e7eb61c19f333bc6b77d77d88e5f2513271d998b431",
+  "nmpc_track_setting": "f40800a2b9b766700ee25510c15f421c6010124f9828a2814f9524c89f0a6c70",
+  "config_json": "5b0b613c865454db7dc4bf31a569cd81b49584193d7e4ed5122425cda6dc7560",
+  "training": "d096be0262a2fd1488464bd0c536c310b4fc36ff98ae7873ffdb0519dd835a3a"
+ },
+ "seeds": {
+  "K": "24000-24799",
+  "J": "1600-1619",
+  "grasp": "4000-4009",
+  "aqb": 2026,
+  "npz_scanned": 215094,
+  "distinct_flown": 360,
+  "aqb_flown": [
+   7,
+   42
+  ]
+ },
+ "design_checks": {
+  "k": [
+   "seeds",
+   "job_list_sha256",
+   "whgov_job_list_sha256",
+   "jobs",
+   "streams",
+   "instrumented"
+  ],
+  "j_ok": true
+ },
+ "all_passed": true
+}

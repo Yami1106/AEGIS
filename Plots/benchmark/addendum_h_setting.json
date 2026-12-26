@@ -1,0 +1,61 @@
+{
+ "tdo_k": null,
+ "rows": {
+  "+ki4+task": {
+   "delivered": 290,
+   "agile": 20,
+   "loaded": 18,
+   "track": 4.0184471900726955,
+   "aqb": -2.04497894412847
+  },
+  "+ki4+task+tdo5": {
+   "delivered": 278,
+   "agile": 20,
+   "loaded": 18,
+   "track": 2.092424497273001,
+   "aqb": -2.5004741040079845
+  },
+  "+ki4+task+tdo10": {
+   "delivered": 284,
+   "agile": 20,
+   "loaded": 20,
+   "track": 1.8821731347075739,
+   "aqb": -2.6332811733841353
+  },
+  "+ki4+task+tdo20": {
+   "delivered": 261,
+   "agile": 20,
+   "loaded": 19,
+   "track": 1.8107930234967498,
+   "aqb": -2.72384802249314
+  },
+  "+ki4+task+tdo40": {
+   "delivered": 226,
+   "agile": 20,
+   "loaded": 19,
+   "track": 1.773681374524796,
+   "aqb": -2.7841793087482607
+  },
+  "+ki4+task+tdo0.5": {
+   "delivered": 281,
+   "agile": 20,
+   "loaded": 19,
+   "track": 3.449320129989448,
+   "aqb": -2.1322858393592017
+  },
+  "+ki4+task+tdo1": {
+   "delivered": 274,
+   "agile": 20,
+   "loaded": 20,
+   "track": 3.0398651894695,
+   "aqb": -2.2021247090505023
+  },
+  "+ki4+task+tdo2": {
+   "delivered": 275,
+   "agile": 20,
+   "loaded": 20,
+   "track": 2.543694276534046,
+   "aqb": -2.31319673313524
+  }
+ }
+}

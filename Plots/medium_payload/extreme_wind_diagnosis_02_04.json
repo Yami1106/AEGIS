@@ -1,0 +1,792 @@
+{
+ "n": 50,
+ "reproduced_bitwise": 50,
+ "delivered": 26,
+ "per_mass": {
+  "0.2": [
+   6,
+   10
+  ],
+  "0.25": [
+   6,
+   10
+  ],
+  "0.3": [
+   5,
+   10
+  ],
+  "0.35": [
+   4,
+   10
+  ],
+  "0.4": [
+   5,
+   10
+  ]
+ },
+ "failures": 24,
+ "groups": {
+  "heading lost, yaw feasible": 9,
+  "unclear": 5,
+  "acceleration cap": 7,
+  "yaw authority exceeded": 3
+ },
+ "verdicts": {
+  "recoverable: heading lost with feasible yaw demand": 9,
+  "recoverable / unclear: translation_horizontal": 1,
+  "limiter-bound: acceleration cap holding the command (design trade)": 7,
+  "recoverable / unclear: pickup_transient": 2,
+  "authority: wind yaw moment above the available yaw room": 3,
+  "recoverable / unclear: unresolved": 1,
+  "recoverable / unclear: body_rotation": 1
+ },
+ "mechanisms": {
+  "heading_loss": 12,
+  "translation_horizontal": 1,
+  "limiter_saturated_translation": 5,
+  "pickup_transient": 2,
+  "arm_induced": 2,
+  "unresolved": 1,
+  "body_rotation": 1
+ },
+ "recoverable_share": [
+  0.375,
+  0.5833333333333334
+ ],
+ "records": [
+  {
+   "mass": 0.2,
+   "traj": "line",
+   "seed": 330,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.2,
+   "traj": "line",
+   "seed": 331,
+   "delivered": false,
+   "completed": false,
+   "t1": 18.549999237060547,
+   "mechanism": "heading_loss",
+   "symptom": "crash; peak dominated by arm_relative; carrying",
+   "window": {
+    "rp_infeasible": 0.0,
+    "yaw_room_med": 0.113545798130779,
+    "wind_yaw_over_room": 0.46,
+    "wind_yaw_over_max": 0.0,
+    "wind_yaw_p90": 0.1682809315936222,
+    "yaw_clip": 0.866,
+    "heading_err_max": 85.3692662746906,
+    "cap_active": 1.0,
+    "misalign_med": 31.286656542349448,
+    "Fh_xy_med": 3.714463650694472
+   },
+   "verdict": "recoverable: heading lost with feasible yaw demand"
+  },
+  {
+   "mass": 0.2,
+   "traj": "line",
+   "seed": 332,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.2,
+   "traj": "line",
+   "seed": 333,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.2,
+   "traj": "line",
+   "seed": 334,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.25,
+   "traj": "line",
+   "seed": 330,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.25,
+   "traj": "line",
+   "seed": 331,
+   "delivered": false,
+   "completed": false,
+   "t1": 18.649999618530273,
+   "mechanism": "heading_loss",
+   "symptom": "crash; peak dominated by body_rotation; carrying",
+   "window": {
+    "rp_infeasible": 0.0,
+    "yaw_room_med": 0.13369084575437443,
+    "wind_yaw_over_room": 0.25,
+    "wind_yaw_over_max": 0.0,
+    "wind_yaw_p90": 0.15423418180346662,
+    "yaw_clip": 0.678,
+    "heading_err_max": 97.32489233575821,
+    "cap_active": 1.0,
+    "misalign_med": 19.87739489691019,
+    "Fh_xy_med": 3.8881683465573653
+   },
+   "verdict": "recoverable: heading lost with feasible yaw demand"
+  },
+  {
+   "mass": 0.25,
+   "traj": "line",
+   "seed": 332,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.25,
+   "traj": "line",
+   "seed": 333,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.25,
+   "traj": "line",
+   "seed": 334,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.3,
+   "traj": "line",
+   "seed": 330,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.3,
+   "traj": "line",
+   "seed": 331,
+   "delivered": false,
+   "completed": true,
+   "t1": 7.96999979019165,
+   "mechanism": "translation_horizontal",
+   "symptom": "exceedance; peak dominated by translation; carrying",
+   "window": {
+    "rp_infeasible": 0.0,
+    "yaw_room_med": 0.11628629690952007,
+    "wind_yaw_over_room": 0.242,
+    "wind_yaw_over_max": 0.0,
+    "wind_yaw_p90": 0.07165123478356268,
+    "yaw_clip": 0.132,
+    "heading_err_max": 34.24329418663411,
+    "cap_active": 0.318,
+    "misalign_med": 87.56487601190517,
+    "Fh_xy_med": 1.3585192099738568
+   },
+   "verdict": "recoverable / unclear: translation_horizontal"
+  },
+  {
+   "mass": 0.3,
+   "traj": "line",
+   "seed": 332,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.3,
+   "traj": "line",
+   "seed": 333,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.3,
+   "traj": "line",
+   "seed": 334,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.35,
+   "traj": "line",
+   "seed": 330,
+   "delivered": false,
+   "completed": false,
+   "t1": 12.039999961853027,
+   "mechanism": "limiter_saturated_translation",
+   "symptom": "crash; peak dominated by translation; carrying",
+   "window": {
+    "rp_infeasible": 0.0,
+    "yaw_room_med": 0.16776315888694482,
+    "wind_yaw_over_room": 0.0,
+    "wind_yaw_over_max": 0.0,
+    "wind_yaw_p90": 0.0714956736384538,
+    "yaw_clip": 0.436,
+    "heading_err_max": 45.189476857526664,
+    "cap_active": 0.836,
+    "misalign_med": 11.83390258495385,
+    "Fh_xy_med": 4.463668896599593
+   },
+   "verdict": "limiter-bound: acceleration cap holding the command (design trade)"
+  },
+  {
+   "mass": 0.35,
+   "traj": "line",
+   "seed": 331,
+   "delivered": false,
+   "completed": true,
+   "t1": 5.369999885559082,
+   "mechanism": "pickup_transient",
+   "symptom": "exceedance; peak dominated by translation; grasp 5.0-5.5 s",
+   "window": {
+    "rp_infeasible": 0.0,
+    "yaw_room_med": 0.20367109172705855,
+    "wind_yaw_over_room": 0.0,
+    "wind_yaw_over_max": 0.0,
+    "wind_yaw_p90": 0.03919663542446423,
+    "yaw_clip": 0.002,
+    "heading_err_max": 51.00286647642901,
+    "cap_active": 0.33,
+    "misalign_med": 69.40285345415225,
+    "Fh_xy_med": 1.5460516533284672
+   },
+   "verdict": "recoverable / unclear: pickup_transient"
+  },
+  {
+   "mass": 0.35,
+   "traj": "line",
+   "seed": 332,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.35,
+   "traj": "line",
+   "seed": 333,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.35,
+   "traj": "line",
+   "seed": 334,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.4,
+   "traj": "line",
+   "seed": 330,
+   "delivered": false,
+   "completed": false,
+   "t1": 12.039999961853027,
+   "mechanism": "limiter_saturated_translation",
+   "symptom": "crash; peak dominated by arm_relative; carrying",
+   "window": {
+    "rp_infeasible": 0.0,
+    "yaw_room_med": 0.17961085926175713,
+    "wind_yaw_over_room": 0.002,
+    "wind_yaw_over_max": 0.0,
+    "wind_yaw_p90": 0.08410265066133099,
+    "yaw_clip": 0.518,
+    "heading_err_max": 48.58004013050528,
+    "cap_active": 0.834,
+    "misalign_med": 13.862030783188196,
+    "Fh_xy_med": 4.580336467446822
+   },
+   "verdict": "limiter-bound: acceleration cap holding the command (design trade)"
+  },
+  {
+   "mass": 0.4,
+   "traj": "line",
+   "seed": 331,
+   "delivered": false,
+   "completed": true,
+   "t1": 5.369999885559082,
+   "mechanism": "pickup_transient",
+   "symptom": "exceedance; peak dominated by arm_relative; grasp 5.0-5.5 s",
+   "window": {
+    "rp_infeasible": 0.0,
+    "yaw_room_med": 0.20367109172705855,
+    "wind_yaw_over_room": 0.0,
+    "wind_yaw_over_max": 0.0,
+    "wind_yaw_p90": 0.03919663542446423,
+    "yaw_clip": 0.004,
+    "heading_err_max": 50.9911325818149,
+    "cap_active": 0.346,
+    "misalign_med": 69.40285345415225,
+    "Fh_xy_med": 1.553500564042157
+   },
+   "verdict": "recoverable / unclear: pickup_transient"
+  },
+  {
+   "mass": 0.4,
+   "traj": "line",
+   "seed": 332,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.4,
+   "traj": "line",
+   "seed": 333,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.4,
+   "traj": "line",
+   "seed": 334,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.2,
+   "traj": "zigzag",
+   "seed": 330,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.2,
+   "traj": "zigzag",
+   "seed": 331,
+   "delivered": false,
+   "completed": false,
+   "t1": 12.260000228881836,
+   "mechanism": "limiter_saturated_translation",
+   "symptom": "crash; peak dominated by arm_relative; carrying",
+   "window": {
+    "rp_infeasible": 0.0,
+    "yaw_room_med": 0.11531266515198751,
+    "wind_yaw_over_room": 0.264,
+    "wind_yaw_over_max": 0.0,
+    "wind_yaw_p90": 0.12711843475595544,
+    "yaw_clip": 0.512,
+    "heading_err_max": 37.903169163339335,
+    "cap_active": 0.982,
+    "misalign_med": 69.8059081762764,
+    "Fh_xy_med": 2.861346842863367
+   },
+   "verdict": "limiter-bound: acceleration cap holding the command (design trade)"
+  },
+  {
+   "mass": 0.2,
+   "traj": "zigzag",
+   "seed": 332,
+   "delivered": false,
+   "completed": false,
+   "t1": 7.889999866485596,
+   "mechanism": "heading_loss",
+   "symptom": "exceedance; peak dominated by arm_relative; carrying",
+   "window": {
+    "rp_infeasible": 0.0,
+    "yaw_room_med": 0.09874461942136963,
+    "wind_yaw_over_room": 0.712,
+    "wind_yaw_over_max": 0.0,
+    "wind_yaw_p90": 0.22105833502964609,
+    "yaw_clip": 0.9,
+    "heading_err_max": 85.8950633461249,
+    "cap_active": 0.746,
+    "misalign_med": 83.68217482498092,
+    "Fh_xy_med": 3.2078570369346875
+   },
+   "verdict": "authority: wind yaw moment above the available yaw room"
+  },
+  {
+   "mass": 0.2,
+   "traj": "zigzag",
+   "seed": 333,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.2,
+   "traj": "zigzag",
+   "seed": 334,
+   "delivered": false,
+   "completed": false,
+   "t1": 14.180000305175781,
+   "mechanism": "arm_induced",
+   "symptom": "crash; peak dominated by arm_relative; carrying",
+   "window": {
+    "rp_infeasible": 0.0,
+    "yaw_room_med": 0.14647758292736182,
+    "wind_yaw_over_room": 0.076,
+    "wind_yaw_over_max": 0.0,
+    "wind_yaw_p90": 0.11972943631264843,
+    "yaw_clip": 0.0,
+    "heading_err_max": 15.667972593763519,
+    "cap_active": 1.0,
+    "misalign_med": 42.10146143218047,
+    "Fh_xy_med": 3.1383285424537517
+   },
+   "verdict": "limiter-bound: acceleration cap holding the command (design trade)"
+  },
+  {
+   "mass": 0.25,
+   "traj": "zigzag",
+   "seed": 330,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.25,
+   "traj": "zigzag",
+   "seed": 331,
+   "delivered": false,
+   "completed": false,
+   "t1": 12.329999923706055,
+   "mechanism": "limiter_saturated_translation",
+   "symptom": "crash; peak dominated by translation; carrying",
+   "window": {
+    "rp_infeasible": 0.0,
+    "yaw_room_med": 0.1216431692997334,
+    "wind_yaw_over_room": 0.25,
+    "wind_yaw_over_max": 0.0,
+    "wind_yaw_p90": 0.13248618740325074,
+    "yaw_clip": 0.644,
+    "heading_err_max": 36.14324336544523,
+    "cap_active": 1.0,
+    "misalign_med": 76.76626403291992,
+    "Fh_xy_med": 2.9845135546868686
+   },
+   "verdict": "limiter-bound: acceleration cap holding the command (design trade)"
+  },
+  {
+   "mass": 0.25,
+   "traj": "zigzag",
+   "seed": 332,
+   "delivered": false,
+   "completed": false,
+   "t1": 7.849999904632568,
+   "mechanism": "heading_loss",
+   "symptom": "exceedance; peak dominated by translation; carrying",
+   "window": {
+    "rp_infeasible": 0.0,
+    "yaw_room_med": 0.10696265576804617,
+    "wind_yaw_over_room": 0.78,
+    "wind_yaw_over_max": 0.0,
+    "wind_yaw_p90": 0.2243393207273251,
+    "yaw_clip": 0.938,
+    "heading_err_max": 98.4526618400024,
+    "cap_active": 0.708,
+    "misalign_med": 75.76892745072936,
+    "Fh_xy_med": 3.3884545252108866
+   },
+   "verdict": "authority: wind yaw moment above the available yaw room"
+  },
+  {
+   "mass": 0.25,
+   "traj": "zigzag",
+   "seed": 333,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.25,
+   "traj": "zigzag",
+   "seed": 334,
+   "delivered": false,
+   "completed": false,
+   "t1": 14.180000305175781,
+   "mechanism": "arm_induced",
+   "symptom": "crash; peak dominated by arm_relative; carrying",
+   "window": {
+    "rp_infeasible": 0.0,
+    "yaw_room_med": 0.15512964987162564,
+    "wind_yaw_over_room": 0.168,
+    "wind_yaw_over_max": 0.0,
+    "wind_yaw_p90": 0.1342290154734751,
+    "yaw_clip": 0.0,
+    "heading_err_max": 16.835993351791554,
+    "cap_active": 1.0,
+    "misalign_med": 47.546924579906644,
+    "Fh_xy_med": 3.2152000788247475
+   },
+   "verdict": "limiter-bound: acceleration cap holding the command (design trade)"
+  },
+  {
+   "mass": 0.3,
+   "traj": "zigzag",
+   "seed": 330,
+   "delivered": false,
+   "completed": true,
+   "t1": 5.760000228881836,
+   "mechanism": "heading_loss",
+   "symptom": "exceedance; peak dominated by body_rotation; reach / weighing 5.5-7 s",
+   "window": {
+    "rp_infeasible": 0.0,
+    "yaw_room_med": 0.14118427594907884,
+    "wind_yaw_over_room": 0.538,
+    "wind_yaw_over_max": 0.0,
+    "wind_yaw_p90": 0.17536013916179619,
+    "yaw_clip": 0.496,
+    "heading_err_max": 65.94222783581648,
+    "cap_active": 0.0,
+    "misalign_med": 112.56602175996224,
+    "Fh_xy_med": 2.4313994603841644
+   },
+   "verdict": "authority: wind yaw moment above the available yaw room"
+  },
+  {
+   "mass": 0.3,
+   "traj": "zigzag",
+   "seed": 331,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.3,
+   "traj": "zigzag",
+   "seed": 332,
+   "delivered": false,
+   "completed": true,
+   "t1": 7.739999771118164,
+   "mechanism": "heading_loss",
+   "symptom": "exceedance; peak dominated by translation; carrying",
+   "window": {
+    "rp_infeasible": 0.0,
+    "yaw_room_med": 0.10892825813773366,
+    "wind_yaw_over_room": 0.408,
+    "wind_yaw_over_max": 0.0,
+    "wind_yaw_p90": 0.14070223914063024,
+    "yaw_clip": 0.298,
+    "heading_err_max": 97.05522375366687,
+    "cap_active": 0.964,
+    "misalign_med": 69.59937175079625,
+    "Fh_xy_med": 2.9709161414211804
+   },
+   "verdict": "recoverable: heading lost with feasible yaw demand"
+  },
+  {
+   "mass": 0.3,
+   "traj": "zigzag",
+   "seed": 333,
+   "delivered": false,
+   "completed": false,
+   "t1": 10.5,
+   "mechanism": "unresolved",
+   "symptom": "exceedance; peak dominated by body_rotation; carrying",
+   "window": {
+    "rp_infeasible": 0.0,
+    "yaw_room_med": 0.12589338714956275,
+    "wind_yaw_over_room": 0.002004008016032064,
+    "wind_yaw_over_max": 0.0,
+    "wind_yaw_p90": 0.06272844320623734,
+    "yaw_clip": 0.16032064128256512,
+    "heading_err_max": 166.52978219594175,
+    "cap_active": 0.44488977955911824,
+    "misalign_med": 45.84150445657584,
+    "Fh_xy_med": 1.5643686540408352
+   },
+   "verdict": "recoverable / unclear: unresolved"
+  },
+  {
+   "mass": 0.3,
+   "traj": "zigzag",
+   "seed": 334,
+   "delivered": false,
+   "completed": false,
+   "t1": 16.959999084472656,
+   "mechanism": "heading_loss",
+   "symptom": "exceedance; peak dominated by translation; carrying",
+   "window": {
+    "rp_infeasible": 0.0,
+    "yaw_room_med": 0.1372360392471148,
+    "wind_yaw_over_room": 0.17,
+    "wind_yaw_over_max": 0.0,
+    "wind_yaw_p90": 0.10308975634134143,
+    "yaw_clip": 0.322,
+    "heading_err_max": 169.97417376427487,
+    "cap_active": 0.426,
+    "misalign_med": 6.446385450017164,
+    "Fh_xy_med": 2.3874055427438723
+   },
+   "verdict": "recoverable: heading lost with feasible yaw demand"
+  },
+  {
+   "mass": 0.35,
+   "traj": "zigzag",
+   "seed": 330,
+   "delivered": false,
+   "completed": true,
+   "t1": 12.130000114440918,
+   "mechanism": "body_rotation",
+   "symptom": "exceedance; peak dominated by body_rotation; carrying",
+   "window": {
+    "rp_infeasible": 0.0,
+    "yaw_room_med": 0.16540619264515052,
+    "wind_yaw_over_room": 0.0,
+    "wind_yaw_over_max": 0.0,
+    "wind_yaw_p90": 0.09652223383384304,
+    "yaw_clip": 0.002,
+    "heading_err_max": 49.63273834371896,
+    "cap_active": 0.48,
+    "misalign_med": 29.822989718902797,
+    "Fh_xy_med": 3.189825207406578
+   },
+   "verdict": "recoverable / unclear: body_rotation"
+  },
+  {
+   "mass": 0.35,
+   "traj": "zigzag",
+   "seed": 331,
+   "delivered": false,
+   "completed": false,
+   "t1": 15.729999542236328,
+   "mechanism": "heading_loss",
+   "symptom": "crash; peak dominated by arm_relative; carrying",
+   "window": {
+    "rp_infeasible": 0.0,
+    "yaw_room_med": 0.1260807456927244,
+    "wind_yaw_over_room": 0.402,
+    "wind_yaw_over_max": 0.0,
+    "wind_yaw_p90": 0.1595887941258771,
+    "yaw_clip": 0.434,
+    "heading_err_max": 143.73799964399774,
+    "cap_active": 0.796,
+    "misalign_med": 106.66686595510394,
+    "Fh_xy_med": 2.2519129501522737
+   },
+   "verdict": "recoverable: heading lost with feasible yaw demand"
+  },
+  {
+   "mass": 0.35,
+   "traj": "zigzag",
+   "seed": 332,
+   "delivered": false,
+   "completed": false,
+   "t1": 14.449999809265137,
+   "mechanism": "heading_loss",
+   "symptom": "exceedance; peak dominated by body_rotation; carrying",
+   "window": {
+    "rp_infeasible": 0.0,
+    "yaw_room_med": 0.10381153986899763,
+    "wind_yaw_over_room": 0.332,
+    "wind_yaw_over_max": 0.0,
+    "wind_yaw_p90": 0.13356754514540817,
+    "yaw_clip": 0.534,
+    "heading_err_max": 135.57722480043043,
+    "cap_active": 0.234,
+    "misalign_med": 97.4914536325824,
+    "Fh_xy_med": 0.8060663116645643
+   },
+   "verdict": "recoverable: heading lost with feasible yaw demand"
+  },
+  {
+   "mass": 0.35,
+   "traj": "zigzag",
+   "seed": 333,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.35,
+   "traj": "zigzag",
+   "seed": 334,
+   "delivered": false,
+   "completed": false,
+   "t1": 13.529999732971191,
+   "mechanism": "limiter_saturated_translation",
+   "symptom": "exceedance; peak dominated by body_rotation; carrying",
+   "window": {
+    "rp_infeasible": 0.0,
+    "yaw_room_med": 0.12845259665891418,
+    "wind_yaw_over_room": 0.216,
+    "wind_yaw_over_max": 0.0,
+    "wind_yaw_p90": 0.15515283833508836,
+    "yaw_clip": 0.136,
+    "heading_err_max": 56.161358178700056,
+    "cap_active": 0.566,
+    "misalign_med": 43.78410085900299,
+    "Fh_xy_med": 2.6296001836557785
+   },
+   "verdict": "limiter-bound: acceleration cap holding the command (design trade)"
+  },
+  {
+   "mass": 0.4,
+   "traj": "zigzag",
+   "seed": 330,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.4,
+   "traj": "zigzag",
+   "seed": 331,
+   "delivered": false,
+   "completed": false,
+   "t1": 15.569999694824219,
+   "mechanism": "heading_loss",
+   "symptom": "crash; peak dominated by body_rotation; carrying",
+   "window": {
+    "rp_infeasible": 0.0,
+    "yaw_room_med": 0.12623709441725145,
+    "wind_yaw_over_room": 0.394,
+    "wind_yaw_over_max": 0.0,
+    "wind_yaw_p90": 0.1427531843697317,
+    "yaw_clip": 0.396,
+    "heading_err_max": 164.71662749954874,
+    "cap_active": 0.716,
+    "misalign_med": 62.05485640770282,
+    "Fh_xy_med": 2.636935656024332
+   },
+   "verdict": "recoverable: heading lost with feasible yaw demand"
+  },
+  {
+   "mass": 0.4,
+   "traj": "zigzag",
+   "seed": 332,
+   "delivered": false,
+   "completed": false,
+   "t1": 16.15999984741211,
+   "mechanism": "heading_loss",
+   "symptom": "crash; peak dominated by body_rotation; carrying",
+   "window": {
+    "rp_infeasible": 0.0,
+    "yaw_room_med": 0.13806328299378742,
+    "wind_yaw_over_room": 0.236,
+    "wind_yaw_over_max": 0.0,
+    "wind_yaw_p90": 0.1391708257140882,
+    "yaw_clip": 0.604,
+    "heading_err_max": 179.96053419588984,
+    "cap_active": 0.788,
+    "misalign_med": 31.00629177479017,
+    "Fh_xy_med": 2.3353253045604347
+   },
+   "verdict": "recoverable: heading lost with feasible yaw demand"
+  },
+  {
+   "mass": 0.4,
+   "traj": "zigzag",
+   "seed": 333,
+   "delivered": true,
+   "completed": true
+  },
+  {
+   "mass": 0.4,
+   "traj": "zigzag",
+   "seed": 334,
+   "delivered": false,
+   "completed": false,
+   "t1": 13.529999732971191,
+   "mechanism": "heading_loss",
+   "symptom": "exceedance; peak dominated by body_rotation; carrying",
+   "window": {
+    "rp_infeasible": 0.0,
+    "yaw_room_med": 0.13200757629937926,
+    "wind_yaw_over_room": 0.286,
+    "wind_yaw_over_max": 0.0,
+    "wind_yaw_p90": 0.17085263502056453,
+    "yaw_clip": 0.32,
+    "heading_err_max": 61.20721633568078,
+    "cap_active": 0.56,
+    "misalign_med": 50.09918216083186,
+    "Fh_xy_med": 2.6795450531863043
+   },
+   "verdict": "recoverable: heading lost with feasible yaw demand"
+  }
+ ]
+}

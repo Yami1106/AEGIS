@@ -1,0 +1,54 @@
+{
+ "note": "Raw data kept outside the repository (Capstone_local_files). Digest = SHA-256 of sorted '<path> <sha256>' lines; full list in Capstone_local_files/aegis_raw_data_files.txt.",
+ "folders": {
+  "addendum_K (primary, S-x1, S-dist; incl. AEGIS ours_V4whgov_*)": {
+   "path": "Capstone_local_files/paper/addk",
+   "present": true,
+   "files": 15720,
+   "bytes": 2012348573,
+   "digest_sha256": "491b8759f927b60eca71f5eb691e9af5c3db4be63ba61e823f4d66687b98866e"
+  },
+  "addendum_J (core, subsets, grasp_final_*)": {
+   "path": "Capstone_local_files/paper/addj",
+   "present": true,
+   "files": 15600,
+   "bytes": 2014997861,
+   "digest_sha256": "7a0f50333268865dc1317acd4318d544d3f4c0984ed18b902dbf8273ec86ba62"
+  },
+  "heading replication (development)": {
+   "path": "Capstone_local_files/paper/v4i_ac/hrep",
+   "present": true,
+   "files": 3600,
+   "bytes": 10684605323,
+   "digest_sha256": "ba2765a87bb1c2309793bfdc4c75c2ea83ab98e1672f2452431b20a9f27de669"
+  },
+  "heading first test (development)": {
+   "path": "Capstone_local_files/paper/v4i_ac/hdg",
+   "present": true,
+   "files": 660,
+   "bytes": 3835481852,
+   "digest_sha256": "0db8000630150facb24fd70b5a68ff8ca5e4f786a5890278460a385561d29779"
+  },
+  "like-for-like disturbance battery (development)": {
+   "path": "Capstone_local_files/paper/v4i_ac/battery",
+   "present": true,
+   "files": 1650,
+   "bytes": 172260854,
+   "digest_sha256": "cf59c30dce8e3863a3e8cc625d70982d1751d3d5da90aecaf9ff8206dc745db0"
+  },
+  "fair tuned benchmark evaluation (development)": {
+   "path": "Capstone_local_files/paper/special/eval",
+   "present": true,
+   "files": 2200,
+   "bytes": 277515460,
+   "digest_sha256": "9efd1ca03d15c711be138311ee71d8dd80a291ef256504d8db44b7422ad8e872"
+  },
+  "AdaptiveQuadBench results (seeds 7, 42, 2026)": {
+   "path": "Capstone_local_files/adaptivequadbench/results",
+   "present": true,
+   "files": 1746,
+   "bytes": 24042889,
+   "digest_sha256": "ae800ca796a67e41c54cd63a3f363ee880d9e8be24b5a9ebc6b529d2a5d18313"
+  }
+ }
+}

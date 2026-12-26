@@ -1,0 +1,101 @@
+{
+ "training": {
+  "split": "train30",
+  "seeds": "2000-2029",
+  "n_seeds": 30,
+  "masses": [
+   0.05,
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.55
+  ],
+  "winds": [
+   "g1",
+   "g2"
+  ],
+  "missions": 3360,
+  "sha256": "d096be0262a2fd1488464bd0c536c310b4fc36ff98ae7873ffdb0519dd835a3a",
+  "per_prior": {
+   "p03": {
+    "folder": "grasp_train",
+    "missions": 840,
+    "sha256": "61fa0758b28d64f02914094e642f882a2f6bd5915d02ccf0df802d706a115bba"
+   },
+   "p00": {
+    "folder": "grasp_p00_train",
+    "missions": 840,
+    "sha256": "e700732c40ee49cc39ec7e637ae38f5f2e008b74da2192db7fda893f74c830b0"
+   },
+   "p015": {
+    "folder": "grasp_p015_train",
+    "missions": 840,
+    "sha256": "d071672fd144e3ecfc2111a33dd3d87796fc791dc0960fe749322df8203f5367"
+   },
+   "p045": {
+    "folder": "grasp_p045_train",
+    "missions": 840,
+    "sha256": "f7064db6c7b6ff0a69c7cbd0ec44a1d0a49fa145ea98d9409fa830b13b838d89"
+   }
+  }
+ },
+ "selection_set": {
+  "seeds": "3000-3009",
+  "used_for": "model choice in development (residual ridge chosen there)",
+  "overlap_final": []
+ },
+ "final_split": {
+  "seeds": "4000-4009",
+  "masses": [
+   0.075,
+   0.125,
+   0.175,
+   0.225,
+   0.275,
+   0.325,
+   0.375,
+   0.425,
+   0.475,
+   0.525
+  ],
+  "winds": [
+   "g1",
+   "g2",
+   "head",
+   "cross"
+  ],
+  "priors": [
+   "p03",
+   "p00",
+   "p015",
+   "p045"
+  ],
+  "overlap_training": []
+ },
+ "estimator": {
+  "function": "grasp_ml_eval._residual_ridge",
+  "horizons_s": [
+   0.05,
+   0.1
+  ],
+  "physics_calibration": "np.polyfit(transient_vertical, mass, 1) on the pooled training set",
+  "residual_model": "ridge on [features, physics estimate] -> mass - physics estimate",
+  "lambda_grid": [
+   0.1,
+   1.0,
+   10.0,
+   100.0,
+   1000.0
+  ],
+  "model_selection": "lambda by 5-fold leave-seed-group-out CV on the training set (folds = np.array_split of the sorted seeds)",
+  "conformal": "seed-grouped 5-fold CV residuals, folds from np.random.default_rng(0)",
+  "output_clip": [
+   0,
+   1
+  ],
+  "training": "pooled over the four priors (keys prefixed by the prior)"
+ },
+ "ok": true
+}

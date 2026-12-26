@@ -1,0 +1,81 @@
+\section{Heading-Failure Diagnosis and Gradual Recovery}\label{sec:heading}
+
+\subsection{Why heading fails}
+An internal audit of the frozen controller (\vfour{}) traced its execution order, equations and failure events on development seeds. In
+strong gusts (gust level $\times2$, line and zigzag, 0.1/0.3/0.5\,kg, four disturbance conditions, archive interpreter), 45 missions
+failed; the first failure event was a \emph{heading demand} in 26 of them, far ahead of path-end stops (4), translational acceleration (3)
+and arm motion (3) (\figref{fig:failures}, left). In the second before such a failure the yaw request was clipped in a median 59\,\% of the steps
+and the heading error reached 126$^\circ$ (same missions, audit's primary interpreter, 25 heading-demand failures of 49).
+
+The physics explains why. The drag acts on the body while the CoM sits up to 6\,cm toward the arm, so a horizontal wind force
+$\bm F$ creates a yaw moment about the CoM, $M_z = \lVert\bm r\rVert\lVert\bm F\rVert\sin(\theta_r - \theta_F)$, restoring when the CoM
+offset points upwind and destabilizing when it points downwind. Measured weathervane moments were 0.06\,N\,m RMS (90th percentile
+0.10--0.11\,N\,m), while the rotor yaw room left after roll and pitch had a median of 0.10--0.12\,N\,m out of the absolute 0.32\,N\,m. At
+the strongest gusts ($\times3$, 0.2--0.4\,kg) an extreme-wind diagnosis of 24 failures found 9 heading losses while the yaw demand was
+\emph{feasible}, 7 bounded by the deliberate 0.40\,g limit, 3 in which the wind moment exceeded the available yaw room, and 5 unclear
+(\figref{fig:failures}, right). Roll, pitch and thrust were never infeasible. Heading management, not raw authority, was therefore the
+main recoverable failure mechanism.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig14_heading_failure_mechanisms}
+\caption{Failure mechanisms of \vfour{} (development). Left: first failure event in strong gusts. Right: verdicts of the extreme-wind
+diagnosis at gust level $\times3$.}
+\label{fig:failures}
+\end{figure}
+
+\subsection{Strict heading tracking can be counterproductive}
+When a gust turns the body by more than the yaw loop can resist, a strict reference keeps demanding the whole lost angle. The yaw moment
+saturates, the heading integral (which sees the unclipped request) winds up, and the attitude loop keeps fighting the wind instead of
+letting the body settle and recovering at a feasible rate. In failed heavy-parcel missions the heading integral sat at its clamp in 56\,\%
+of the steps.
+
+\subsection{Rejected alternatives}
+Two direct modifications targeted this mechanism and were rejected on their pre-committed criteria:
+\begin{itemize}
+\item \textbf{Heading anti-windup (M3):} conditional integration that stops integrating toward a clipped yaw request. It reduced the time
+at the clamp (8.1 to 3.3\,\%) but changed delivery by only $+2$ of 150 and $+3$ of 120 missions in two interpreters (not significant).
+\item \textbf{Arm-yaw heading actuation:} pointing the CoM offset upwind with the arm-yaw joint instead of turning the body. It used 61$^\circ$
+of joint range, barely changed the wind moment, and \emph{reduced} delivery from 49 to 40 of 60 (McNemar $p = 0.02$); it was closed by its
+stop rule.
+\end{itemize}
+
+\subsection{Gradual heading recovery}
+The governor \eqref{eq:gov} keeps the heading target within $\delta = 60^\circ$ of the current heading. A lost heading is no longer
+demanded back at once: the reference is dragged along with the body and returns toward the wind-aware target at the 45$^\circ$/s rate
+limit as the body recovers. It does not add yaw authority, change allocation, or alter the scoring; it only changes what the yaw loop is
+asked to do (\figref{fig:govillustration}). Because the command still moves at most 45$^\circ$/s, the error can exceed 60$^\circ$ while the
+body turns faster than that.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{fig15_heading_governor_illustration}
+\caption{Gradual heading recovery: the exact reference law applied to a prescribed heading trace (conceptual; no dynamics, no data).}
+\label{fig:govillustration}
+\end{figure}
+
+\subsection{From a failed first test to independent validation}
+\begin{enumerate}
+\item \textbf{Selection (development).} The 60$^\circ$ value was chosen in a yaw study on seeds 305--309 (53 vs 49 delivered).
+\item \textbf{First test (pre-specified criteria, seeds 315--319).} 271 vs 259 of 320 payload missions ($+3.75$\pp{}, 95\,\% cluster CI
+[$-0.93$, $+8.31$]). The improvement criterion A1 required a positive lower bound and \textbf{failed}; this verdict is kept on record.
+\item \textbf{Replication (pre-registered, new seeds 360--399 and 1100--1119, gusts $\times2$, four conditions, 3,600 flights).} Delivery
+of 0.2--0.4\,kg parcels rose from 1157 to 1244 of 1440 paired missions ($+6.04$\pp{}; one-sided 5th percentile $+4.44$\pp{}; two-sided
+[$+4.10$, $+8.06$]); all gates passed (heavy non-inferiority, overall gain, no harm to completion, tracking, saturation, energy or
+duration). Heading-loss episodes fell from 1054 to 538 and the mean time beyond 60$^\circ$ from 0.74 to 0.41\,s, while the requested yaw
+moment was unchanged (0.099 vs 0.101\,N\,m RMS). Where both arms failed, the failure time did not shift: the gain comes from missions that
+no longer fail.
+\item \textbf{Independent validation (Addendum K9, reserved seeds).} Reported in \secref{sec:results}.
+\end{enumerate}
+\figref{fig:headingts} shows a development flight selected by a fixed rule: the strict reference demands the full heading back after the
+grasp, the governed reference follows the body and the episode beyond 60$^\circ$ is shortened.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{fig16_heading_time_series}
+\caption{Heading and commanded heading in a development replication flight (seed 369, nominal, line, 0.4\,kg, gusts $\times2$; selected as
+the lowest seed where \vfour{} has a heading-loss episode and \aegis{} none). Shaded: $|\psi - \psi_{\mathrm{cmd}}| > 60^\circ$.}
+\label{fig:headingts}
+\end{figure}
+
+% Cups_Y1106

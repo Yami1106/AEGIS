@@ -1,0 +1,36 @@
+\section{Related Work}\label{sec:related}
+
+\paragraph{Geometric quadrotor control.} Geometric tracking control on SE(3) \citep{lee2010geometric} avoids attitude singularities and
+gives almost-global convergence; it is the inner loop of \aegis{}. Tutorials on multirotor modelling and control \citep{mahony2012multirotor}
+describe the cascade of position and attitude loops used here. Tilt-prioritized attitude control \citep{brescianini2020tilt} separates the
+thrust-direction error from the yaw error and prioritizes the former in allocation; \aegis{} shares this priority in its yaw-last allocation
+but addresses a different question: what heading \emph{reference} to give the loop when yaw is saturated.
+
+\paragraph{Aerial manipulation and payloads.} Surveys \citep{ruggiero2018aerial,ollero2022past} review aerial manipulators, their
+coupled dynamics and interaction control. Early aerial grasping work \citep{mellinger2011grasping} estimated and compensated the payload
+after grasping. Online estimation of mass, CoM and inertia for multirotors \citep{wuest2019online} is closely related to the payload
+identification step here; \aegis{} uses joint-torque weighing from the arm itself rather than a separate inertial filter.
+
+\paragraph{Disturbance observers.} Momentum-based estimators of external wrenches \citep{ruggiero2014impedance} reconstruct the external
+force from the momentum balance; \aegis{} uses this form for the horizontal wind force and feeds it forward inside an acceleration limit.
+
+\paragraph{Adaptive and robust baselines.} Incremental nonlinear dynamic inversion (INDI) \citep{smeur2016indi,tal2021indi} replaces model
+knowledge with measured accelerations; $\mathcal{L}_1$ adaptive control \citep{hovakimyan2010l1} and its geometric quadrotor augmentation
+\citep{wu2025l1quad} provide fast adaptation with guaranteed robustness; nonlinear model predictive control (NMPC) \citep{kamel2017mpc}
+optimizes over a horizon with constraints. Learning-based adaptation includes Neural-Fly \citep{oconnell2022neuralfly}, which learns a
+wind-invariant representation and adapts linear coefficients online, and Extreme Adaptation \citep{zhang2023xadap}, a single learned
+near-hover controller for very different quadcopters. All of these appear as tuned competitors in our MuJoCo evaluation or in
+AdaptiveQuadBench \citep{zhang2025aqb}, which builds on RotorPy \citep{folk2023rotorpy}.
+
+\paragraph{Reference governors and actuator constraints.} Reference and command governors \citep{garone2017governors} modify the
+reference of a pre-stabilized system so that constraints are respected. The heading governor in \aegis{} is a simple, memoryless member
+of this family: it bounds the commanded heading relative to the current heading so that the yaw loop is never asked to recover an
+unrecoverable angle in one step.
+
+\paragraph{Gap addressed.} Prior work offers excellent individual components and strong general-purpose flight controllers, but we found
+no evaluation of an integrated controller for \emph{unknown-payload transportation in strong gusts} judged by delivery (completion,
+corridor and payload-acceleration criteria) against competently tuned competitors under pre-registered, cluster-aware statistics. We also
+found no treatment of heading-reference management for a manipulator-carrying quadrotor whose CoM offset makes the wind a yaw
+disturbance. \aegis{} addresses this specific gap; it does not improve general-purpose quadrotor tracking (\secref{sec:broader}).
+
+% Cups_Y1106

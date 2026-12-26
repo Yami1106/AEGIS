@@ -1,0 +1,69 @@
+{
+ "addk_core": {
+  "label": "addk_core",
+  "n_jobs": 14120,
+  "G1_files": {
+   "missing": 0,
+   "unreadable": 0,
+   "examples": []
+  },
+  "G2_manifest": {
+   "problems": []
+  },
+  "G3_wind": {
+   "missions": 2040,
+   "mismatches": 0,
+   "examples": []
+  },
+  "G4_refly": [
+   {
+    "job": "_NMPCDOBtunedP_primary_none_m350",
+    "seed": 24359,
+    "traj": "zigzag",
+    "identical": true
+   },
+   {
+    "job": "_NMPCDOBtuned_primary_none_m300",
+    "seed": 24298,
+    "traj": "zigzag",
+    "identical": true
+   }
+  ],
+  "all_passed": true,
+  "job_list_sha256": "13f8694fb9eb417d37df395825b823ea671e942b50f1053854589766df601708"
+ },
+ "all_passed": true,
+ "addk_whgov": {
+  "label": "addk_whgov",
+  "n_jobs": 1600,
+  "G1_files": {
+   "missing": 0,
+   "unreadable": 0,
+   "examples": []
+  },
+  "G2_manifest": {
+   "problems": []
+  },
+  "G3_wind": {
+   "missions": 1600,
+   "mismatches": 0,
+   "examples": []
+  },
+  "G4_refly": [
+   {
+    "job": "_V4whgov_primary_none_m300",
+    "seed": 24285,
+    "traj": "zigzag",
+    "identical": true
+   },
+   {
+    "job": "_V4whgov_primary_none_m250",
+    "seed": 24245,
+    "traj": "line",
+    "identical": true
+   }
+  ],
+  "all_passed": true,
+  "job_list_sha256": "e652f00c6c8a4983acdafb80903d13bc47ccbbaa70036f7394b57e87c4d842cd"
+ }
+}

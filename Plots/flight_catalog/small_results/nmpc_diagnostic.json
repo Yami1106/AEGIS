@@ -1,0 +1,546 @@
+[
+ {
+  "name": "frozen (config.json)",
+  "tr": "line",
+  "l": 0.2,
+  "sd": 310,
+  "w": 1.0,
+  "fail_t": null,
+  "delivered": true,
+  "rmse_pre": 32.89546095478637,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.0,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 38.961747744791346
+ },
+ {
+  "name": "frozen (config.json)",
+  "tr": "line",
+  "l": 0.2,
+  "sd": 310,
+  "w": 2.0,
+  "fail_t": 12.369999885559082,
+  "delivered": false,
+  "rmse_pre": 48.069073245776174,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.0,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 61.50032835593008
+ },
+ {
+  "name": "frozen (config.json)",
+  "tr": "line",
+  "l": 0.2,
+  "sd": 311,
+  "w": 1.0,
+  "fail_t": 18.5,
+  "delivered": false,
+  "rmse_pre": 15.384307238238847,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.0,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 19.274122023889827
+ },
+ {
+  "name": "frozen (config.json)",
+  "tr": "line",
+  "l": 0.2,
+  "sd": 311,
+  "w": 2.0,
+  "fail_t": 12.979999542236328,
+  "delivered": false,
+  "rmse_pre": 25.965454974944958,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.0,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 31.30314650341956
+ },
+ {
+  "name": "frozen (config.json)",
+  "tr": "line",
+  "l": 0.5,
+  "sd": 310,
+  "w": 1.0,
+  "fail_t": 7.28000020980835,
+  "delivered": false,
+  "rmse_pre": 33.458458559748514,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.266,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 55.49641805010239
+ },
+ {
+  "name": "frozen (config.json)",
+  "tr": "line",
+  "l": 0.5,
+  "sd": 310,
+  "w": 2.0,
+  "fail_t": 6.940000057220459,
+  "delivered": false,
+  "rmse_pre": 28.947911876353217,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.231,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 65.06365661844697
+ },
+ {
+  "name": "frozen (config.json)",
+  "tr": "line",
+  "l": 0.5,
+  "sd": 311,
+  "w": 1.0,
+  "fail_t": 11.029999732971191,
+  "delivered": false,
+  "rmse_pre": 33.52618505931015,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.273,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 47.41110944637105
+ },
+ {
+  "name": "frozen (config.json)",
+  "tr": "line",
+  "l": 0.5,
+  "sd": 311,
+  "w": 2.0,
+  "fail_t": 9.520000457763672,
+  "delivered": false,
+  "rmse_pre": 52.25617745766864,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.261,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 77.68132770417743
+ },
+ {
+  "name": "frozen (config.json)",
+  "tr": "zigzag",
+  "l": 0.2,
+  "sd": 310,
+  "w": 1.0,
+  "fail_t": null,
+  "delivered": true,
+  "rmse_pre": 14.83002801854109,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.0,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 19.082057796333306
+ },
+ {
+  "name": "frozen (config.json)",
+  "tr": "zigzag",
+  "l": 0.2,
+  "sd": 310,
+  "w": 2.0,
+  "fail_t": 17.649999618530273,
+  "delivered": false,
+  "rmse_pre": 11.777873162147744,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.0,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 19.407114362786043
+ },
+ {
+  "name": "frozen (config.json)",
+  "tr": "zigzag",
+  "l": 0.2,
+  "sd": 311,
+  "w": 1.0,
+  "fail_t": null,
+  "delivered": true,
+  "rmse_pre": 83.75967453047706,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.0,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 95.59453394776352
+ },
+ {
+  "name": "frozen (config.json)",
+  "tr": "zigzag",
+  "l": 0.2,
+  "sd": 311,
+  "w": 2.0,
+  "fail_t": 2.299999952316284,
+  "delivered": false,
+  "rmse_pre": 132.6384027881828,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.0,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 151.43960119726935
+ },
+ {
+  "name": "frozen (config.json)",
+  "tr": "zigzag",
+  "l": 0.5,
+  "sd": 310,
+  "w": 1.0,
+  "fail_t": 6.190000057220459,
+  "delivered": false,
+  "rmse_pre": 69.95981422956899,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.152,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 78.80443571395112
+ },
+ {
+  "name": "frozen (config.json)",
+  "tr": "zigzag",
+  "l": 0.5,
+  "sd": 310,
+  "w": 2.0,
+  "fail_t": 5.940000057220459,
+  "delivered": false,
+  "rmse_pre": 77.7552804599372,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.139,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 88.38365016351374
+ },
+ {
+  "name": "frozen (config.json)",
+  "tr": "zigzag",
+  "l": 0.5,
+  "sd": 311,
+  "w": 1.0,
+  "fail_t": 8.40999984741211,
+  "delivered": false,
+  "rmse_pre": 17.792867781008336,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.286,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 22.09240916427082
+ },
+ {
+  "name": "frozen (config.json)",
+  "tr": "zigzag",
+  "l": 0.5,
+  "sd": 311,
+  "w": 2.0,
+  "fail_t": 7.929999828338623,
+  "delivered": false,
+  "rmse_pre": 36.904278690428676,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.214,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 46.93223579075211
+ },
+ {
+  "name": "tracking (nmpc_track_setting.json)",
+  "tr": "line",
+  "l": 0.2,
+  "sd": 310,
+  "w": 1.0,
+  "fail_t": null,
+  "delivered": true,
+  "rmse_pre": 10.047182980657542,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.0,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 15.173492353588285
+ },
+ {
+  "name": "tracking (nmpc_track_setting.json)",
+  "tr": "line",
+  "l": 0.2,
+  "sd": 310,
+  "w": 2.0,
+  "fail_t": null,
+  "delivered": true,
+  "rmse_pre": 15.18777211880149,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.0,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 24.94461297438672
+ },
+ {
+  "name": "tracking (nmpc_track_setting.json)",
+  "tr": "line",
+  "l": 0.2,
+  "sd": 311,
+  "w": 1.0,
+  "fail_t": null,
+  "delivered": true,
+  "rmse_pre": 5.812759731056004,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.0,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 9.611750451889138
+ },
+ {
+  "name": "tracking (nmpc_track_setting.json)",
+  "tr": "line",
+  "l": 0.2,
+  "sd": 311,
+  "w": 2.0,
+  "fail_t": null,
+  "delivered": true,
+  "rmse_pre": 11.020073534074804,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.0,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 16.80997663442569
+ },
+ {
+  "name": "tracking (nmpc_track_setting.json)",
+  "tr": "line",
+  "l": 0.5,
+  "sd": 310,
+  "w": 1.0,
+  "fail_t": null,
+  "delivered": true,
+  "rmse_pre": 15.034176071699868,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.0,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 23.952319355350653
+ },
+ {
+  "name": "tracking (nmpc_track_setting.json)",
+  "tr": "line",
+  "l": 0.5,
+  "sd": 310,
+  "w": 2.0,
+  "fail_t": 11.520000457763672,
+  "delivered": false,
+  "rmse_pre": 17.024203478035524,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.0,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 34.45821208815431
+ },
+ {
+  "name": "tracking (nmpc_track_setting.json)",
+  "tr": "line",
+  "l": 0.5,
+  "sd": 311,
+  "w": 1.0,
+  "fail_t": null,
+  "delivered": true,
+  "rmse_pre": 12.929724995988522,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.0,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 17.57560280271652
+ },
+ {
+  "name": "tracking (nmpc_track_setting.json)",
+  "tr": "line",
+  "l": 0.5,
+  "sd": 311,
+  "w": 2.0,
+  "fail_t": null,
+  "delivered": true,
+  "rmse_pre": 21.026898191467275,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.0,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 29.74273052133017
+ },
+ {
+  "name": "tracking (nmpc_track_setting.json)",
+  "tr": "zigzag",
+  "l": 0.2,
+  "sd": 310,
+  "w": 1.0,
+  "fail_t": null,
+  "delivered": true,
+  "rmse_pre": 7.4267477300312965,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.0,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 9.215946998641241
+ },
+ {
+  "name": "tracking (nmpc_track_setting.json)",
+  "tr": "zigzag",
+  "l": 0.2,
+  "sd": 310,
+  "w": 2.0,
+  "fail_t": null,
+  "delivered": true,
+  "rmse_pre": 7.466994541130055,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.0,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 15.499392365913748
+ },
+ {
+  "name": "tracking (nmpc_track_setting.json)",
+  "tr": "zigzag",
+  "l": 0.2,
+  "sd": 311,
+  "w": 1.0,
+  "fail_t": null,
+  "delivered": true,
+  "rmse_pre": 29.31214528827927,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.0,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 35.121293210879564
+ },
+ {
+  "name": "tracking (nmpc_track_setting.json)",
+  "tr": "zigzag",
+  "l": 0.2,
+  "sd": 311,
+  "w": 2.0,
+  "fail_t": null,
+  "delivered": true,
+  "rmse_pre": 45.51671803253428,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.0,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 54.960029890980145
+ },
+ {
+  "name": "tracking (nmpc_track_setting.json)",
+  "tr": "zigzag",
+  "l": 0.5,
+  "sd": 310,
+  "w": 1.0,
+  "fail_t": 15.699999809265137,
+  "delivered": false,
+  "rmse_pre": 25.931976058419075,
+  "status": {
+   "Solve_Succeeded": 971
+  },
+  "iters": 5.0319258496395465,
+  "max_iter_hits": 0,
+  "n": 971,
+  "maxdev_pre": 31.573909152127765
+ },
+ {
+  "name": "tracking (nmpc_track_setting.json)",
+  "tr": "zigzag",
+  "l": 0.5,
+  "sd": 310,
+  "w": 2.0,
+  "fail_t": 15.34000015258789,
+  "delivered": false,
+  "rmse_pre": 29.35899364322233,
+  "status": {
+   "Solve_Succeeded": 808
+  },
+  "iters": 5.044554455445544,
+  "max_iter_hits": 0,
+  "n": 808,
+  "maxdev_pre": 36.53079740421347
+ },
+ {
+  "name": "tracking (nmpc_track_setting.json)",
+  "tr": "zigzag",
+  "l": 0.5,
+  "sd": 311,
+  "w": 1.0,
+  "fail_t": 9.680000305175781,
+  "delivered": false,
+  "rmse_pre": 10.701827066523395,
+  "status": {
+   "Solve_Succeeded": 501
+  },
+  "iters": 5.057884231536926,
+  "max_iter_hits": 0,
+  "n": 501,
+  "maxdev_pre": 16.63919132242466
+ },
+ {
+  "name": "tracking (nmpc_track_setting.json)",
+  "tr": "zigzag",
+  "l": 0.5,
+  "sd": 311,
+  "w": 2.0,
+  "fail_t": 9.989999771118164,
+  "delivered": false,
+  "rmse_pre": 19.504654324127436,
+  "status": {
+   "Solve_Succeeded": 1000
+  },
+  "iters": 5.0,
+  "max_iter_hits": 0,
+  "n": 1000,
+  "maxdev_pre": 31.513666804597356
+ }
+]

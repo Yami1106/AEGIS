@@ -1,0 +1,108 @@
+<!--
+  Planar aerial manipulator for contact inspection.
+
+  Drone moves in the x-z plane (slide x, slide z, hinge pitch about y).
+  A 1-DoF arm (servo hinge) carries the inspection probe and the
+  "pre-contact sensing head":
+    - 3 single-point ToF beams (VL53L1X-class), fanned +15 / 0 / -15 deg
+    - capacitive electrode at the tip face (simulated in Python)
+    - load cell behind the tip (simulated in Python from contact forces)
+
+  Pitch convention (right-hand about +y): positive angle = nose down.
+  Probe pointing angle psi = pitch + arm_angle; the wall tilt phi uses the
+  same convention, so the probe is perpendicular when psi == phi.
+-->
+<mujoco model="aerial_manipulator">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.001" gravity="0 0 -9.81" integrator="implicitfast"/>
+
+  <visual>
+    <global offwidth="960" offheight="540"/>
+    <quality shadowsize="2048"/>
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.5 0.5 0.5" specular="0.1 0.1 0.1"/>
+  </visual>
+
+  <default>
+    <!-- robot geoms collide with world, not with each other -->
+    <default class="robot">
+      <geom contype="1" conaffinity="0" rgba="0.2 0.4 0.8 1"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.55 0.65 0.8" rgb2="0.15 0.18 0.25" width="256" height="256"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.25 0.27 0.3" rgb2="0.3 0.32 0.35" width="512" height="512"/>
+    <material name="grid" texture="grid" texrepeat="8 8" reflectance="0.1"/>
+    <material name="wall" rgba="0.65 0.6 0.55 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.5 -2 4" dir="0 0.4 -1" diffuse="0.8 0.8 0.8"/>
+    <geom name="floor" type="plane" size="5 5 0.1" material="grid" contype="0" conaffinity="1"/>
+
+    <!-- Wall: position and tilt are randomised per episode by the env. -->
+    <body name="wall" pos="1.5 0 1.0">
+      <geom name="wall" type="box" pos="0.05 0 0" size="0.05 0.25 1.0" material="wall"
+            contype="0" conaffinity="1" priority="1" friction="0.4 0.005 0.0001"
+            solref="-5000 -40" solimp="0.95 0.99 0.001"/>
+    </body>
+
+    <body name="drone" pos="0 0 1.0" childclass="robot">
+      <joint name="x" type="slide" axis="1 0 0" damping="0.05"/>
+      <joint name="z" type="slide" axis="0 0 1" damping="0.05"/>
+      <joint name="pitch" type="hinge" axis="0 1 0" damping="0.002"/>
+      <!-- battery mounted aft as a counterweight for the arm: CoM 5 cm behind the body origin -->
+      <inertial pos="-0.05 0 0" mass="1.2" diaginertia="0.012 0.012 0.02"/>
+      <geom type="box" size="0.09 0.09 0.025" mass="0"/>
+      <geom type="capsule" fromto="-0.17 0 0.02 0.17 0 0.02" size="0.012" mass="0"/>
+      <geom type="cylinder" pos=" 0.17 0 0.035" size="0.07 0.004" rgba="0.8 0.8 0.8 0.5" mass="0"/>
+      <geom type="cylinder" pos="-0.17 0 0.035" size="0.07 0.004" rgba="0.8 0.8 0.8 0.5" mass="0"/>
+      <site name="rotor_front" pos=" 0.17 0 0.03"/>
+      <site name="rotor_back"  pos="-0.17 0 0.03"/>
+      <site name="imu" pos="0 0 0"/>
+
+      <body name="arm" pos="0.08 0 -0.06">
+        <joint name="arm" type="hinge" axis="0 1 0" range="-1.0 1.0" damping="0.3" armature="0.002"/>
+        <geom type="capsule" fromto="0 0 0 0.42 0 0" size="0.01" mass="0.08" rgba="0.9 0.6 0.1 1"/>
+
+        <!-- Payload (e.g. NDT electronics); mass is randomised by the env. -->
+        <body name="payload" pos="0.18 0 -0.02">
+          <inertial pos="0 0 0" mass="0.2" diaginertia="5e-5 5e-5 5e-5"/>
+          <geom type="box" size="0.03 0.03 0.02" rgba="0.5 0.5 0.5 1" mass="0"/>
+        </body>
+
+        <!-- Probe + pre-contact sensing head -->
+        <body name="probe" pos="0.42 0 0">
+          <inertial pos="0.01 0 0" mass="0.04" diaginertia="1e-5 1e-5 1e-5"/>
+          <geom type="box" pos="0 0 0" size="0.008 0.03 0.03" rgba="0.15 0.15 0.15 1" mass="0" contype="0"/>
+          <geom name="tip" type="sphere" pos="0.03 0 0" size="0.012" rgba="0.9 0.1 0.1 1"
+                friction="0.4 0.005 0.0001" mass="0"/>
+          <geom type="capsule" fromto="0 0 0 0.03 0 0" size="0.006" rgba="0.7 0.7 0.7 1" mass="0" contype="0"/>
+          <!-- ToF beams (rangefinder measures along the site +z axis). They sit
+               5 cm behind the tip face so they stay above the 4 cm minimum
+               range even while the probe is in contact. Keep these numbers in
+               sync with TOF_BEAMS in sensors.py. -->
+          <site name="tof_up"     pos="-0.01 0 0.05"   zaxis="0.9659 0 0.2588"  size="0.004" rgba="0 1 0 1"/>
+          <site name="tof_center" pos="-0.01 0 0.035"  zaxis="1 0 0"            size="0.004" rgba="0 1 0 1"/>
+          <site name="tof_down"   pos="-0.01 0 -0.05"  zaxis="0.9659 0 -0.2588" size="0.004" rgba="0 1 0 1"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <!-- Rotor thrusts (planar quad: front pair / back pair lumped) -->
+    <motor name="thrust_front" site="rotor_front" gear="0 0 1 0 0 0" ctrlrange="0 16"/>
+    <motor name="thrust_back"  site="rotor_back"  gear="0 0 1 0 0 0" ctrlrange="0 16"/>
+    <!-- Arm servo -->
+    <position name="arm_servo" joint="arm" kp="40" dampratio="1" ctrlrange="-1.0 1.0"/>
+  </actuator>
+
+  <sensor>
+    <rangefinder name="tof_up"     site="tof_up"/>
+    <rangefinder name="tof_center" site="tof_center"/>
+    <rangefinder name="tof_down"   site="tof_down"/>
+    <gyro name="gyro" site="imu"/>
+    <accelerometer name="accel" site="imu"/>
+  </sensor>
+</mujoco>

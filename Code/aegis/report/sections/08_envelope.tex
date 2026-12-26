@@ -1,0 +1,50 @@
+\section{Operating-Envelope Analysis}\label{sec:envelope}
+
+The envelope is an estimation objective, not a pass/fail test and not a guaranteed safety envelope. Thresholds are model estimates
+within the tested wind range; the observed per-cell rates are direct observations (\figref{fig:heatmap}).
+
+\begin{table}[h]
+\centering\small
+\caption{Estimated wind speed (horizontal RMS, m/s) up to which delivery stays at or above 90\,\% / 95\,\% (pooled 0.2--0.4\,kg;
+seed-cluster 95\,\% CIs; Addendum K).}
+\label{tab:envelope}
+\begin{tabular}{lccl}
+\toprule
+Configuration & $w_{90}$ & $w_{95}$ & Note \\
+\midrule
+\aegis{} & 2.75 [2.64, 2.86] & 2.34 [2.19, 2.48] & fit on 2.07--4.14\,m/s (no $\times1$ missions) \\
+\vfour{} & 2.51 [2.40, 2.62] & 2.10 [1.95, 2.23] & fit on 1.38--4.14\,m/s \\
+NMPC+DOB (tuned) + shared & 2.29 [2.17, 2.41] & 1.88 [1.72, 2.03] & \\
+NMPC+DOB (tuned) & 2.01 [1.82, 2.18] & 1.56 & \\
+L1 (tuned) + shared & 2.00 [1.79, 2.18] & 1.50 & \\
+L1 (tuned) & 1.80 [1.65, 1.94] & below range & \\
+INDI, Neural-Fly, PID+I (tuned, $\pm$ shared) & 1.69--1.95 & below range to 1.53 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reliable range.} \aegis{} keeps an estimated 90\,\% delivery up to 2.75\,m/s RMS gust; per mass the estimates are 2.63, 3.01,
+2.84, 2.69 and 2.62\,m/s for 0.20--0.40\,kg. Observed delivery at the strongest gusts (4.14\,m/s) was 32--38 of 80 per mass (40--48\,\%), so
+the controller degrades steadily rather than at a sharp boundary.
+
+\paragraph{Reproduction of development.} The independent estimate for \vfour{} (2.51\,m/s) agrees with the development estimate
+(2.61\,m/s [2.29, 2.96]): difference $-0.10$\,m/s [$-0.46$, $+0.26$]. The \aegis{} estimate is higher than \vfour{}'s, but the two fits
+use different wind supports, so we do not claim an envelope improvement; the registered test of the improvement is the paired delivery
+comparison of \secref{sec:results}.
+
+\paragraph{Where the advantage disappears.} At gust level $\times1$ (1.38\,m/s) every configuration delivered 93.5--99.5\,\% (\vfour{}
+199/200), so the advantage is a strong-gust advantage. At 0.2\,kg tuned L1 matched \vfour{} (226 vs 227 of 320), and several tuned
+competitors' per-mass thresholds approach \aegis{}'s at the lighter masses. The advantage is largest at 0.35--0.40\,kg.
+
+\paragraph{Remaining failure mechanisms.} At the strongest gusts the remaining failures of \vfour{} were feasible-demand heading losses
+(the target of the governor), limiter-bound cases where the deliberate 0.40\,g limit holds the command (a payload-protection trade),
+cases where the wind's yaw moment exceeded the available rotor yaw room (hardware-limited), and unclear cases (\secref{sec:heading}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{fig10_envelope_heatmap}
+\caption{Observed delivery rate per mass and wind cell (Addendum K, 40--80 missions per cell; not fitted).}
+\label{fig:heatmap}
+\end{figure}
+
+% Cups_Y1106

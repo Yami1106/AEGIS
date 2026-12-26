@@ -1,0 +1,12 @@
+id,item,where,conflicting_statement,verified_value,resolution,evidence
+D1,Line path speed,"LaTeX report s3.3",both paths at mean 0.75 m/s,"line 0.25 m/s constant (4.75 m); zigzag 13.65 m, mean 0.74 m/s, peak 1.11 m/s, stops 18.5 s",correct the report,Code/am_env.py (V=0.25); Code/load_env.py (PATH_SPEED); measured by build check
+D2,Mass-specific advantage vs L1 (-0.3 pp at 0.2 kg; +25.9 pp at 0.4 kg),"AEGIS_WPI_12_Slides.pptx slide 11; first WPI 14-slide deck",attributed to AEGIS,"canonical V4 vs L1 (registered strata); AEGIS vs L1 descriptive 74 vs 71 % at 0.2 kg, 73 vs 38 % at 0.4 kg",relabel as canonical V4,addendum_K_analysis.json strata; k_descriptive.json cells
+D3,Video slide: baseline 'loses its heading',conference deck draft,heading loss as the failure,baseline left the 1 m corridor at 19.5 s (registered rule),corrected in deck and video badge,Code/aegis/render_place_videos.py registered()
+D4,Heading loss first-failure counts,report vs speaker notes,26 of 45 vs 37 of 58,"both valid: 26/45 = V4 internal audit (0.1/0.3/0.5 kg, x2, 4 conditions); 37/58 = medium-payload failure analysis (0.2-0.4 kg, 440 missions)",cite with scope,V4_failure_mechanisms.md; medium_payload_failure_analysis.md
+D5,Mass-estimation training set size,grasp_ml.md vs report s10,1400 missions (seeds 2000-2049) vs 3360 (seeds 2000-2029),initial study 1400; final frozen pooled set 3360 (840 per prior),cite the final set for HJ4,addendum_J_I8_training_freeze.json
+D6,83 % slide floor contact,earlier decks,'3 of 25 finishes involved floor contact',confirmed: 25 -> 22 with floor rule (CoM < 0.2 m),consistent,audit_83_percent.md
+D7,J core INDI completion,LaTeX report table 'tab:j',INDI completed shown as '--',INDI (A) completed 472 of 800,fill in,addendum_J_results.json summary
+D8,AEGIS vs V4 at gust x1.5,report text,+1.8 pp,1.75 pp (rounded),rounding only,addendum_K_analysis.json K9.per_wind
+D9,'Lost control' badge in first placement render,aegis_place_vs_v4.mp4 (first render),lost control at 19.5 s,left the 1 m route corridor at 19.5 s,re-rendered with registered failure cause,render_place_videos.py
+D10,Pickup physics fix '72 -> 88 %',project notes,development improvement figure,not found in any committed report or commit message,unverified: do not use,-
+D11,Upper bound wording (83 % slide),earlier decks,'upper bound',same controller told true wind and mass; not a bound on any controller,use 'oracle-information variant',audit_83_percent.md s3

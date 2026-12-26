@@ -1,0 +1,840 @@
+{
+ "seeds": {
+  "k_range": [
+   24000,
+   24799
+  ],
+  "n_primary": 800,
+  "disk_seeds": 360,
+  "disk_max": 3009,
+  "clash": []
+ },
+ "job_list_sha256": "13f8694fb9eb417d37df395825b823ea671e942b50f1053854589766df601708",
+ "whgov_job_list_sha256": "e652f00c6c8a4983acdafb80903d13bc47ccbbaa70036f7394b57e87c4d842cd",
+ "jobs": {
+  "total": 14120,
+  "primary": 11200,
+  "S-x1": 2200,
+  "S-dist": 720
+ },
+ "streams": {
+  "primary_missions": 1600,
+  "primary_stream_seeds": 10400,
+  "within_seed_shared": {
+   "primary": 800
+  },
+  "cross_set_links": {
+   "primary->S-x1": 1300,
+   "primary (other path)->S-x1": 100,
+   "primary->S-dist": 1560,
+   "primary (other path)->S-dist": 120
+  }
+ },
+ "instrumented": [
+  {
+   "set": "primary",
+   "traj": "line",
+   "seed": 24000,
+   "wind": 1.5,
+   "cond": "none",
+   "config": "V4",
+   "seeds": [
+    0,
+    24000,
+    240000501,
+    240000502,
+    240000504,
+    240000511
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  },
+  {
+   "set": "primary",
+   "traj": "line",
+   "seed": 24000,
+   "wind": 1.5,
+   "cond": "none",
+   "config": "NMPC + DOB (tuned)",
+   "seeds": [
+    0,
+    24000,
+    240000501,
+    240000502,
+    240000504,
+    240000511
+   ],
+   "arm": "PostureMotion"
+  },
+  {
+   "set": "primary",
+   "traj": "line",
+   "seed": 24000,
+   "wind": 1.5,
+   "cond": "none",
+   "config": "NMPC + DOB (tuned) + prior03_w",
+   "seeds": [
+    0,
+    24000,
+    240000501,
+    240000502,
+    240000504,
+    240000511
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  },
+  {
+   "set": "primary",
+   "traj": "line",
+   "seed": 24000,
+   "wind": 1.5,
+   "cond": "none",
+   "config": "INDI (tuned)",
+   "seeds": [
+    0,
+    24000,
+    240000501,
+    240000502,
+    240000504,
+    240000511
+   ],
+   "arm": "PostureMotion"
+  },
+  {
+   "set": "primary",
+   "traj": "line",
+   "seed": 24000,
+   "wind": 1.5,
+   "cond": "none",
+   "config": "INDI (tuned) + prior03_w",
+   "seeds": [
+    0,
+    24000,
+    240000501,
+    240000502,
+    240000504,
+    240000511
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  },
+  {
+   "set": "primary",
+   "traj": "line",
+   "seed": 24000,
+   "wind": 1.5,
+   "cond": "none",
+   "config": "L1 (tuned)",
+   "seeds": [
+    0,
+    24000,
+    240000501,
+    240000502,
+    240000504,
+    240000511
+   ],
+   "arm": "PostureMotion"
+  },
+  {
+   "set": "primary",
+   "traj": "line",
+   "seed": 24000,
+   "wind": 1.5,
+   "cond": "none",
+   "config": "L1 (tuned) + prior03_w",
+   "seeds": [
+    0,
+    24000,
+    240000501,
+    240000502,
+    240000504,
+    240000511
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  },
+  {
+   "set": "primary",
+   "traj": "line",
+   "seed": 24000,
+   "wind": 1.5,
+   "cond": "none",
+   "config": "Neural-Fly (tuned)",
+   "seeds": [
+    0,
+    24000,
+    240000501,
+    240000502,
+    240000504,
+    240000511
+   ],
+   "arm": "PostureMotion"
+  },
+  {
+   "set": "primary",
+   "traj": "line",
+   "seed": 24000,
+   "wind": 1.5,
+   "cond": "none",
+   "config": "Neural-Fly (tuned) + prior03_w",
+   "seeds": [
+    0,
+    24000,
+    240000501,
+    240000502,
+    240000504,
+    240000511
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  },
+  {
+   "set": "primary",
+   "traj": "line",
+   "seed": 24000,
+   "wind": 1.5,
+   "cond": "none",
+   "config": "PID + I (tuned)",
+   "seeds": [
+    0,
+    24000,
+    240000501,
+    240000502,
+    240000504,
+    240000511
+   ],
+   "arm": "PostureMotion"
+  },
+  {
+   "set": "primary",
+   "traj": "line",
+   "seed": 24000,
+   "wind": 1.5,
+   "cond": "none",
+   "config": "PID + I (tuned) + prior03_w",
+   "seeds": [
+    0,
+    24000,
+    240000501,
+    240000502,
+    240000504,
+    240000511
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  },
+  {
+   "set": "primary",
+   "traj": "zigzag",
+   "seed": 24000,
+   "wind": 1.5,
+   "cond": "none",
+   "config": "V4",
+   "seeds": [
+    0,
+    24000,
+    240000511,
+    240000512,
+    240000514,
+    240000521
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  },
+  {
+   "set": "primary",
+   "traj": "zigzag",
+   "seed": 24000,
+   "wind": 1.5,
+   "cond": "none",
+   "config": "NMPC + DOB (tuned)",
+   "seeds": [
+    0,
+    24000,
+    240000511,
+    240000512,
+    240000514,
+    240000521
+   ],
+   "arm": "PostureMotion"
+  },
+  {
+   "set": "primary",
+   "traj": "zigzag",
+   "seed": 24000,
+   "wind": 1.5,
+   "cond": "none",
+   "config": "NMPC + DOB (tuned) + prior03_w",
+   "seeds": [
+    0,
+    24000,
+    240000511,
+    240000512,
+    240000514,
+    240000521
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  },
+  {
+   "set": "primary",
+   "traj": "zigzag",
+   "seed": 24000,
+   "wind": 1.5,
+   "cond": "none",
+   "config": "INDI (tuned)",
+   "seeds": [
+    0,
+    24000,
+    240000511,
+    240000512,
+    240000514,
+    240000521
+   ],
+   "arm": "PostureMotion"
+  },
+  {
+   "set": "primary",
+   "traj": "zigzag",
+   "seed": 24000,
+   "wind": 1.5,
+   "cond": "none",
+   "config": "INDI (tuned) + prior03_w",
+   "seeds": [
+    0,
+    24000,
+    240000511,
+    240000512,
+    240000514,
+    240000521
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  },
+  {
+   "set": "primary",
+   "traj": "zigzag",
+   "seed": 24000,
+   "wind": 1.5,
+   "cond": "none",
+   "config": "L1 (tuned)",
+   "seeds": [
+    0,
+    24000,
+    240000511,
+    240000512,
+    240000514,
+    240000521
+   ],
+   "arm": "PostureMotion"
+  },
+  {
+   "set": "primary",
+   "traj": "zigzag",
+   "seed": 24000,
+   "wind": 1.5,
+   "cond": "none",
+   "config": "L1 (tuned) + prior03_w",
+   "seeds": [
+    0,
+    24000,
+    240000511,
+    240000512,
+    240000514,
+    240000521
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  },
+  {
+   "set": "primary",
+   "traj": "zigzag",
+   "seed": 24000,
+   "wind": 1.5,
+   "cond": "none",
+   "config": "Neural-Fly (tuned)",
+   "seeds": [
+    0,
+    24000,
+    240000511,
+    240000512,
+    240000514,
+    240000521
+   ],
+   "arm": "PostureMotion"
+  },
+  {
+   "set": "primary",
+   "traj": "zigzag",
+   "seed": 24000,
+   "wind": 1.5,
+   "cond": "none",
+   "config": "Neural-Fly (tuned) + prior03_w",
+   "seeds": [
+    0,
+    24000,
+    240000511,
+    240000512,
+    240000514,
+    240000521
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  },
+  {
+   "set": "primary",
+   "traj": "zigzag",
+   "seed": 24000,
+   "wind": 1.5,
+   "cond": "none",
+   "config": "PID + I (tuned)",
+   "seeds": [
+    0,
+    24000,
+    240000511,
+    240000512,
+    240000514,
+    240000521
+   ],
+   "arm": "PostureMotion"
+  },
+  {
+   "set": "primary",
+   "traj": "zigzag",
+   "seed": 24000,
+   "wind": 1.5,
+   "cond": "none",
+   "config": "PID + I (tuned) + prior03_w",
+   "seeds": [
+    0,
+    24000,
+    240000511,
+    240000512,
+    240000514,
+    240000521
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  },
+  {
+   "set": "primary",
+   "traj": "line",
+   "seed": 24527,
+   "wind": 2.5,
+   "cond": "none",
+   "config": "V4",
+   "seeds": [
+    0,
+    24527,
+    245270503,
+    245270504,
+    245270506,
+    245270513
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  },
+  {
+   "set": "primary",
+   "traj": "line",
+   "seed": 24527,
+   "wind": 2.5,
+   "cond": "none",
+   "config": "NMPC + DOB (tuned)",
+   "seeds": [
+    0,
+    24527,
+    245270503,
+    245270504,
+    245270506,
+    245270513
+   ],
+   "arm": "PostureMotion"
+  },
+  {
+   "set": "primary",
+   "traj": "line",
+   "seed": 24527,
+   "wind": 2.5,
+   "cond": "none",
+   "config": "NMPC + DOB (tuned) + prior03_w",
+   "seeds": [
+    0,
+    24527,
+    245270503,
+    245270504,
+    245270506,
+    245270513
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  },
+  {
+   "set": "primary",
+   "traj": "line",
+   "seed": 24527,
+   "wind": 2.5,
+   "cond": "none",
+   "config": "INDI (tuned)",
+   "seeds": [
+    0,
+    24527,
+    245270503,
+    245270504,
+    245270506,
+    245270513
+   ],
+   "arm": "PostureMotion"
+  },
+  {
+   "set": "primary",
+   "traj": "line",
+   "seed": 24527,
+   "wind": 2.5,
+   "cond": "none",
+   "config": "INDI (tuned) + prior03_w",
+   "seeds": [
+    0,
+    24527,
+    245270503,
+    245270504,
+    245270506,
+    245270513
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  },
+  {
+   "set": "primary",
+   "traj": "line",
+   "seed": 24527,
+   "wind": 2.5,
+   "cond": "none",
+   "config": "L1 (tuned)",
+   "seeds": [
+    0,
+    24527,
+    245270503,
+    245270504,
+    245270506,
+    245270513
+   ],
+   "arm": "PostureMotion"
+  },
+  {
+   "set": "primary",
+   "traj": "line",
+   "seed": 24527,
+   "wind": 2.5,
+   "cond": "none",
+   "config": "L1 (tuned) + prior03_w",
+   "seeds": [
+    0,
+    24527,
+    245270503,
+    245270504,
+    245270506,
+    245270513
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  },
+  {
+   "set": "primary",
+   "traj": "line",
+   "seed": 24527,
+   "wind": 2.5,
+   "cond": "none",
+   "config": "Neural-Fly (tuned)",
+   "seeds": [
+    0,
+    24527,
+    245270503,
+    245270504,
+    245270506,
+    245270513
+   ],
+   "arm": "PostureMotion"
+  },
+  {
+   "set": "primary",
+   "traj": "line",
+   "seed": 24527,
+   "wind": 2.5,
+   "cond": "none",
+   "config": "Neural-Fly (tuned) + prior03_w",
+   "seeds": [
+    0,
+    24527,
+    245270503,
+    245270504,
+    245270506,
+    245270513
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  },
+  {
+   "set": "primary",
+   "traj": "line",
+   "seed": 24527,
+   "wind": 2.5,
+   "cond": "none",
+   "config": "PID + I (tuned)",
+   "seeds": [
+    0,
+    24527,
+    245270503,
+    245270504,
+    245270506,
+    245270513
+   ],
+   "arm": "PostureMotion"
+  },
+  {
+   "set": "primary",
+   "traj": "line",
+   "seed": 24527,
+   "wind": 2.5,
+   "cond": "none",
+   "config": "PID + I (tuned) + prior03_w",
+   "seeds": [
+    0,
+    24527,
+    245270503,
+    245270504,
+    245270506,
+    245270513
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  },
+  {
+   "set": "primary",
+   "traj": "zigzag",
+   "seed": 24527,
+   "wind": 2.5,
+   "cond": "none",
+   "config": "V4",
+   "seeds": [
+    0,
+    24527,
+    245270513,
+    245270514,
+    245270516,
+    245270523
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  },
+  {
+   "set": "primary",
+   "traj": "zigzag",
+   "seed": 24527,
+   "wind": 2.5,
+   "cond": "none",
+   "config": "NMPC + DOB (tuned)",
+   "seeds": [
+    0,
+    24527,
+    245270513,
+    245270514,
+    245270516,
+    245270523
+   ],
+   "arm": "PostureMotion"
+  },
+  {
+   "set": "primary",
+   "traj": "zigzag",
+   "seed": 24527,
+   "wind": 2.5,
+   "cond": "none",
+   "config": "NMPC + DOB (tuned) + prior03_w",
+   "seeds": [
+    0,
+    24527,
+    245270513,
+    245270514,
+    245270516,
+    245270523
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  },
+  {
+   "set": "primary",
+   "traj": "zigzag",
+   "seed": 24527,
+   "wind": 2.5,
+   "cond": "none",
+   "config": "INDI (tuned)",
+   "seeds": [
+    0,
+    24527,
+    245270513,
+    245270514,
+    245270516,
+    245270523
+   ],
+   "arm": "PostureMotion"
+  },
+  {
+   "set": "primary",
+   "traj": "zigzag",
+   "seed": 24527,
+   "wind": 2.5,
+   "cond": "none",
+   "config": "INDI (tuned) + prior03_w",
+   "seeds": [
+    0,
+    24527,
+    245270513,
+    245270514,
+    245270516,
+    245270523
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  },
+  {
+   "set": "primary",
+   "traj": "zigzag",
+   "seed": 24527,
+   "wind": 2.5,
+   "cond": "none",
+   "config": "L1 (tuned)",
+   "seeds": [
+    0,
+    24527,
+    245270513,
+    245270514,
+    245270516,
+    245270523
+   ],
+   "arm": "PostureMotion"
+  },
+  {
+   "set": "primary",
+   "traj": "zigzag",
+   "seed": 24527,
+   "wind": 2.5,
+   "cond": "none",
+   "config": "L1 (tuned) + prior03_w",
+   "seeds": [
+    0,
+    24527,
+    245270513,
+    245270514,
+    245270516,
+    245270523
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  },
+  {
+   "set": "primary",
+   "traj": "zigzag",
+   "seed": 24527,
+   "wind": 2.5,
+   "cond": "none",
+   "config": "Neural-Fly (tuned)",
+   "seeds": [
+    0,
+    24527,
+    245270513,
+    245270514,
+    245270516,
+    245270523
+   ],
+   "arm": "PostureMotion"
+  },
+  {
+   "set": "primary",
+   "traj": "zigzag",
+   "seed": 24527,
+   "wind": 2.5,
+   "cond": "none",
+   "config": "Neural-Fly (tuned) + prior03_w",
+   "seeds": [
+    0,
+    24527,
+    245270513,
+    245270514,
+    245270516,
+    245270523
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  },
+  {
+   "set": "primary",
+   "traj": "zigzag",
+   "seed": 24527,
+   "wind": 2.5,
+   "cond": "none",
+   "config": "PID + I (tuned)",
+   "seeds": [
+    0,
+    24527,
+    245270513,
+    245270514,
+    245270516,
+    245270523
+   ],
+   "arm": "PostureMotion"
+  },
+  {
+   "set": "primary",
+   "traj": "zigzag",
+   "seed": 24527,
+   "wind": 2.5,
+   "cond": "none",
+   "config": "PID + I (tuned) + prior03_w",
+   "seeds": [
+    0,
+    24527,
+    245270513,
+    245270514,
+    245270516,
+    245270523
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  },
+  {
+   "set": "S-dist",
+   "traj": "zigzag",
+   "seed": 24230,
+   "wind": 2.0,
+   "cond": "combined",
+   "config": "V4",
+   "seeds": [
+    0,
+    24230,
+    242300511,
+    242300512,
+    242300514,
+    242300521,
+    242301288,
+    242301502
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  },
+  {
+   "set": "S-dist",
+   "traj": "zigzag",
+   "seed": 24230,
+   "wind": 2.0,
+   "cond": "combined",
+   "config": "L1 (tuned)",
+   "seeds": [
+    0,
+    24230,
+    242300511,
+    242300512,
+    242300514,
+    242300521,
+    242301288,
+    242301502
+   ],
+   "arm": "PostureMotion"
+  },
+  {
+   "set": "S-dist",
+   "traj": "zigzag",
+   "seed": 24230,
+   "wind": 2.0,
+   "cond": "combined",
+   "config": "NMPC + DOB (tuned) + prior03_w",
+   "seeds": [
+    0,
+    24230,
+    242300511,
+    242300512,
+    242300514,
+    242300521,
+    242301288,
+    242301502
+   ],
+   "arm": "ArmSchedule (PostureMotion)"
+  }
+ ]
+}

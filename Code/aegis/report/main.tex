@@ -1,0 +1,87 @@
+% AEGIS final technical report. Overleaf-compatible: pdfLaTeX + BibTeX (natbib). Compile main.tex.
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\graphicspath{{figures/}}
+\setlist{itemsep=2pt,topsep=3pt}
+\captionsetup{font=small,labelfont=bf}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\aegis}{AEGIS}
+\newcommand{\vfour}{canonical V4}
+\newcommand{\pp}{\,pp}
+\newcommand{\wrap}{\operatorname{wrap}}
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\figref}[1]{Fig.~\ref{#1}}
+\newcommand{\tabref}[1]{Table~\ref{#1}}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+
+\title{\textbf{AEGIS: Payload-Aware Flight Control for Robust Aerial Transportation in Gusty Environments}\\[4pt]
+\large AEGIS --- Adaptive Estimation and Gust-resilient Integrated Stabilization}
+\author{Ashish Sukumar \and Sahil Gajera\\[2pt] \small RBE 594 Capstone, Worcester Polytechnic Institute}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Aerial transportation with a manipulator-equipped quadrotor must grasp parcels of unknown mass and deliver them without crashing, leaving
+the path, or accelerating the payload beyond a retention threshold, often in strong and variable wind. We present \aegis{}, a
+physics-based, payload-aware flight controller for a 1.52\,kg quadrotor with a four-joint arm. \aegis{} integrates established
+techniques---geometric SE(3) control, a momentum-based wind observer, gust-adaptive attitude gains, joint-torque payload weighing with a
+temporary 0.3\,kg mass prior, inertia-scaled arm damping, planned arm-momentum compensation, payload-aware reach and a horizontal
+acceleration limit---and adds one independently validated improvement, \emph{gradual heading recovery}: a 60$^\circ$ heading-reference
+governor that keeps the commanded heading within reach of the actual heading when limited rotor yaw authority lets the body turn. In a
+pre-registered evaluation on 800 reserved seeds (1,600 matched missions, 0.2--0.4\,kg parcels, horizontal RMS gusts 2.1--4.1\,m/s,
+simulation only), \aegis{} delivered 1201 parcels, against 886 for the strongest competently tuned complete-system competitor (L1,
+$+19.7$\pp{} [$+17.3$, $+22.1$]) and 998 for tuned NMPC with our shared mass handling ($+12.7$\pp{} [$+10.4$, $+15.1$]); it exceeded all
+ten tuned configurations tested. Gradual heading recovery alone raised delivery from 1104 to 1201 ($+6.1$\pp{} [$+4.8$, $+7.4$]) without
+increasing payload-acceleration threshold exceedances. The estimated 90\,\% delivery threshold is 2.75\,m/s [2.64, 2.86] RMS gust. A
+separate learning-assisted residual mass estimator reduced the mass error 50\,ms after the grasp (30 vs 95\,g against a pooled physics
+calibration) but did not improve transportation when used inside the controller. The advantage is specific: there is no advantage over
+L1 at 0.2\,kg, a broader pre-registered evaluation did not establish superiority of the version without the governor over NMPC with
+shared mass handling ($-0.6$\pp{} [$-5.9$, $+4.6$]), every controller fails with an added 20\,ms actuation latency, and as a general
+quadrotor controller a port of that version ranks sixth of nine on an independent benchmark. All results are from simulation; no physical
+deployment is claimed.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_system_model}
+\input{sections/04_controller}
+\input{sections/05_heading}
+\input{sections/06_methodology}
+\input{sections/07_results}
+\input{sections/08_envelope}
+\input{sections/09_broader}
+\input{sections/10_mass_estimation}
+\input{sections/11_ablations}
+\input{sections/12_discussion}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\input{sections/A_reproducibility}
+
+\end{document}
+% Cups_Y1106

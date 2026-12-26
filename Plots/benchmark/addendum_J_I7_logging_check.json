@@ -1,0 +1,30 @@
+[
+ {
+  "flight": "ours_V4_m300_w2_line_0.3kg_seed350.npz",
+  "stored_with_v4p_log": true,
+  "reflown_without": true,
+  "identical": {
+   "log": true,
+   "floor_t": true,
+   "blew_up": true,
+   "fmax": true,
+   "handling": true
+  },
+  "all_identical": true,
+  "energy_only_in_logged_run": true
+ },
+ {
+  "flight": "ours_V4_m400_w3_zigzag_0.4kg_seed350.npz",
+  "stored_with_v4p_log": true,
+  "reflown_without": true,
+  "identical": {
+   "log": true,
+   "floor_t": true,
+   "blew_up": true,
+   "fmax": true,
+   "handling": true
+  },
+  "all_identical": true,
+  "energy_only_in_logged_run": true
+ }
+]

@@ -1,0 +1,80 @@
+{
+ "note": "Settings chosen by tune.py (equal budget, PREREGISTRATION.md). Frozen before the test flights on seeds 500-519.",
+ "settings": {
+  "ours": {
+   "k_obs": 2.8827,
+   "wn_gust": 8.8835,
+   "gust_full": 0.0324,
+   "zeta": 0.8007
+  },
+  "nf": {
+   "q": 0.37,
+   "ks": 0.035,
+   "r": 0.7345,
+   "lam": 0.0047,
+   "zeta": 1.3958
+  },
+  "l1": {
+   "a": 4.7232,
+   "wc": 35.3501,
+   "zeta": 1.1286
+  },
+  "indi": {
+   "fc": 3.3456,
+   "zeta": 0.5122
+  },
+  "pidi": {
+   "ki": 0.5405,
+   "a_max": 9.3592,
+   "zeta": 1.2824
+  },
+  "nmpc": {
+   "w_pos": 1.9212,
+   "w_acc": 0.8933,
+   "k_dob": 2.2225,
+   "zeta": 1.2197
+  }
+ },
+ "seeds": {
+  "tune": [
+   300,
+   309
+  ],
+  "dev": [
+   300,
+   319
+  ],
+  "test_old": [
+   200,
+   204
+  ],
+  "test_new": [
+   500,
+   519
+  ],
+  "train_nf": [
+   400,
+   415
+  ]
+ },
+ "loads": [
+  0.1,
+  0.2,
+  0.3,
+  0.4,
+  0.5
+ ],
+ "heavy": [
+  0.3,
+  0.4,
+  0.5
+ ],
+ "trajs": [
+  "line",
+  "zigzag"
+ ],
+ "winds": [
+  1.0,
+  2.0
+ ]
+}

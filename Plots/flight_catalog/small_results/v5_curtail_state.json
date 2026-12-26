@@ -1,0 +1,37 @@
+{
+ "rejected": {
+  "+ki4+task+tds10c0.2f": {
+   "why": [
+    "N2 count",
+    "N2 bound"
+   ],
+   "after": 225,
+   "t": "2026-11-29 00:03"
+  },
+  "+ki4+task+tds10c0.4f": {
+   "why": [
+    "N2 count",
+    "N2 bound"
+   ],
+   "after": 227,
+   "t": "2026-11-29 00:03"
+  },
+  "+ki4+task+tds10c0.1f": {
+   "why": [
+    "N2 count",
+    "N2 bound",
+    "N4"
+   ],
+   "after": 649,
+   "t": "2026-11-29 00:04"
+  }
+ },
+ "log": [
+  "23:26 batch: 280 of 1883 remaining delivery flights, alive ['+ki4+task+tds10c0.1f', '+ki4+task+tds10c0.2f', '+ki4+task+tds10c0.4f']",
+  "23:48 batch: 280 of 1603 remaining delivery flights, alive ['+ki4+task+tds10c0.1f', '+ki4+task+tds10c0.2f', '+ki4+task+tds10c0.4f']",
+  "00:03 rejected +ki4+task+tds10c0.2f after 225 of 800 missions: N2 count, N2 bound",
+  "00:03 rejected +ki4+task+tds10c0.4f after 227 of 800 missions: N2 count, N2 bound",
+  "00:04 rejected +ki4+task+tds10c0.1f after 649 of 800 missions: N2 count, N2 bound, N4",
+  "01:16 done; survivors []"
+ ]
+}

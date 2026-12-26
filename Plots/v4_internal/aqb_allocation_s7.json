@@ -1,0 +1,5 @@
+{"seed": 7, "note": "AdaptiveQuadBench development seed 7, all 21 cells x 100 trials; original port (ours_v4) re-run into results_v4i reproduces the stored cells exactly (21/21); ours_v4alloc = V4 port with V4's yaw-last allocation (aqb_ours_alloc.py)",
+ "trials_beyond_1m": {"original": 126, "corrected": 120, "torque_cells_original": 6, "torque_cells_corrected": 0, "payload_and_rotoreff_unchanged": 120},
+ "trials_changed": 33, "cells_with_any_change": ["torque_random", "torque_hover", "torque_circle", "rotoreff_circle"],
+ "dev_score_geomean_median_rmse": {"original": 0.1294, "corrected": 0.1293},
+ "verdict": "confirmed unintended discrepancy; saturation is rare (0.5-2.5 % of steps in torque cells, ~0 in the payload / rotor-efficiency cells that set the 6th place); correction removes 6 torque-cell failures and leaves the development score and ranking unchanged; hypothesis closed"}

@@ -1,0 +1,8 @@
+mujoco>=3.3
+gymnasium>=1.0
+stable-baselines3>=2.3
+torch            # CPU build is enough: pip install torch --index-url https://download.pytorch.org/whl/cpu
+numpy
+matplotlib
+pillow
+tensorboard      # optional, only with train.py --tb

@@ -1,0 +1,62 @@
+{
+ "base": {
+  "finished": 50,
+  "per_load": {
+   "0.3": 19,
+   "0.4": 18,
+   "0.5": 13
+  },
+  "slip_pct": 9.8,
+  "tilt_rms": 13.1,
+  "reach_cm": 20.2,
+  "shift_deg": 0.0
+ },
+ "mm,k=1": {
+  "finished": 50,
+  "per_load": {
+   "0.3": 18,
+   "0.4": 17,
+   "0.5": 15
+  },
+  "slip_pct": 7.8,
+  "tilt_rms": 12.0,
+  "reach_cm": 11.5,
+  "shift_deg": 17.2
+ },
+ "mm,k=1.5": {
+  "finished": 53,
+  "per_load": {
+   "0.3": 18,
+   "0.4": 19,
+   "0.5": 16
+  },
+  "slip_pct": 6.3,
+  "tilt_rms": 11.3,
+  "reach_cm": 9.6,
+  "shift_deg": 21.0
+ },
+ "mm,k=2": {
+  "finished": 55,
+  "per_load": {
+   "0.3": 19,
+   "0.4": 20,
+   "0.5": 16
+  },
+  "slip_pct": 6.6,
+  "tilt_rms": 11.6,
+  "reach_cm": 8.2,
+  "shift_deg": 23.6
+ },
+ "hang": {
+  "finished": 54,
+  "per_load": {
+   "0.3": 18,
+   "0.4": 19,
+   "0.5": 17
+  },
+  "slip_pct": 9.3,
+  "tilt_rms": 12.1,
+  "reach_cm": 3.5,
+  "shift_deg": 37.7
+ }
+}

@@ -1,0 +1,1 @@
+{"choice": "yaw_aw", "spec": {"yaw_int": {"ti": 0.5, "aw": true}}, "decided": "2026-11-29, diagnostic seeds 305-309: yaw_aw moved its mechanism metric (integral at clamp 8.8 -> 2.9 %, yaw clip 18.0 -> 14.8 %); yaw_damp moved none (heading error, yaw clip, integral clamp unchanged)"}

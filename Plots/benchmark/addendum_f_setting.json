@@ -1,0 +1,53 @@
+{
+ "integral": "ki4",
+ "rows": {
+  "": {
+   "delivered": 288,
+   "agile": 0,
+   "loaded": 16,
+   "track": 28.118116510726644
+  },
+  "+task": {
+   "delivered": 289,
+   "agile": 19,
+   "loaded": 19,
+   "track": 28.118116510726644
+  },
+  "+ti0.5+task": {
+   "delivered": 185,
+   "agile": 20,
+   "loaded": 16,
+   "track": 1.5979940938247463
+  },
+  "+ti1+task": {
+   "delivered": 242,
+   "agile": 20,
+   "loaded": 17,
+   "track": 2.4732931079430998
+  },
+  "+ti2+task": {
+   "delivered": 265,
+   "agile": 20,
+   "loaded": 19,
+   "track": 4.623020366108235
+  },
+  "+ti4+task": {
+   "delivered": 279,
+   "agile": 20,
+   "loaded": 18,
+   "track": 8.280458451958395
+  },
+  "+ki1+task": {
+   "delivered": 289,
+   "agile": 19,
+   "loaded": 19,
+   "track": 9.991046494304666
+  },
+  "+ki4+task": {
+   "delivered": 290,
+   "agile": 20,
+   "loaded": 18,
+   "track": 4.0184471900726955
+  }
+ }
+}

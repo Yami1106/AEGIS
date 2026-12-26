@@ -1,0 +1,85 @@
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{Why AEGIS works in its intended application.} The transport task rewards staying in the corridor and protecting the payload
+more than tracking precision. \aegis{} keeps the CoM offset small (reach), compensates the parcel at the grasp instant (prior), limits the
+total horizontal command while carrying, measures the wind directly (observer) and turns the CoM offset upwind so the wind restores rather
+than destabilizes heading. The governor then prevents the remaining heading upsets from escalating into saturation and wind-up. These are
+the mechanisms the failure diagnosis identified, and the ablations show that the mission-layer pieces (prior, reach) and the gust-adaptive
+gains carry most of the effect.
+
+\paragraph{Why the advantage varies.} With light parcels the CoM offset, the grasp transient and the weathervane moment are small, every
+competent controller succeeds, and the advantage vanishes (0.2\,kg in K; 0.075\,kg in J). As mass rises, the grasp transient and the yaw
+disturbance grow, and the integrated handling matters more. In weak wind every configuration delivers more than 93\,\% of missions, so the
+advantage is specific to strong gusts.
+
+\paragraph{How gradual heading recovery helps.} The governor does not create yaw authority. It changes the reference so that the yaw loop
+is not asked to recover an unrecoverable angle at once. The development mechanism evidence (half the heading-loss episodes with the same
+yaw request) and the independent delivery gain at every mass and gust level point the same way.
+
+\paragraph{Why canonical V4 is weaker in general-purpose rotational tests.} \aegis{}'s design trades disturbance rejection for payload
+protection. Stiffer rotational rejection (integral action, torque observers) improved general tracking but lost parcels in our task.
+AdaptiveQuadBench rewards exactly that stiffness under torque, rotor-efficiency and model-uncertainty disturbances, and the port also lacks
+the yaw-last allocator. A sixth-of-nine ranking is therefore consistent with the design intent, but it is a real limitation for general use.
+
+\paragraph{How shared-component comparisons change the interpretation.} Shared mass handling improved NMPC and INDI substantially, so part of
+any complete-system advantage lies in the mission layer. In K the advantage over shared NMPC survived ($+6.6$\pp{} for \vfour{}, $+12.7$\pp{}
+for \aegis{}); in J's broader conditions it did not (inconclusive, $-0.6$\pp{}). The defensible statement is therefore specific to the
+registered strong-gust, medium-parcel envelope.
+
+\paragraph{Control versus hardware limits.} Feasible-demand heading losses and the grasp transient are control-related; failures where the
+wind's yaw moment exceeds the rotor yaw room, and the strongest-gust cells, are hardware-related (rotor-drag yaw authority). The 0.40\,g
+limit is a deliberate trade that converts some potential crashes into slower, safer flight.
+
+\paragraph{Practical significance.} Within 0.2--0.4\,kg, an estimated 90\,\% delivery up to 2.75\,m/s RMS gust and roughly three in four
+deliveries over gust levels up to 4.1\,m/s RMS in simulation, against 43--62\,\% for tuned competitors, would be a meaningful operational
+margin if it transferred to hardware; that transfer is untested.
+
+\paragraph{Mass-estimation implications.} Better early mass estimates are not automatically better control: the reach must not react to an
+early estimate, and the prior's conservative grasp-instant compensation already captures most of the benefit.
+
+\section{Limitations}\label{sec:limitations}
+\begin{itemize}
+\item \textbf{Simulation only.} All results come from MuJoCo and RotorPy; there is no hardware validation and no claim of deployment readiness.
+\item \textbf{Simplified payload and grasp.} The parcel is an attached point mass; there is no grasp-contact model. Payload-acceleration
+threshold exceedance is a surrogate, never observed parcel slipping.
+\item \textbf{Operating range.} The independent claim covers 0.2--0.4\,kg under gust levels $\times1.5$--$\times3$; the range was selected after
+development results. No advantage over L1 at 0.2\,kg.
+\item \textbf{Shared-component NMPC.} Addendum J does not establish superiority of \vfour{} over NMPC with shared mass handling in broader
+conditions ($-0.6$\pp{} [$-5.9$, $+4.6$]).
+\item \textbf{General-purpose control.} The V4 port ranks sixth of nine on AdaptiveQuadBench and is weak against rotor-efficiency loss, torque
+disturbances and model uncertainty; \aegis{} itself was not evaluated there.
+\item \textbf{Yaw authority.} Rotor-drag yaw (0.32\,N\,m) bounds heading; the governor cannot overcome a wind moment above the available room.
+\item \textbf{Latency.} With an added 20\,ms actuation latency all controllers delivered 0 of 200 in J; this is distinct from the benchmark's
+delay margin (0.06\,s for the V4 port).
+\item \textbf{Mass-estimation integration.} The learned estimator improved accuracy (with a pooled physics baseline) but not transport.
+\item \textbf{Threshold uncertainty.} Reliability thresholds are model estimates with confidence intervals, not guarantees; the \aegis{} fit has no
+$\times1$ missions.
+\item \textbf{Mechanism evidence.} Heading-loss metrics come from development data; K did not log heading.
+\item \textbf{Interpreter dependence.} Bit-for-bit reproduction requires the archive interpreter (MuJoCo 3.16.0); another build flips about
+10 of 120 outcomes.
+\item \textbf{Hardware transfer.} Rotor dynamics, aerodynamics of the arm and parcel, servo behaviour and estimation delays will differ on a real
+vehicle.
+\end{itemize}
+
+\section{Future Work}\label{sec:future}
+\begin{enumerate}
+\item Physical validation on a manipulator-equipped quadrotor, starting with the grasp transient and heading in a wind tunnel.
+\item Grasp and contact modelling so that payload retention can be simulated rather than thresholded.
+\item Yaw-authority management: allocation and vehicle design (tilted rotors, arm placement) that enlarge the usable yaw room.
+\item Actuator-aware payload acceleration constraints that account for rotation and arm motion, not only the commanded translation.
+\item Payload estimation that is robust to latency and offsets, and a downstream use of rapid identification that does not disturb the reach.
+\item Wider payload envelopes, especially the light and heaviest parcels where the advantage disappears.
+\end{enumerate}
+
+\section{Conclusion}\label{sec:conclusion}
+\aegis{} integrates established flight-control techniques into a payload-aware controller for transporting unknown parcels in strong wind,
+and adds gradual heading recovery, a heading-reference governor motivated by a systematic failure diagnosis. In a pre-registered simulation
+evaluation on reserved seeds, \aegis{} delivered more 0.2--0.4\,kg parcels in strong gusts than every competently tuned competitor we tested,
+including complete-system L1 ($+19.7$\pp{}) and NMPC with our shared mass handling ($+12.7$\pp{}), and gradual heading recovery alone added
+$+6.1$\pp{} over \vfour{} without reducing payload protection. The operating envelope is quantified with uncertainty, and the
+learning-assisted mass estimator is reported as a separate estimation result whose downstream integration failed. The advantage is
+specific: it vanishes for light parcels and weak wind, it was not established against shared-component NMPC in broader conditions, and as a
+general quadrotor controller the V4 port ranks sixth of nine. AEGIS is not the best controller at everything; within its defined envelope,
+and in simulation, it is a particularly effective controller for robust aerial transportation.
+
+% Cups_Y1106

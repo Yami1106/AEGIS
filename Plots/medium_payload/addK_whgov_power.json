@@ -1,0 +1,29 @@
+{
+ "method": "mission-level binomial simulation, 1600 matched missions (K-B: independent wind per mission, clusters of 2 paths treated as independent), 2000 replications; claim rule = one-sided exact McNemar p<0.05 AND normal-approx 95% lower bound of the paired difference > 0",
+ "results": {
+  "replication effect (+6.0 pp)": {
+   "p_win": 0.06736111111111111,
+   "p_loss": 0.006944444444444444,
+   "power_mcnemar": 1.0,
+   "power_claim_rule": 1.0
+  },
+  "half replication effect": {
+   "p_win": 0.03715277777777778,
+   "p_loss": 0.006944444444444444,
+   "power_mcnemar": 1.0,
+   "power_claim_rule": 1.0
+  },
+  "first-test x2 effect (+3.3 pp, 9:5 of 120)": {
+   "p_win": 0.075,
+   "p_loss": 0.041666666666666664,
+   "power_mcnemar": 0.9845,
+   "power_claim_rule": 0.975
+  },
+  "half first-test effect": {
+   "p_win": 0.058333333333333334,
+   "p_loss": 0.041666666666666664,
+   "power_mcnemar": 0.6495,
+   "power_claim_rule": 0.562
+  }
+ }
+}

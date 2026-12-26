@@ -1,0 +1,56 @@
+[
+ {
+  "case": "nominal zigzag 0.1 310",
+  "arm": "v4",
+  "vs": "stored complete V4 (v4p)",
+  "identical": true
+ },
+ {
+  "case": "nominal zigzag 0.1 310",
+  "arm": "v4instr",
+  "vs": "stored complete V4 (v4p), instrumented",
+  "identical": true
+ },
+ {
+  "case": "nominal zigzag 0.1 310",
+  "arm": "v4pert",
+  "vs": "stored V4_PERT (W1 stage A)",
+  "identical": true
+ },
+ {
+  "case": "combined line 0.5 312",
+  "arm": "v4",
+  "vs": "stored complete V4 (v4p)",
+  "identical": true
+ },
+ {
+  "case": "combined line 0.5 312",
+  "arm": "v4instr",
+  "vs": "stored complete V4 (v4p), instrumented",
+  "identical": true
+ },
+ {
+  "case": "combined line 0.5 312",
+  "arm": "v4pert",
+  "vs": "stored V4_PERT (W1 stage A)",
+  "identical": true
+ },
+ {
+  "case": "torque_osc zigzag 0.3 313",
+  "arm": "v4",
+  "vs": "stored complete V4 (v4p)",
+  "identical": true
+ },
+ {
+  "case": "torque_osc zigzag 0.3 313",
+  "arm": "v4instr",
+  "vs": "stored complete V4 (v4p), instrumented",
+  "identical": true
+ },
+ {
+  "case": "torque_osc zigzag 0.3 313",
+  "arm": "v4pert",
+  "vs": "stored V4_PERT (W1 stage A)",
+  "identical": true
+ }
+]

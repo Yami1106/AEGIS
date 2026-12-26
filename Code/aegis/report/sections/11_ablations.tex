@@ -1,0 +1,46 @@
+\section{Ablation Studies and Negative Results}\label{sec:ablation}
+
+Each result below comes from its own development experiment with its own baseline; effects are not additive and rows with different
+failure rules are not compared (\figref{fig:ablation}).
+
+\paragraph{What the components contribute.}
+\begin{itemize}
+\item \textbf{Temporary 0.3\,kg prior:} the largest contributor of the mission layer. Weighing only: 1576 of 2240 vs 1963 with the prior;
+true mass from the grasp (oracle): 1610. A paired decomposition attributes $+15$ to $+17$\pp{} to the prior and little to the carrying
+wrist; for light parcels it removes about 90\,\% of the reach and weighing-window failures.
+\item \textbf{Gust-adaptive attitude stiffness:} the largest single effect in the historical factorial (88--89\,\% vs 45--51\,\% finished,
+under an earlier finishing rule; not re-run under the delivery rule).
+\item \textbf{Inertia-scaled arm damping:} large against no damping (historical factorial: 88--89 vs 72--78\,\%), small against a tuned
+constant damping (625 to 639 of 1,200 summed over six controllers; only INDI reached unadjusted $p<0.05$).
+\item \textbf{Payload-aware reach:} 974 vs 905 of 1,120 against a fixed balancing pose.
+\item \textbf{Acceleration limit only while carrying:} no delivery cost (289 vs 288 of 400) and it restored agile flight without a parcel.
+\item \textbf{Momentum observer:} no delivery effect in the historical factorial; its benefit appears in the independent benchmark's wind and
+force cells.
+\end{itemize}
+
+\paragraph{Rejected modifications, and what they teach.}
+\begin{itemize}
+\item \textbf{Stiffer disturbance rejection costs parcels.} Attitude integral action (185--279 vs 290 of 400) and torque disturbance
+observers at every gain (226--284 vs 290) improved general tracking but lost deliveries: aggressive rejection transmits the disturbance to
+the payload.
+\item \textbf{Defect fixes without delivery evidence.} The body-frame arm-momentum derivative (M1) removed verified feed-forward noise but
+changed delivery by $+4$/$-5$ in two interpreters; the observer handover at the weighing (M2) removed a 2\,N thrust overshoot with no
+delivery change; heading anti-windup (M3) $+2$/$+3$, not significant.
+\item \textbf{More actuation is not more control.} Arm-yaw heading actuation reduced delivery (40 vs 49 of 60); attitude feed-forward from the
+desired attitude was harmful (1 vs 47 of 60, estimate noise).
+\item \textbf{Posture shaping.} A bounded posture profile (V4-P) delivered 70 vs 75 of 120; the prior already neutralizes the reach transient.
+\item \textbf{Whole-body control (W1)} and \textbf{reinforcement learning} (an arm shock absorber, a pickup residual, a supervisor) did not
+improve on the analytic rules in development; RL was not pursued into a registered test.
+\item \textbf{Learned mass estimates in the loop} reduced delivery (\secref{sec:mass}).
+\end{itemize}
+The one direct modification that survived every stage was gradual heading recovery, which targets the dominant failure mechanism without
+demanding more from the scarce yaw channel.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{fig17_ablations}
+\caption{Ablations and rejected modifications (development; each row against its own baseline).}
+\label{fig:ablation}
+\end{figure}
+
+% Cups_Y1106

@@ -1,0 +1,489 @@
+{
+ "job_list_sha256": "65a8047528ef08022af19a4a616912ed9796d6f4e1dd91502b511dd75665ab05",
+ "n_jobs": 15600,
+ "nmpc_b_zeta": "setting",
+ "alt_job_list_sha256_other_nmpc_b_zeta": "e91fc16998a5db2b622d8079eeb534b417eb57f535179e366ba2a9d05c67e6f7",
+ "parts": {
+  "core": {
+   "sha256": "9b285456f169d9f7221f41921debd00cb5ef42fe6dff8fcd44a9a9be856eb549",
+   "n": 8800
+  },
+  "subsets": {
+   "sha256": "680d0bfee564357e169ea84a323d230a2575fdcf7c263f6b48cb03db134606cc",
+   "n": 3600
+  },
+  "grasp": {
+   "sha256": "95ca78bef52d4ea60d95fe2c593ab215c3a630fd6c8ba6db6dffca83ccce9f86",
+   "n": 3200
+  }
+ },
+ "counts": {
+  "addj/core": 8800,
+  "addj/subsets": 3600,
+  "addj/grasp_final_p03": 800,
+  "addj/grasp_final_p00": 800,
+  "addj/grasp_final_p015": 800,
+  "addj/grasp_final_p045": 800
+ },
+ "configs": {
+  "V4": {
+   "method": "ours",
+   "params": {
+    "gust_full": 0.0324,
+    "k_obs": 2.8827,
+    "wn_gust": 8.8835,
+    "zeta": 0.8007
+   },
+   "pert": {
+    "acc_cap": 3.9240000000000004,
+    "att_wn": 8.8835,
+    "cap_task": true,
+    "cmd_tau": 0.0,
+    "handling": {
+     "adapt_mass": false,
+     "adapt_model": false,
+     "prior": 0.3,
+     "probe": 0.0,
+     "wrist": 0.6
+    },
+    "pos_ki": 4.0,
+    "wind_heading": true,
+    "yaw_ti": 0.5
+   }
+  },
+  "NMPC_A": {
+   "method": "nmpc",
+   "params": {
+    "k_dob": 4.5625011778468,
+    "w_acc": 0.8454516909612804,
+    "w_pos": 10.220955504484984,
+    "zeta": 0.8168487488292158
+   },
+   "pert": {
+    "acc_cap": 2.4525,
+    "damping_conv": 0.25,
+    "handling": {
+     "adapt_mass": false,
+     "adapt_model": false,
+     "prior": 0.3,
+     "probe": 0.0,
+     "wrist": 0.6
+    },
+    "wind_heading": true,
+    "yaw_ti": 0.5
+   }
+  },
+  "NMPC_B": {
+   "method": "nmpc",
+   "params": {
+    "k_dob": 4.5625011778468,
+    "w_acc": 0.8454516909612804,
+    "w_pos": 10.220955504484984,
+    "zeta": 0.8168487488292158
+   },
+   "pert": {
+    "acc_cap": 2.4525,
+    "handling": {
+     "adapt_mass": false,
+     "adapt_model": false,
+     "prior": 0.3,
+     "probe": 0.0,
+     "wrist": 0.6
+    },
+    "wind_heading": true,
+    "yaw_ti": 0.5
+   }
+  },
+  "INDI_A": {
+   "method": "indi",
+   "params": {
+    "fc": 3.3456,
+    "zeta": 0.5122
+   },
+   "pert": {
+    "acc_cap": 2.4525,
+    "damping_conv": 0.5,
+    "handling": {
+     "adapt_mass": false,
+     "adapt_model": false,
+     "prior": 0.3,
+     "probe": 0.0,
+     "wrist": 0.6
+    },
+    "wind_heading": true,
+    "yaw_ti": 0.5
+   }
+  },
+  "INDI_B": {
+   "method": "indi",
+   "params": {
+    "fc": 3.3456,
+    "zeta": 0.8
+   },
+   "pert": {
+    "acc_cap": 2.4525,
+    "handling": {
+     "adapt_mass": false,
+     "adapt_model": false,
+     "prior": 0.3,
+     "probe": 0.0,
+     "wrist": 0.6
+    },
+    "wind_heading": true,
+    "yaw_ti": 0.5
+   }
+  },
+  "L1_A": {
+   "method": "l1",
+   "params": {
+    "a": 4.7232,
+    "wc": 35.3501,
+    "zeta": 1.1286
+   },
+   "pert": {
+    "acc_cap": 2.4525,
+    "damping_conv": 0.25,
+    "handling": {
+     "adapt_mass": false,
+     "adapt_model": false,
+     "prior": 0.3,
+     "probe": 0.0,
+     "wrist": 0.6
+    },
+    "wind_heading": true,
+    "yaw_ti": 0.5
+   }
+  },
+  "L1_B": {
+   "method": "l1",
+   "params": {
+    "a": 4.7232,
+    "wc": 35.3501,
+    "zeta": 0.25
+   },
+   "pert": {
+    "acc_cap": 2.4525,
+    "handling": {
+     "adapt_mass": false,
+     "adapt_model": false,
+     "prior": 0.3,
+     "probe": 0.0,
+     "wrist": 0.6
+    },
+    "wind_heading": true,
+    "yaw_ti": 0.5
+   }
+  },
+  "NF_A": {
+   "method": "nf",
+   "params": {
+    "ks": 0.035,
+    "lam": 0.0047,
+    "q": 0.37,
+    "r": 0.7345,
+    "zeta": 1.3958
+   },
+   "pert": {
+    "acc_cap": 2.4525,
+    "damping_conv": 0.5,
+    "handling": {
+     "adapt_mass": false,
+     "adapt_model": false,
+     "prior": 0.3,
+     "probe": 0.0,
+     "wrist": 0.6
+    },
+    "wind_heading": true,
+    "yaw_ti": 0.5
+   }
+  },
+  "NF_B": {
+   "method": "nf",
+   "params": {
+    "ks": 0.035,
+    "lam": 0.0047,
+    "q": 0.37,
+    "r": 0.7345,
+    "zeta": 0.5
+   },
+   "pert": {
+    "acc_cap": 2.4525,
+    "handling": {
+     "adapt_mass": false,
+     "adapt_model": false,
+     "prior": 0.3,
+     "probe": 0.0,
+     "wrist": 0.6
+    },
+    "wind_heading": true,
+    "yaw_ti": 0.5
+   }
+  },
+  "PIDI_A": {
+   "method": "pidi",
+   "params": {
+    "a_max": 9.3592,
+    "ki": 0.5405,
+    "zeta": 1.2824
+   },
+   "pert": {
+    "acc_cap": 2.4525,
+    "damping_conv": 0.25,
+    "handling": {
+     "adapt_mass": false,
+     "adapt_model": false,
+     "prior": 0.3,
+     "probe": 0.0,
+     "wrist": 0.6
+    },
+    "wind_heading": true,
+    "yaw_ti": 0.5
+   }
+  },
+  "PIDI_B": {
+   "method": "pidi",
+   "params": {
+    "a_max": 9.3592,
+    "ki": 0.5405,
+    "zeta": 0.5
+   },
+   "pert": {
+    "acc_cap": 2.4525,
+    "handling": {
+     "adapt_mass": false,
+     "adapt_model": false,
+     "prior": 0.3,
+     "probe": 0.0,
+     "wrist": 0.6
+    },
+    "wind_heading": true,
+    "yaw_ti": 0.5
+   }
+  }
+ },
+ "manifest": {
+  "manifest_blob_sha256": "b3b18fad30e97e09e28d764969399edccd6b934e2bc5b72f8d1140e8a89176cb",
+  "registered_sha256": "b3b18fad30e97e09e28d764969399edccd6b934e2bc5b72f8d1140e8a89176cb",
+  "sha_ok": true,
+  "params_match_manifest": true,
+  "v4_jobs_checked": 5200,
+  "v4_eval_jobs": 2000,
+  "failures": [],
+  "n_fail": 0,
+  "ok": true
+ },
+ "matching": {
+  "addj/core": {
+   "missions": 800,
+   "configurations": [
+    "INDI_A",
+    "INDI_B",
+    "L1_A",
+    "L1_B",
+    "NF_A",
+    "NF_B",
+    "NMPC_A",
+    "NMPC_B",
+    "PIDI_A",
+    "PIDI_B",
+    "V4"
+   ],
+   "mismatched": 0,
+   "controller_constant": true
+  },
+  "addj/subsets": {
+   "missions": 1200,
+   "configurations": [
+    "INDI_A",
+    "L1_A",
+    "V4"
+   ],
+   "mismatched": 0,
+   "controller_constant": true
+  },
+  "output_files_unique": true,
+  "ok": true
+ },
+ "seeds": {
+  "j_seeds": "1600-1619, 4000-4009",
+  "overlap_K": [],
+  "overlap_K_old_superset": [],
+  "k_seed_range": "24000-24799 (800 seeds)",
+  "overlap_replication": [],
+  "overlap_flown": [],
+  "npz_scanned": 215094,
+  "distinct_flown_seeds": 360,
+  "aqb_seeds_flown": [
+   7,
+   42
+  ],
+  "aqb_2026_flown": false,
+  "addj_folder_exists": false,
+  "ok": true
+ },
+ "clusters": {
+  "addj/core": {
+   "missions_per_config": 800,
+   "realisations": 100,
+   "missions_per_realisation": [
+    [
+     8,
+     100
+    ]
+   ],
+   "realisation_within_one_seed": true,
+   "seed_clusters": 20
+  },
+  "addj/subsets": {
+   "missions_per_config": 1200,
+   "realisations": 100,
+   "missions_per_realisation": [
+    [
+     12,
+     100
+    ]
+   ],
+   "realisation_within_one_seed": true,
+   "seed_clusters": 20
+  },
+  "addj/grasp_final": {
+   "missions": 3200,
+   "realisations": 100,
+   "realisation_within_one_seed": true,
+   "seed_clusters": 10
+  },
+  "ok": true
+ },
+ "files": {
+  "config.json": "5b0b613c865454db7dc4bf31a569cd81b49584193d7e4ed5122425cda6dc7560",
+  "damping_factorial_setting.json": "e2ea43e442d7d64391adfac9900d7ba58da20c173611d823d2b39ea4c322927f",
+  "nmpc_track_setting.json (local, H.OUT)": "f40800a2b9b766700ee25510c15f421c6010124f9828a2814f9524c89f0a6c70",
+  "addendum_J_repro_aerial_contact.json": "6aad57dcbdee99c3b01ba6a657d1dbc6721c175c4a7fd0734c9b4f74d3c6fae8",
+  "repro_registered": "6aad57dcbdee99c3b01ba6a657d1dbc6721c175c4a7fd0734c9b4f74d3c6fae8",
+  "repro_ok": true,
+  "harness.py": "ca7a7f2020c2a735c6a1155dff389d950e88bd69a19d4b7feb4ec5ce002d5e0d",
+  "experiments.py": "f5053219462588539abfd93ac5cae190a393a5cebca3d578307af31843c9ec74",
+  "grasp_ml.py": "e68c8fe7eae296f037d1a14d7fbdabdc84197830ff865c07f90560d430038469",
+  "head": "34ed5ac4c882e394dfc3235ca9fd286e27c8e7af"
+ },
+ "aqb": {
+  "config": {
+   "seed": 2026,
+   "controllers": [
+    "geo",
+    "geo-a",
+    "l1geo",
+    "indi-a",
+    "xadap",
+    "mpc",
+    "l1mpc",
+    "ours_v1",
+    "ours_v4"
+   ],
+   "cells": 21,
+   "consts": {
+    "EXPS": "(\"no\", \"wind\", \"uncertainty\", \"force\", \"torque\", \"rotoreff\", \"payload\")",
+    "TRAJS": "(\"random\", \"hover\", \"circle\")",
+    "N_TRIALS": "100",
+    "W2F_TRIALS": "50",
+    "W2F": "{\"wind\": np.arange(0, 10.01, 1.0), \"force\": np.arange(0, 8.01, 1.0), \"torque\": np.arange(0, 0.501, 0.05), \"rotoreff\": np.arange(0, 0.601, 0.1), \"payload\": np.arange(0, 2.001, 0.25), \"uncertainty\": np.arange(0, 0.901, 0.1)}"
+   },
+   "commits": {
+    "AdaptiveQuadBench": "d4c273861aa0ce6750818af0b1b63a2a40408e52",
+    "rotorpy": "07e6e2c57d55fc563ac55f9c44153c2769f0ae73"
+   },
+   "files": {
+    "aqb_eval.py": "0eee7036475bef157f5184f14b6943987730c9cd6d757a312e005d0d9f5bc06b",
+    "aqb_ours.py": "6240c1d95e759af71fd52f0fc90470234919d44b326dc7c22f06c9840b28305a",
+    "aqb_original.py": "a2def2940f7a12ecaa30bc5a1f0e9ffb43d9fa6cc88544c4f147d3ed25183935"
+   }
+  },
+  "config_sha256": "277a442a8694cc7a5d0e5c3cbec0d971223c973840749bde69d082919054601c",
+  "ours_aqb_port_unchanged_since_frozen": true,
+  "commands": [
+   "../Capstone_local_files/adaptivequadbench/venv/Scripts/python.exe Code/paper/aqb_eval.py cells --seed 2026 --workers 12 --ctrls geo geo-a l1geo indi-a xadap ours_v1 ours_v4",
+   "../Capstone_local_files/adaptivequadbench/venv/Scripts/python.exe Code/paper/aqb_eval.py when2fail --seed 2026 --workers 12 --ctrls geo geo-a l1geo indi-a xadap ours_v1 ours_v4",
+   "../Capstone_local_files/adaptivequadbench/venv/Scripts/python.exe Code/paper/aqb_eval.py delay --seed 2026 --ctrls geo geo-a l1geo indi-a xadap ours_v1 ours_v4",
+   "WSL (wsl_env.sh, AQB_ROOT=~/aqb_wsl/AdaptiveQuadBench, AQB_OUT=<local>/adaptivequadbench/results): python Code/paper/aqb_eval.py cells --seed 2026 --workers 12 --ctrls mpc l1mpc",
+   "WSL: python Code/paper/aqb_eval.py when2fail --seed 2026 --workers 12 --ctrls mpc l1mpc",
+   "WSL: python Code/paper/aqb_eval.py delay --seed 2026 --ctrls mpc l1mpc",
+   "../Capstone_local_files/adaptivequadbench/venv/Scripts/python.exe Code/paper/aqb_eval.py report --seed 2026"
+  ],
+  "cells_s2026_exists": false,
+  "notes": [
+   "aqb_eval.report() keeps only controllers with all 21 cell files, so ours_v5 (not flown in J) drops out of the seed-2026 tables automatically.",
+   "The stored WSL scripts call /mnt/c/Users/Yami/Downloads/Capstone/Code/paper/aqb_eval.py (the main checkout): J must be launched from a checkout at the J commit.",
+   "The original Addendum H run used --workers 16; under the balanced profile pool_run caps workers at the shared budget (14), and 12 is used here. Trials are seeded by index, so the worker count does not change results."
+  ]
+ },
+ "compute": {
+  "flights": {
+   "default": 10800,
+   "nmpc": 1600,
+   "grasp": 3200
+  },
+  "total_flights": 15600,
+  "mujoco_hours_on_workers": 5.6,
+  "workers": 12,
+  "aqb_hours": 1.5,
+  "total_hours": 7.1,
+  "range_hours": [
+   6.0,
+   9.3
+  ],
+  "basis": "envelope/m1: 1400 flights in 1.13 h on 6 workers = 17.5 s per flight-worker; NMPC tracking blocks about 20 % slower; grasp flights stop at 6.2 s (about one third). Range x0.8-x1.4 for contention at 12 workers."
+ },
+ "interpretations": [
+  {
+   "id": "I1",
+   "item": "NMPC (B) damping ratio",
+   "text": "J2 / draft table give no value. Provisional: the tracking setting's own inertia-scaled zeta 0.8168 (`nmpc_track_setting.json`). Alternative: the damping factorial's NMPC choice 0.5. The job-list hash depends on it (both recorded)."
+  },
+  {
+   "id": "I2",
+   "item": "NMPC (A) damping",
+   "text": "'NMPC as in the factorial' read as conventional constant damping zeta 0.25 (factorial `nmpc_conv`) with the tracking setting's w_pos / w_acc / k_dob."
+  },
+  {
+   "id": "I3",
+   "item": "Crosswind wind level",
+   "text": "'2 m/s crosswind + gusts' read as the development convention `HANDLING_WINDS['cross']`: steady [0, 2, 0] m/s plus gusts x1 (the gust level is not stated in J3)."
+  },
+  {
+   "id": "I4",
+   "item": "Intermediate masses",
+   "text": "0.075-0.475 kg flown with `parcel_mass` on the nearest standard load key (0.1 / 0.2 / 0.3 / 0.4 / 0.5), the grasp_ml convention; the key fixes the wind realisation (one per seed x mass)."
+  },
+  {
+   "id": "I5",
+   "item": "Disturbance / sensor subsets: mission grid",
+   "text": "J3 does not state the grid. Built as 20 seeds x 2 paths x 5 masses, centred, gusts x2 (= 200 missions per condition, which matches J7's 3,600 = 3 x 6 x 200)."
+  },
+  {
+   "id": "I6",
+   "item": "'combined' subset condition",
+   "text": "Read as the development 'combined' (v4i_common / w1_dev): 0.06 N m + 0.05 N m at 0.5-3 Hz, motor +-10 %, 3 cm offset at a seeded angle."
+  },
+  {
+   "id": "I7",
+   "item": "Energy logging",
+   "text": "J4's energy metric needs the `v4p_log` logging hook (outermost, logging only; used in every envelope study). It is added to every core and subset job, all configurations."
+  },
+  {
+   "id": "I8",
+   "item": "Mass-estimation training set",
+   "text": "'trained pooled over the four priors' read as `grasp_ml_eval._residual_ridge` on the pooled `train30` sets (seeds 2000-2029) of the four priors (the development source of the draft's 21-23 g); tested on all four priors' final flights pooled (3,200 missions)."
+  },
+  {
+   "id": "I9",
+   "item": "HJ4 p-value",
+   "text": "J5 names a paired seed-cluster bootstrap with Holm over two but no p-value rule. Implemented: one-sided bootstrap p = share of resampled mean differences (ridge - physics) >= 0, 10,000 resamples of the 10 test seeds."
+  },
+  {
+   "id": "I10",
+   "item": "HJ1c / HJ3 'Holm over four / five'",
+   "text": "HJ1c: V4 vs INDI, L1, Neural-Fly, PID + I in (A) (NMPC is HJ1). HJ3: B vs A for the five baselines, two-sided."
+  }
+ ],
+ "all_checks_ok": true
+}

@@ -1,0 +1,1539 @@
+{
+ "source": "registered Addendum K flight files (seeds 24000-24799), frozen loader addk_analysis.load_k; descriptive only",
+ "primary": {
+  "V4": {
+   "n": 1600,
+   "delivered": 1104,
+   "completed": 1353,
+   "exceeded": 249,
+   "path_end": 826,
+   "rmse_completed_median_cm": 15.865162951164107,
+   "rmse_failure_inclusive_median_cm": 17.116349593236947,
+   "rmse_to_failure_median_cm": 17.114162405947777,
+   "energy_median_completed": 797.8738122382592,
+   "rotor_sat_mean_pct": 1.4277024658808932,
+   "duration_median_completed_s": 19.530000686645508
+  },
+  "NMPC + DOB (tuned)": {
+   "n": 800,
+   "delivered": 452,
+   "completed": 610,
+   "exceeded": 158,
+   "path_end": 148,
+   "rmse_completed_median_cm": 28.066813151152836,
+   "rmse_failure_inclusive_median_cm": 32.02922452859063,
+   "rmse_to_failure_median_cm": 30.66332622048412,
+   "energy_median_completed": 796.0534616649079,
+   "rotor_sat_mean_pct": 1.075601400137232,
+   "duration_median_completed_s": 19.540000915527344
+  },
+  "NMPC + DOB (tuned) + prior03_w": {
+   "n": 1600,
+   "delivered": 998,
+   "completed": 1250,
+   "exceeded": 252,
+   "path_end": 293,
+   "rmse_completed_median_cm": 27.28339350545361,
+   "rmse_failure_inclusive_median_cm": 30.515908732282035,
+   "rmse_to_failure_median_cm": 29.694897854099164,
+   "energy_median_completed": 790.0106963574374,
+   "rotor_sat_mean_pct": 0.7335024418148494,
+   "duration_median_completed_s": 19.540000915527344
+  },
+  "INDI (tuned)": {
+   "n": 800,
+   "delivered": 415,
+   "completed": 488,
+   "exceeded": 73,
+   "path_end": 172,
+   "rmse_completed_median_cm": 23.365414347433358,
+   "rmse_failure_inclusive_median_cm": 31.455944862216192,
+   "rmse_to_failure_median_cm": 27.07101436391684,
+   "energy_median_completed": 794.703403021615,
+   "rotor_sat_mean_pct": 0.8658439616988015,
+   "duration_median_completed_s": 19.579999923706055
+  },
+  "INDI (tuned) + prior03_w": {
+   "n": 800,
+   "delivered": 443,
+   "completed": 504,
+   "exceeded": 61,
+   "path_end": 174,
+   "rmse_completed_median_cm": 22.094949661082282,
+   "rmse_failure_inclusive_median_cm": 30.077796425194986,
+   "rmse_to_failure_median_cm": 26.20286924239728,
+   "energy_median_completed": 789.1437629473613,
+   "rotor_sat_mean_pct": 0.5935625,
+   "duration_median_completed_s": 19.56999969482422
+  },
+  "L1 (tuned)": {
+   "n": 1600,
+   "delivered": 886,
+   "completed": 1151,
+   "exceeded": 265,
+   "path_end": 433,
+   "rmse_completed_median_cm": 21.071742879647694,
+   "rmse_failure_inclusive_median_cm": 24.79289773200561,
+   "rmse_to_failure_median_cm": 23.862474683794233,
+   "energy_median_completed": 796.1950128572574,
+   "rotor_sat_mean_pct": 0.9084077867474373,
+   "duration_median_completed_s": 19.579999923706055
+  },
+  "L1 (tuned) + prior03_w": {
+   "n": 800,
+   "delivered": 482,
+   "completed": 595,
+   "exceeded": 113,
+   "path_end": 232,
+   "rmse_completed_median_cm": 20.970771112121138,
+   "rmse_failure_inclusive_median_cm": 24.264221979850863,
+   "rmse_to_failure_median_cm": 23.56488293727918,
+   "energy_median_completed": 791.6539827273831,
+   "rotor_sat_mean_pct": 0.6796724998260598,
+   "duration_median_completed_s": 19.56999969482422
+  },
+  "Neural-Fly (tuned)": {
+   "n": 800,
+   "delivered": 370,
+   "completed": 496,
+   "exceeded": 126,
+   "path_end": 171,
+   "rmse_completed_median_cm": 23.670336262457184,
+   "rmse_failure_inclusive_median_cm": 31.03228294899287,
+   "rmse_to_failure_median_cm": 28.20655168947802,
+   "energy_median_completed": 797.400507143875,
+   "rotor_sat_mean_pct": 1.1814306964785397,
+   "duration_median_completed_s": 19.59000015258789
+  },
+  "Neural-Fly (tuned) + prior03_w": {
+   "n": 800,
+   "delivered": 416,
+   "completed": 532,
+   "exceeded": 116,
+   "path_end": 199,
+   "rmse_completed_median_cm": 22.07384960618994,
+   "rmse_failure_inclusive_median_cm": 27.92238481372531,
+   "rmse_to_failure_median_cm": 26.017971419800606,
+   "energy_median_completed": 792.9928246926518,
+   "rotor_sat_mean_pct": 0.7851875000000001,
+   "duration_median_completed_s": 19.600000381469727
+  },
+  "PID + I (tuned)": {
+   "n": 800,
+   "delivered": 344,
+   "completed": 483,
+   "exceeded": 139,
+   "path_end": 119,
+   "rmse_completed_median_cm": 29.975995281707885,
+   "rmse_failure_inclusive_median_cm": 40.42720753348744,
+   "rmse_to_failure_median_cm": 35.70437907053975,
+   "energy_median_completed": 797.9592485299356,
+   "rotor_sat_mean_pct": 1.492631407330411,
+   "duration_median_completed_s": 19.6299991607666
+  },
+  "PID + I (tuned) + prior03_w": {
+   "n": 800,
+   "delivered": 374,
+   "completed": 503,
+   "exceeded": 129,
+   "path_end": 127,
+   "rmse_completed_median_cm": 29.629588261495794,
+   "rmse_failure_inclusive_median_cm": 38.33216131563299,
+   "rmse_to_failure_median_cm": 34.926053259882714,
+   "energy_median_completed": 790.6875782447729,
+   "rotor_sat_mean_pct": 1.0835655639809227,
+   "duration_median_completed_s": 19.65999984741211
+  },
+  "V4-G": {
+   "n": 1600,
+   "delivered": 1201,
+   "completed": 1441,
+   "exceeded": 240,
+   "path_end": 865,
+   "rmse_completed_median_cm": 16.061852144815482,
+   "rmse_failure_inclusive_median_cm": 16.815387618689236,
+   "rmse_to_failure_median_cm": 16.815387618689236,
+   "energy_median_completed": 799.5996984854095,
+   "rotor_sat_mean_pct": 1.3514999999999997,
+   "duration_median_completed_s": 19.530000686645508
+  }
+ },
+ "cells": {
+  "V4": {
+   "0.20|1.5": [
+    78,
+    80
+   ],
+   "0.25|1.5": [
+    80,
+    80
+   ],
+   "0.30|1.5": [
+    78,
+    80
+   ],
+   "0.35|1.5": [
+    76,
+    80
+   ],
+   "0.40|1.5": [
+    75,
+    80
+   ],
+   "0.20|2.0": [
+    66,
+    80
+   ],
+   "0.25|2.0": [
+    71,
+    80
+   ],
+   "0.30|2.0": [
+    68,
+    80
+   ],
+   "0.35|2.0": [
+    66,
+    80
+   ],
+   "0.40|2.0": [
+    59,
+    80
+   ],
+   "0.20|2.5": [
+    52,
+    80
+   ],
+   "0.25|2.5": [
+    56,
+    80
+   ],
+   "0.30|2.5": [
+    46,
+    80
+   ],
+   "0.35|2.5": [
+    46,
+    80
+   ],
+   "0.40|2.5": [
+    48,
+    80
+   ],
+   "0.20|3.0": [
+    30,
+    80
+   ],
+   "0.25|3.0": [
+    30,
+    80
+   ],
+   "0.30|3.0": [
+    28,
+    80
+   ],
+   "0.35|3.0": [
+    28,
+    80
+   ],
+   "0.40|3.0": [
+    23,
+    80
+   ]
+  },
+  "NMPC + DOB (tuned)": {
+   "0.20|1.5": [
+    38,
+    40
+   ],
+   "0.25|1.5": [
+    36,
+    40
+   ],
+   "0.30|1.5": [
+    37,
+    40
+   ],
+   "0.35|1.5": [
+    31,
+    40
+   ],
+   "0.40|1.5": [
+    35,
+    40
+   ],
+   "0.20|2.0": [
+    34,
+    40
+   ],
+   "0.25|2.0": [
+    31,
+    40
+   ],
+   "0.30|2.0": [
+    31,
+    40
+   ],
+   "0.35|2.0": [
+    19,
+    40
+   ],
+   "0.40|2.0": [
+    25,
+    40
+   ],
+   "0.20|2.5": [
+    26,
+    40
+   ],
+   "0.25|2.5": [
+    25,
+    40
+   ],
+   "0.30|2.5": [
+    13,
+    40
+   ],
+   "0.35|2.5": [
+    15,
+    40
+   ],
+   "0.40|2.5": [
+    13,
+    40
+   ],
+   "0.20|3.0": [
+    15,
+    40
+   ],
+   "0.25|3.0": [
+    11,
+    40
+   ],
+   "0.30|3.0": [
+    8,
+    40
+   ],
+   "0.35|3.0": [
+    5,
+    40
+   ],
+   "0.40|3.0": [
+    4,
+    40
+   ]
+  },
+  "NMPC + DOB (tuned) + prior03_w": {
+   "0.20|1.5": [
+    77,
+    80
+   ],
+   "0.25|1.5": [
+    77,
+    80
+   ],
+   "0.30|1.5": [
+    74,
+    80
+   ],
+   "0.35|1.5": [
+    74,
+    80
+   ],
+   "0.40|1.5": [
+    70,
+    80
+   ],
+   "0.20|2.0": [
+    67,
+    80
+   ],
+   "0.25|2.0": [
+    73,
+    80
+   ],
+   "0.30|2.0": [
+    67,
+    80
+   ],
+   "0.35|2.0": [
+    58,
+    80
+   ],
+   "0.40|2.0": [
+    51,
+    80
+   ],
+   "0.20|2.5": [
+    53,
+    80
+   ],
+   "0.25|2.5": [
+    54,
+    80
+   ],
+   "0.30|2.5": [
+    44,
+    80
+   ],
+   "0.35|2.5": [
+    34,
+    80
+   ],
+   "0.40|2.5": [
+    26,
+    80
+   ],
+   "0.20|3.0": [
+    27,
+    80
+   ],
+   "0.25|3.0": [
+    26,
+    80
+   ],
+   "0.30|3.0": [
+    17,
+    80
+   ],
+   "0.35|3.0": [
+    20,
+    80
+   ],
+   "0.40|3.0": [
+    9,
+    80
+   ]
+  },
+  "INDI (tuned)": {
+   "0.20|1.5": [
+    39,
+    40
+   ],
+   "0.25|1.5": [
+    36,
+    40
+   ],
+   "0.30|1.5": [
+    33,
+    40
+   ],
+   "0.35|1.5": [
+    36,
+    40
+   ],
+   "0.40|1.5": [
+    30,
+    40
+   ],
+   "0.20|2.0": [
+    30,
+    40
+   ],
+   "0.25|2.0": [
+    27,
+    40
+   ],
+   "0.30|2.0": [
+    29,
+    40
+   ],
+   "0.35|2.0": [
+    17,
+    40
+   ],
+   "0.40|2.0": [
+    20,
+    40
+   ],
+   "0.20|2.5": [
+    20,
+    40
+   ],
+   "0.25|2.5": [
+    24,
+    40
+   ],
+   "0.30|2.5": [
+    14,
+    40
+   ],
+   "0.35|2.5": [
+    11,
+    40
+   ],
+   "0.40|2.5": [
+    10,
+    40
+   ],
+   "0.20|3.0": [
+    13,
+    40
+   ],
+   "0.25|3.0": [
+    12,
+    40
+   ],
+   "0.30|3.0": [
+    9,
+    40
+   ],
+   "0.35|3.0": [
+    4,
+    40
+   ],
+   "0.40|3.0": [
+    1,
+    40
+   ]
+  },
+  "INDI (tuned) + prior03_w": {
+   "0.20|1.5": [
+    40,
+    40
+   ],
+   "0.25|1.5": [
+    37,
+    40
+   ],
+   "0.30|1.5": [
+    32,
+    40
+   ],
+   "0.35|1.5": [
+    35,
+    40
+   ],
+   "0.40|1.5": [
+    37,
+    40
+   ],
+   "0.20|2.0": [
+    28,
+    40
+   ],
+   "0.25|2.0": [
+    29,
+    40
+   ],
+   "0.30|2.0": [
+    32,
+    40
+   ],
+   "0.35|2.0": [
+    23,
+    40
+   ],
+   "0.40|2.0": [
+    18,
+    40
+   ],
+   "0.20|2.5": [
+    25,
+    40
+   ],
+   "0.25|2.5": [
+    22,
+    40
+   ],
+   "0.30|2.5": [
+    18,
+    40
+   ],
+   "0.35|2.5": [
+    12,
+    40
+   ],
+   "0.40|2.5": [
+    10,
+    40
+   ],
+   "0.20|3.0": [
+    15,
+    40
+   ],
+   "0.25|3.0": [
+    12,
+    40
+   ],
+   "0.30|3.0": [
+    8,
+    40
+   ],
+   "0.35|3.0": [
+    7,
+    40
+   ],
+   "0.40|3.0": [
+    3,
+    40
+   ]
+  },
+  "L1 (tuned)": {
+   "0.20|1.5": [
+    74,
+    80
+   ],
+   "0.25|1.5": [
+    74,
+    80
+   ],
+   "0.30|1.5": [
+    70,
+    80
+   ],
+   "0.35|1.5": [
+    65,
+    80
+   ],
+   "0.40|1.5": [
+    58,
+    80
+   ],
+   "0.20|2.0": [
+    67,
+    80
+   ],
+   "0.25|2.0": [
+    66,
+    80
+   ],
+   "0.30|2.0": [
+    54,
+    80
+   ],
+   "0.35|2.0": [
+    43,
+    80
+   ],
+   "0.40|2.0": [
+    40,
+    80
+   ],
+   "0.20|2.5": [
+    56,
+    80
+   ],
+   "0.25|2.5": [
+    50,
+    80
+   ],
+   "0.30|2.5": [
+    34,
+    80
+   ],
+   "0.35|2.5": [
+    27,
+    80
+   ],
+   "0.40|2.5": [
+    18,
+    80
+   ],
+   "0.20|3.0": [
+    30,
+    80
+   ],
+   "0.25|3.0": [
+    24,
+    80
+   ],
+   "0.30|3.0": [
+    17,
+    80
+   ],
+   "0.35|3.0": [
+    13,
+    80
+   ],
+   "0.40|3.0": [
+    6,
+    80
+   ]
+  },
+  "L1 (tuned) + prior03_w": {
+   "0.20|1.5": [
+    35,
+    40
+   ],
+   "0.25|1.5": [
+    38,
+    40
+   ],
+   "0.30|1.5": [
+    37,
+    40
+   ],
+   "0.35|1.5": [
+    34,
+    40
+   ],
+   "0.40|1.5": [
+    35,
+    40
+   ],
+   "0.20|2.0": [
+    33,
+    40
+   ],
+   "0.25|2.0": [
+    31,
+    40
+   ],
+   "0.30|2.0": [
+    32,
+    40
+   ],
+   "0.35|2.0": [
+    24,
+    40
+   ],
+   "0.40|2.0": [
+    23,
+    40
+   ],
+   "0.20|2.5": [
+    25,
+    40
+   ],
+   "0.25|2.5": [
+    29,
+    40
+   ],
+   "0.30|2.5": [
+    20,
+    40
+   ],
+   "0.35|2.5": [
+    18,
+    40
+   ],
+   "0.40|2.5": [
+    13,
+    40
+   ],
+   "0.20|3.0": [
+    16,
+    40
+   ],
+   "0.25|3.0": [
+    12,
+    40
+   ],
+   "0.30|3.0": [
+    12,
+    40
+   ],
+   "0.35|3.0": [
+    11,
+    40
+   ],
+   "0.40|3.0": [
+    4,
+    40
+   ]
+  },
+  "Neural-Fly (tuned)": {
+   "0.20|1.5": [
+    34,
+    40
+   ],
+   "0.25|1.5": [
+    37,
+    40
+   ],
+   "0.30|1.5": [
+    30,
+    40
+   ],
+   "0.35|1.5": [
+    28,
+    40
+   ],
+   "0.40|1.5": [
+    29,
+    40
+   ],
+   "0.20|2.0": [
+    32,
+    40
+   ],
+   "0.25|2.0": [
+    27,
+    40
+   ],
+   "0.30|2.0": [
+    28,
+    40
+   ],
+   "0.35|2.0": [
+    13,
+    40
+   ],
+   "0.40|2.0": [
+    17,
+    40
+   ],
+   "0.20|2.5": [
+    20,
+    40
+   ],
+   "0.25|2.5": [
+    21,
+    40
+   ],
+   "0.30|2.5": [
+    12,
+    40
+   ],
+   "0.35|2.5": [
+    11,
+    40
+   ],
+   "0.40|2.5": [
+    7,
+    40
+   ],
+   "0.20|3.0": [
+    6,
+    40
+   ],
+   "0.25|3.0": [
+    8,
+    40
+   ],
+   "0.30|3.0": [
+    7,
+    40
+   ],
+   "0.35|3.0": [
+    2,
+    40
+   ],
+   "0.40|3.0": [
+    1,
+    40
+   ]
+  },
+  "Neural-Fly (tuned) + prior03_w": {
+   "0.20|1.5": [
+    36,
+    40
+   ],
+   "0.25|1.5": [
+    38,
+    40
+   ],
+   "0.30|1.5": [
+    34,
+    40
+   ],
+   "0.35|1.5": [
+    32,
+    40
+   ],
+   "0.40|1.5": [
+    35,
+    40
+   ],
+   "0.20|2.0": [
+    32,
+    40
+   ],
+   "0.25|2.0": [
+    28,
+    40
+   ],
+   "0.30|2.0": [
+    33,
+    40
+   ],
+   "0.35|2.0": [
+    22,
+    40
+   ],
+   "0.40|2.0": [
+    20,
+    40
+   ],
+   "0.20|2.5": [
+    17,
+    40
+   ],
+   "0.25|2.5": [
+    20,
+    40
+   ],
+   "0.30|2.5": [
+    15,
+    40
+   ],
+   "0.35|2.5": [
+    12,
+    40
+   ],
+   "0.40|2.5": [
+    9,
+    40
+   ],
+   "0.20|3.0": [
+    9,
+    40
+   ],
+   "0.25|3.0": [
+    11,
+    40
+   ],
+   "0.30|3.0": [
+    8,
+    40
+   ],
+   "0.35|3.0": [
+    4,
+    40
+   ],
+   "0.40|3.0": [
+    1,
+    40
+   ]
+  },
+  "PID + I (tuned)": {
+   "0.20|1.5": [
+    36,
+    40
+   ],
+   "0.25|1.5": [
+    35,
+    40
+   ],
+   "0.30|1.5": [
+    36,
+    40
+   ],
+   "0.35|1.5": [
+    30,
+    40
+   ],
+   "0.40|1.5": [
+    29,
+    40
+   ],
+   "0.20|2.0": [
+    29,
+    40
+   ],
+   "0.25|2.0": [
+    29,
+    40
+   ],
+   "0.30|2.0": [
+    24,
+    40
+   ],
+   "0.35|2.0": [
+    14,
+    40
+   ],
+   "0.40|2.0": [
+    16,
+    40
+   ],
+   "0.20|2.5": [
+    17,
+    40
+   ],
+   "0.25|2.5": [
+    15,
+    40
+   ],
+   "0.30|2.5": [
+    6,
+    40
+   ],
+   "0.35|2.5": [
+    7,
+    40
+   ],
+   "0.40|2.5": [
+    1,
+    40
+   ],
+   "0.20|3.0": [
+    9,
+    40
+   ],
+   "0.25|3.0": [
+    5,
+    40
+   ],
+   "0.30|3.0": [
+    4,
+    40
+   ],
+   "0.35|3.0": [
+    2,
+    40
+   ],
+   "0.40|3.0": [
+    0,
+    40
+   ]
+  },
+  "PID + I (tuned) + prior03_w": {
+   "0.20|1.5": [
+    35,
+    40
+   ],
+   "0.25|1.5": [
+    36,
+    40
+   ],
+   "0.30|1.5": [
+    37,
+    40
+   ],
+   "0.35|1.5": [
+    32,
+    40
+   ],
+   "0.40|1.5": [
+    34,
+    40
+   ],
+   "0.20|2.0": [
+    30,
+    40
+   ],
+   "0.25|2.0": [
+    28,
+    40
+   ],
+   "0.30|2.0": [
+    27,
+    40
+   ],
+   "0.35|2.0": [
+    20,
+    40
+   ],
+   "0.40|2.0": [
+    18,
+    40
+   ],
+   "0.20|2.5": [
+    17,
+    40
+   ],
+   "0.25|2.5": [
+    17,
+    40
+   ],
+   "0.30|2.5": [
+    9,
+    40
+   ],
+   "0.35|2.5": [
+    8,
+    40
+   ],
+   "0.40|2.5": [
+    3,
+    40
+   ],
+   "0.20|3.0": [
+    9,
+    40
+   ],
+   "0.25|3.0": [
+    4,
+    40
+   ],
+   "0.30|3.0": [
+    5,
+    40
+   ],
+   "0.35|3.0": [
+    5,
+    40
+   ],
+   "0.40|3.0": [
+    0,
+    40
+   ]
+  },
+  "V4-G": {
+   "0.20|1.5": [
+    78,
+    80
+   ],
+   "0.25|1.5": [
+    80,
+    80
+   ],
+   "0.30|1.5": [
+    80,
+    80
+   ],
+   "0.35|1.5": [
+    79,
+    80
+   ],
+   "0.40|1.5": [
+    77,
+    80
+   ],
+   "0.20|2.0": [
+    68,
+    80
+   ],
+   "0.25|2.0": [
+    75,
+    80
+   ],
+   "0.30|2.0": [
+    72,
+    80
+   ],
+   "0.35|2.0": [
+    71,
+    80
+   ],
+   "0.40|2.0": [
+    69,
+    80
+   ],
+   "0.20|2.5": [
+    56,
+    80
+   ],
+   "0.25|2.5": [
+    59,
+    80
+   ],
+   "0.30|2.5": [
+    55,
+    80
+   ],
+   "0.35|2.5": [
+    50,
+    80
+   ],
+   "0.40|2.5": [
+    56,
+    80
+   ],
+   "0.20|3.0": [
+    34,
+    80
+   ],
+   "0.25|3.0": [
+    38,
+    80
+   ],
+   "0.30|3.0": [
+    38,
+    80
+   ],
+   "0.35|3.0": [
+    34,
+    80
+   ],
+   "0.40|3.0": [
+    32,
+    80
+   ]
+  }
+ },
+ "sx1": {
+  "V4": {
+   "n": 200,
+   "delivered": 199,
+   "completed": 199,
+   "exceeded": 0,
+   "path_end": 192,
+   "rmse_completed_median_cm": 8.60422696346243,
+   "rmse_failure_inclusive_median_cm": 8.621131211390535,
+   "rmse_to_failure_median_cm": 8.621131211390535,
+   "energy_median_completed": 793.0395602208038,
+   "rotor_sat_mean_pct": 0.05,
+   "duration_median_completed_s": 19.4350004196167
+  },
+  "NMPC + DOB (tuned)": {
+   "n": 200,
+   "delivered": 195,
+   "completed": 198,
+   "exceeded": 3,
+   "path_end": 103,
+   "rmse_completed_median_cm": 16.420809955807506,
+   "rmse_failure_inclusive_median_cm": 16.54246211219599,
+   "rmse_to_failure_median_cm": 16.54246211219599,
+   "energy_median_completed": 798.4626466583939,
+   "rotor_sat_mean_pct": 0.04300000000000001,
+   "duration_median_completed_s": 19.3700008392334
+  },
+  "NMPC + DOB (tuned) + prior03_w": {
+   "n": 200,
+   "delivered": 197,
+   "completed": 198,
+   "exceeded": 1,
+   "path_end": 103,
+   "rmse_completed_median_cm": 15.779411513763478,
+   "rmse_failure_inclusive_median_cm": 15.843421603778001,
+   "rmse_to_failure_median_cm": 15.843421603778001,
+   "energy_median_completed": 791.1891732346837,
+   "rotor_sat_mean_pct": 0.013750000000000002,
+   "duration_median_completed_s": 19.399999618530273
+  },
+  "INDI (tuned)": {
+   "n": 200,
+   "delivered": 187,
+   "completed": 190,
+   "exceeded": 3,
+   "path_end": 116,
+   "rmse_completed_median_cm": 14.071723509460913,
+   "rmse_failure_inclusive_median_cm": 14.267415088448978,
+   "rmse_to_failure_median_cm": 14.267415088448978,
+   "energy_median_completed": 800.0182699617898,
+   "rotor_sat_mean_pct": 0.12225,
+   "duration_median_completed_s": 19.540000915527344
+  },
+  "INDI (tuned) + prior03_w": {
+   "n": 200,
+   "delivered": 191,
+   "completed": 195,
+   "exceeded": 4,
+   "path_end": 129,
+   "rmse_completed_median_cm": 13.225747180920338,
+   "rmse_failure_inclusive_median_cm": 13.377042672514511,
+   "rmse_to_failure_median_cm": 13.377042672514511,
+   "energy_median_completed": 791.8490715600959,
+   "rotor_sat_mean_pct": 0.06450000000000002,
+   "duration_median_completed_s": 19.549999237060547
+  },
+  "L1 (tuned)": {
+   "n": 200,
+   "delivered": 192,
+   "completed": 197,
+   "exceeded": 5,
+   "path_end": 130,
+   "rmse_completed_median_cm": 12.699059039732944,
+   "rmse_failure_inclusive_median_cm": 12.76140236809715,
+   "rmse_to_failure_median_cm": 12.76140236809715,
+   "energy_median_completed": 799.7194075569782,
+   "rotor_sat_mean_pct": 0.06175,
+   "duration_median_completed_s": 19.515000343322754
+  },
+  "L1 (tuned) + prior03_w": {
+   "n": 200,
+   "delivered": 193,
+   "completed": 197,
+   "exceeded": 4,
+   "path_end": 138,
+   "rmse_completed_median_cm": 12.020864538695156,
+   "rmse_failure_inclusive_median_cm": 12.081783576097806,
+   "rmse_to_failure_median_cm": 12.081783576097806,
+   "energy_median_completed": 791.6612573982204,
+   "rotor_sat_mean_pct": 0.04625,
+   "duration_median_completed_s": 19.530000686645508
+  },
+  "Neural-Fly (tuned)": {
+   "n": 200,
+   "delivered": 193,
+   "completed": 198,
+   "exceeded": 5,
+   "path_end": 129,
+   "rmse_completed_median_cm": 13.99708832639019,
+   "rmse_failure_inclusive_median_cm": 14.05874896376692,
+   "rmse_to_failure_median_cm": 14.05874896376692,
+   "energy_median_completed": 799.5033943422807,
+   "rotor_sat_mean_pct": 0.10900000000000003,
+   "duration_median_completed_s": 19.530000686645508
+  },
+  "Neural-Fly (tuned) + prior03_w": {
+   "n": 200,
+   "delivered": 194,
+   "completed": 195,
+   "exceeded": 1,
+   "path_end": 129,
+   "rmse_completed_median_cm": 12.747618305327274,
+   "rmse_failure_inclusive_median_cm": 12.846886343382982,
+   "rmse_to_failure_median_cm": 12.846886343382982,
+   "energy_median_completed": 791.6088379102822,
+   "rotor_sat_mean_pct": 0.06125,
+   "duration_median_completed_s": 19.520000457763672
+  },
+  "PID + I (tuned)": {
+   "n": 200,
+   "delivered": 191,
+   "completed": 198,
+   "exceeded": 7,
+   "path_end": 117,
+   "rmse_completed_median_cm": 17.081326753044415,
+   "rmse_failure_inclusive_median_cm": 17.111219118716782,
+   "rmse_to_failure_median_cm": 17.111219118716782,
+   "energy_median_completed": 798.3284701738571,
+   "rotor_sat_mean_pct": 0.12225,
+   "duration_median_completed_s": 19.530000686645508
+  },
+  "PID + I (tuned) + prior03_w": {
+   "n": 200,
+   "delivered": 192,
+   "completed": 197,
+   "exceeded": 5,
+   "path_end": 117,
+   "rmse_completed_median_cm": 16.674629024194747,
+   "rmse_failure_inclusive_median_cm": 16.734001256284127,
+   "rmse_to_failure_median_cm": 16.734001256284127,
+   "energy_median_completed": 791.6174059889813,
+   "rotor_sat_mean_pct": 0.05949999999999999,
+   "duration_median_completed_s": 19.489999771118164
+  }
+ },
+ "sdist": {
+  "V4": {
+   "offset": {
+    "n": 60,
+    "delivered": 46,
+    "completed": 53,
+    "exceeded": 7,
+    "path_end": 31,
+    "rmse_completed_median_cm": 15.764529160033014,
+    "rmse_failure_inclusive_median_cm": 16.43179394563113,
+    "rmse_to_failure_median_cm": 16.43179394563113,
+    "energy_median_completed": 796.8237128840816,
+    "rotor_sat_mean_pct": 1.5575,
+    "duration_median_completed_s": 19.530000686645508
+   },
+   "force": {
+    "n": 60,
+    "delivered": 51,
+    "completed": 58,
+    "exceeded": 7,
+    "path_end": 38,
+    "rmse_completed_median_cm": 15.197716777281087,
+    "rmse_failure_inclusive_median_cm": 15.374206343013567,
+    "rmse_to_failure_median_cm": 15.374206343013567,
+    "energy_median_completed": 775.1829899790519,
+    "rotor_sat_mean_pct": 0.06833333333333333,
+    "duration_median_completed_s": 19.559999465942383
+   },
+   "torque": {
+    "n": 60,
+    "delivered": 50,
+    "completed": 57,
+    "exceeded": 7,
+    "path_end": 37,
+    "rmse_completed_median_cm": 15.414585041336878,
+    "rmse_failure_inclusive_median_cm": 15.750782157220387,
+    "rmse_to_failure_median_cm": 15.750782157220387,
+    "energy_median_completed": 797.7000142582581,
+    "rotor_sat_mean_pct": 0.6308333333333332,
+    "duration_median_completed_s": 19.56999969482422
+   },
+   "combined": {
+    "n": 60,
+    "delivered": 50,
+    "completed": 59,
+    "exceeded": 9,
+    "path_end": 35,
+    "rmse_completed_median_cm": 16.682361961360098,
+    "rmse_failure_inclusive_median_cm": 16.731599402413913,
+    "rmse_to_failure_median_cm": 16.731599402413913,
+    "energy_median_completed": 798.9628227258166,
+    "rotor_sat_mean_pct": 0.7991666666666667,
+    "duration_median_completed_s": 19.540000915527344
+   }
+  },
+  "NMPC + DOB (tuned) + prior03_w": {
+   "offset": {
+    "n": 60,
+    "delivered": 45,
+    "completed": 51,
+    "exceeded": 6,
+    "path_end": 11,
+    "rmse_completed_median_cm": 28.652276526435095,
+    "rmse_failure_inclusive_median_cm": 29.581183973191806,
+    "rmse_to_failure_median_cm": 29.522883538863457,
+    "energy_median_completed": 791.6604601848773,
+    "rotor_sat_mean_pct": 0.6921282973621105,
+    "duration_median_completed_s": 19.270000457763672
+   },
+   "force": {
+    "n": 60,
+    "delivered": 54,
+    "completed": 56,
+    "exceeded": 2,
+    "path_end": 5,
+    "rmse_completed_median_cm": 37.88398115713008,
+    "rmse_failure_inclusive_median_cm": 39.56760121743302,
+    "rmse_to_failure_median_cm": 37.9496220954357,
+    "energy_median_completed": 771.6877818389573,
+    "rotor_sat_mean_pct": 0.06583333333333334,
+    "duration_median_completed_s": 19.469999313354492
+   },
+   "torque": {
+    "n": 60,
+    "delivered": 47,
+    "completed": 52,
+    "exceeded": 5,
+    "path_end": 9,
+    "rmse_completed_median_cm": 30.764297699376762,
+    "rmse_failure_inclusive_median_cm": 32.43477434265017,
+    "rmse_to_failure_median_cm": 31.728765828031406,
+    "energy_median_completed": 789.1532864048561,
+    "rotor_sat_mean_pct": 0.16197472790997972,
+    "duration_median_completed_s": 19.850000381469727
+   },
+   "combined": {
+    "n": 60,
+    "delivered": 39,
+    "completed": 48,
+    "exceeded": 9,
+    "path_end": 6,
+    "rmse_completed_median_cm": 33.52644839787031,
+    "rmse_failure_inclusive_median_cm": 35.340665631786166,
+    "rmse_to_failure_median_cm": 33.90743321916794,
+    "energy_median_completed": 789.0772266685399,
+    "rotor_sat_mean_pct": 0.33416666666666667,
+    "duration_median_completed_s": 19.550000190734863
+   }
+  },
+  "L1 (tuned)": {
+   "offset": {
+    "n": 60,
+    "delivered": 34,
+    "completed": 44,
+    "exceeded": 10,
+    "path_end": 15,
+    "rmse_completed_median_cm": 22.45451891847791,
+    "rmse_failure_inclusive_median_cm": 25.048930332989023,
+    "rmse_to_failure_median_cm": 24.62672653085194,
+    "energy_median_completed": 801.7231103213588,
+    "rotor_sat_mean_pct": 0.9941666666666666,
+    "duration_median_completed_s": 19.510000228881836
+   },
+   "force": {
+    "n": 60,
+    "delivered": 51,
+    "completed": 55,
+    "exceeded": 4,
+    "path_end": 15,
+    "rmse_completed_median_cm": 25.576428623137893,
+    "rmse_failure_inclusive_median_cm": 26.26359925088254,
+    "rmse_to_failure_median_cm": 26.26359925088254,
+    "energy_median_completed": 777.1662218975276,
+    "rotor_sat_mean_pct": 0.07083333333333333,
+    "duration_median_completed_s": 19.8700008392334
+   },
+   "torque": {
+    "n": 60,
+    "delivered": 35,
+    "completed": 43,
+    "exceeded": 8,
+    "path_end": 15,
+    "rmse_completed_median_cm": 23.5097365835463,
+    "rmse_failure_inclusive_median_cm": 26.73832256138769,
+    "rmse_to_failure_median_cm": 25.398623457991985,
+    "energy_median_completed": 791.5998627224012,
+    "rotor_sat_mean_pct": 0.4941666666666666,
+    "duration_median_completed_s": 19.709999084472656
+   },
+   "combined": {
+    "n": 60,
+    "delivered": 38,
+    "completed": 52,
+    "exceeded": 14,
+    "path_end": 9,
+    "rmse_completed_median_cm": 26.124492904502567,
+    "rmse_failure_inclusive_median_cm": 26.573990828569936,
+    "rmse_to_failure_median_cm": 26.26694950925387,
+    "energy_median_completed": 801.4814659842992,
+    "rotor_sat_mean_pct": 0.5825,
+    "duration_median_completed_s": 19.579999923706055
+   }
+  }
+ },
+ "ctrl_ms": {
+  "V4-G": {
+   "files": 1600,
+   "mean_of_means": 0.4694510283026123,
+   "median_of_means": 0.4695673050227924,
+   "median_p99": 0.6675004897988401
+  },
+  "V4": {
+   "files": 1600,
+   "mean_of_means": 0.7862406282862884,
+   "median_of_means": 0.5414185300236568,
+   "median_p99": 0.9393529931548983
+  },
+  "L1 (tuned)": {
+   "files": 1600,
+   "mean_of_means": 0.5617219584466032,
+   "median_of_means": 0.4369743401519372,
+   "median_p99": 0.7623019910533912
+  },
+  "L1 (tuned) + prior03_w": {
+   "files": 800,
+   "mean_of_means": 0.731356002340782,
+   "median_of_means": 0.5060790249852289,
+   "median_p99": 0.8740120047878011
+  },
+  "NMPC + DOB (tuned)": {
+   "files": 800,
+   "mean_of_means": 0.8357632595622496,
+   "median_of_means": 0.8178198799287202,
+   "median_p99": 4.9167404961190195
+  },
+  "NMPC + DOB (tuned) + prior03_w": {
+   "files": 1600,
+   "mean_of_means": 1.02872704160379,
+   "median_of_means": 0.8934062599735626,
+   "median_p99": 5.0603149978269375
+  },
+  "INDI (tuned)": {
+   "files": 800,
+   "mean_of_means": 0.44835572268274226,
+   "median_of_means": 0.4395257849137124,
+   "median_p99": 0.7585069913329792
+  },
+  "INDI (tuned) + prior03_w": {
+   "files": 800,
+   "mean_of_means": 0.7368166887659483,
+   "median_of_means": 0.5125127950581373,
+   "median_p99": 0.887512005720055
+  },
+  "Neural-Fly (tuned)": {
+   "files": 800,
+   "mean_of_means": 0.4670177971476911,
+   "median_of_means": 0.4594163149318774,
+   "median_p99": 0.8094714937033136
+  },
+  "Neural-Fly (tuned) + prior03_w": {
+   "files": 800,
+   "mean_of_means": 0.5396955627755833,
+   "median_of_means": 0.528177085021889,
+   "median_p99": 0.9279025220894255
+  },
+  "PID + I (tuned)": {
+   "files": 800,
+   "mean_of_means": 0.4460347263184666,
+   "median_of_means": 0.4356550499869627,
+   "median_p99": 0.7647560023906409
+  },
+  "PID + I (tuned) + prior03_w": {
+   "files": 800,
+   "mean_of_means": 0.5190419561385198,
+   "median_of_means": 0.5087332700612024,
+   "median_p99": 0.8826184975623623
+  }
+ },
+ "paired_v4_v4g": {
+  "n": 1600,
+  "table": {
+   "V4 D / AEGIS D": 1092,
+   "V4 F / AEGIS D": 109,
+   "V4 F / AEGIS F": 387,
+   "V4 D / AEGIS F": 12
+  }
+ }
+}

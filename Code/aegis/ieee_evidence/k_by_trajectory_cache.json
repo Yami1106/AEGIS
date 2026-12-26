@@ -1,0 +1,170 @@
+{
+ "V4|line": {
+  "n": 800,
+  "d": 646,
+  "c": 704,
+  "over": 58,
+  "rmse_med": 14.964875464491323
+ },
+ "V4|zigzag": {
+  "n": 800,
+  "d": 458,
+  "c": 649,
+  "over": 191,
+  "rmse_med": 16.65479157243489
+ },
+ "NMPC + DOB (tuned)|line": {
+  "n": 400,
+  "d": 260,
+  "c": 308,
+  "over": 48,
+  "rmse_med": 27.213456125991332
+ },
+ "NMPC + DOB (tuned)|zigzag": {
+  "n": 400,
+  "d": 192,
+  "c": 302,
+  "over": 110,
+  "rmse_med": 28.633017181079556
+ },
+ "NMPC + DOB (tuned) + prior03_w|line": {
+  "n": 800,
+  "d": 567,
+  "c": 634,
+  "over": 67,
+  "rmse_med": 27.020828170466242
+ },
+ "NMPC + DOB (tuned) + prior03_w|zigzag": {
+  "n": 800,
+  "d": 431,
+  "c": 616,
+  "over": 185,
+  "rmse_med": 27.817377073830357
+ },
+ "INDI (tuned)|line": {
+  "n": 400,
+  "d": 252,
+  "c": 274,
+  "over": 22,
+  "rmse_med": 21.136059193550203
+ },
+ "INDI (tuned)|zigzag": {
+  "n": 400,
+  "d": 163,
+  "c": 214,
+  "over": 51,
+  "rmse_med": 25.85843573793164
+ },
+ "INDI (tuned) + prior03_w|line": {
+  "n": 400,
+  "d": 269,
+  "c": 285,
+  "over": 16,
+  "rmse_med": 19.915076437747658
+ },
+ "INDI (tuned) + prior03_w|zigzag": {
+  "n": 400,
+  "d": 174,
+  "c": 219,
+  "over": 45,
+  "rmse_med": 24.984216365960503
+ },
+ "L1 (tuned)|line": {
+  "n": 800,
+  "d": 532,
+  "c": 607,
+  "over": 75,
+  "rmse_med": 19.92033428344216
+ },
+ "L1 (tuned)|zigzag": {
+  "n": 800,
+  "d": 354,
+  "c": 544,
+  "over": 190,
+  "rmse_med": 22.31388375646935
+ },
+ "L1 (tuned) + prior03_w|line": {
+  "n": 400,
+  "d": 289,
+  "c": 317,
+  "over": 28,
+  "rmse_med": 19.30209615489874
+ },
+ "L1 (tuned) + prior03_w|zigzag": {
+  "n": 400,
+  "d": 193,
+  "c": 278,
+  "over": 85,
+  "rmse_med": 22.48815340889735
+ },
+ "Neural-Fly (tuned)|line": {
+  "n": 400,
+  "d": 228,
+  "c": 275,
+  "over": 47,
+  "rmse_med": 22.516525124299314
+ },
+ "Neural-Fly (tuned)|zigzag": {
+  "n": 400,
+  "d": 142,
+  "c": 221,
+  "over": 79,
+  "rmse_med": 25.44068661337715
+ },
+ "Neural-Fly (tuned) + prior03_w|line": {
+  "n": 400,
+  "d": 254,
+  "c": 294,
+  "over": 40,
+  "rmse_med": 21.043271743856064
+ },
+ "Neural-Fly (tuned) + prior03_w|zigzag": {
+  "n": 400,
+  "d": 162,
+  "c": 238,
+  "over": 76,
+  "rmse_med": 23.824702494442075
+ },
+ "PID + I (tuned)|line": {
+  "n": 400,
+  "d": 205,
+  "c": 258,
+  "over": 53,
+  "rmse_med": 29.626515600184216
+ },
+ "PID + I (tuned)|zigzag": {
+  "n": 400,
+  "d": 139,
+  "c": 225,
+  "over": 86,
+  "rmse_med": 30.115444691313144
+ },
+ "PID + I (tuned) + prior03_w|line": {
+  "n": 400,
+  "d": 229,
+  "c": 268,
+  "over": 39,
+  "rmse_med": 29.69327613745982
+ },
+ "PID + I (tuned) + prior03_w|zigzag": {
+  "n": 400,
+  "d": 145,
+  "c": 235,
+  "over": 90,
+  "rmse_med": 29.464525095500477
+ },
+ "V4-G|line": {
+  "n": 800,
+  "d": 690,
+  "c": 738,
+  "over": 48,
+  "rmse_med": 14.98866542755474
+ },
+ "V4-G|zigzag": {
+  "n": 800,
+  "d": 511,
+  "c": 703,
+  "over": 192,
+  "rmse_med": 16.836886484705726
+ }
+}

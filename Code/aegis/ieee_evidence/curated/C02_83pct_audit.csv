@@ -1,0 +1,9 @@
+method,slide_rule_no_crash,plus_no_floor_contact,plus_within_1m,delivered_0.5g_50ms,n,source
+Ours (wind-aware + arm damping),25,22,19,7,30,Plots/benchmark/audit_83_percent.md
+Ours told true wind and mass,25,23,20,14,30,Plots/benchmark/audit_83_percent.md
+L1 (no arm damping),16,15,10,4,30,Plots/benchmark/audit_83_percent.md
+INDI (no arm damping),16,13,8,2,30,Plots/benchmark/audit_83_percent.md
+PID+I (no arm damping),14,11,9,3,30,Plots/benchmark/audit_83_percent.md
+L1 + same arm damping,18,16,11,not recorded,30,Plots/benchmark/audit_83_percent.md
+INDI + same arm damping,13,12,10,not recorded,30,Plots/benchmark/audit_83_percent.md
+PID+I + same arm damping,17,15,9,not recorded,30,Plots/benchmark/audit_83_percent.md

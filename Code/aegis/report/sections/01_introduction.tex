@@ -1,0 +1,58 @@
+\section{Introduction}\label{sec:intro}
+
+Small multirotors that pick up and carry parcels are attractive for last-metre logistics, inspection and disaster response. A quadrotor
+with a manipulator can grasp an object without landing, but the grasp changes the vehicle: the total mass, the centre of mass (CoM)
+and the inertia all shift at the moment the gripper closes, and they keep changing as the arm moves. Wind adds a second, independent
+source of disturbance. Gusts act on the body while the CoM sits out toward the arm, so a horizontal wind force also produces a yaw
+moment that the rotors must resist with the weakest of their control axes.
+
+Transportation is not the same task as trajectory tracking. A controller can track a reference closely and still fail the mission if it
+drops below a safe altitude, leaves the corridor, or shakes the payload hard enough to lose it. Conversely, a controller that gives up a
+little tracking accuracy to keep the payload acceleration low and the flight inside its corridor may deliver more parcels. In this work a
+mission counts as \emph{delivered} only if the flight completes, never departs more than 1\,m from the path and never exceeds a payload
+acceleration threshold of 0.5\,g for 50\,ms. The simulator has no grasp-contact model, so the threshold is a surrogate for parcel
+retention; we never describe its exceedance as observed slipping.
+
+Heading turned out to be the binding constraint. On a quadrotor the yaw moment comes only from rotor drag; in our model the absolute
+limit is 0.32\,N\,m and only about 0.10\,N\,m typically remains after roll and pitch have been served. The wind's moment about a CoM
+displaced by 6\,cm reaches the same order. When a gust turns the body, a controller that insists on its heading reference demands the
+whole lost angle back at once, saturates the yaw channel and winds up its heading integral. Our failure diagnosis (\secref{sec:heading})
+found that loss of heading was the first failure event in most heavy-parcel failures.
+
+\paragraph{Research questions.} We study six questions and keep their evidence separate:
+\begin{enumerate}[label=RQ\arabic*]
+\item Can payload-aware flight control improve transportation reliability under strong gusts?
+\item Does \aegis{} outperform competently tuned competing controllers in its intended application?
+\item Does the advantage remain when competitors receive equivalent shared mission-layer mechanisms?
+\item Does gradual heading recovery reduce failures associated with limited yaw authority?
+\item What are the reliable operating boundaries across payload mass and wind intensity?
+\item Can learning-assisted payload mass estimation improve estimation accuracy, independently of downstream transportation?
+\end{enumerate}
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \textbf{Integrated payload-aware flight control.} \aegis{} combines established components (geometric control
+\citep{lee2010geometric}, a momentum observer \citep{ruggiero2014impedance}, critically damped servo loops, and a reference governor
+\citep{garone2017governors}) into a controller designed for transportation of unknown parcels, with a self-contained, code-verified
+formulation (\secref{sec:controller}). We do not claim to have invented any of these components; the contribution is the
+application-specific integration and its evaluation.
+\item \textbf{Gradual heading recovery.} A 60$^\circ$ heading-reference governor that changes only the heading reference, not the
+physical yaw authority, motivated by a systematic failure diagnosis, replicated on development seeds and validated on reserved seeds
+(\secref{sec:heading}, \secref{sec:results}).
+\item \textbf{A quantified operating envelope.} Model-estimated 90/95\,\% reliability thresholds with uncertainty, observed delivery
+rates per mass and wind cell, and the conditions where the advantage disappears (\secref{sec:envelope}).
+\item \textbf{Learning-assisted rapid mass estimation.} A residual ridge correction of a physics-based estimate, evaluated
+independently, with the negative downstream integration result reported (\secref{sec:mass}).
+\end{enumerate}
+
+\paragraph{Scope and positioning.} \aegis{} is not intended to be a universally superior quadrotor controller. Its application is the
+reliable transport of unknown medium-weight parcels in strong, variable wind. The primary envelope, 0.2--0.4\,kg under the registered gust
+levels, was identified from development results and then tested on reserved seeds; it was not chosen before development
+(\secref{sec:method}). All results are from the MuJoCo simulator \citep{todorov2012mujoco} and the third-party AdaptiveQuadBench
+\citep{zhang2025aqb}; no hardware experiment was performed.
+
+\paragraph{Names.} \aegis{} is the final controller (internal identifiers V4-G, \texttt{wh\_gov}). ``\aegis{} without heading governor''
+is the frozen reference configuration \vfour{}, used as the ablation baseline. Results are attributed to \aegis{} only for experiments
+that flew it.
+
+% Cups_Y1106

@@ -1,0 +1,194 @@
+\section{The AEGIS Controller}\label{sec:controller}
+
+\figref{fig:arch} shows the architecture and \figref{fig:flow} the order of one control step. Every equation below was checked against
+the implementation (file and function names in \tabref{tab:params}); nothing that is not implemented is described. The controller runs at
+500\,Hz on a state estimate that is 10\,ms old, and uses no privileged plant information (true mass, wind, rotor errors).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig01_aegis_architecture}
+\caption{\aegis{} architecture (conceptual block diagram of implemented components). The heading-management block with the 60$^\circ$
+governor is the only difference from \vfour{}.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Notation}
+\begin{table}[h]
+\centering\small
+\caption{Notation.}\label{tab:notation}
+\begin{tabularx}{\linewidth}{lY lY}
+\toprule
+$R,\ \bm\Omega$ & attitude (body to world), body rates & $\psi,\ \psi_{\mathrm{cmd}}$ & heading, commanded heading \\
+$\bm x,\ \bm v$ & CoM position / velocity (nominal model with $\hat m$) & $\bm x_d, \bm v_d, \bm a_d$ & reference \\
+$m = M_r + \hat m$ & mass used by the controller & $\hat m$ & payload mass estimate \\
+$J_c,\ \bm r_c$ & composite inertia and CoM offset (body frame) & $\hat{\bm F}$ & wind-force estimate \\
+$\bm q,\ \bm q_d$ & arm joints, planned arm reference & $\gamma$ & gust level $\in[0,1]$ \\
+$f,\ \bm M$ & thrust, body moment & $\omega_a$ & attitude bandwidth \\
+$\wrap(\cdot)$ & wrap to $(-\pi,\pi]$ & $\sat_c(\cdot)$ & clip to $[-c, c]$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Translational control on the CoM}
+With position and velocity errors $\bm e_x = \bm x - \bm x_d$, $\bm e_v = \bm v - \bm v_d$ and gains $k_x = m\omega_x^2$,
+$k_v = 2\zeta_x m\omega_x$ ($\omega_x = 2.2$\,rad/s, $\zeta_x = 0.9$), the geometric position loop \citep{lee2010geometric} computes
+\begin{equation}
+\bm A = -k_x\bm e_x - k_v\bm e_v + m g\bm e_3 + m\bm a_{\mathrm{cmd}},\qquad f = \bm A\cdot R\bm e_3,\qquad
+\bm b_{3,d} = \bm A/\lVert\bm A\rVert .\label{eq:pos}
+\end{equation}
+The commanded acceleration contains the wind feed-forward, a horizontal position integral and the payload acceleration limit
+(\secref{sec:cap}).
+
+\subsection{Momentum-based wind observer}
+With the commanded rotor thrusts passed through the nominal 35\,ms first-order lag, $\hat f_r$, the observer \citep{ruggiero2014impedance}
+\begin{equation}
+\hat{\bm F} = k_o\Big(m\bm v - \bm p_0 - \int_0^t \big(R\bm e_3\hat f_r - m g\bm e_3 + \hat{\bm F}\big)\,d\tau\Big),\qquad
+\lVert\hat{\bm F}\rVert \le 0.5\,m g, \label{eq:obs}
+\end{equation}
+with $k_o = 2.8827$\,s$^{-1}$, estimates the external force (wind and model error) as a first-order filter of the momentum residual. When
+$\hat m$ changes, $\bm p_0$ is shifted by $\Delta m\,\bm v$ so that the estimate stays continuous. The gust level is
+$\gamma = \clip\big(\sqrt{\bar g_2}/(0.0324\,m g),\,0,\,1\big)$, where $\bar g_2$ is $\lVert\hat{\bm F}_{xy}\rVert^2$ low-passed with a
+2\,s time constant.
+
+\subsection{Acceleration management: wind feed-forward, integral and payload acceleration limit}\label{sec:cap}
+Per unit mass, with the controller's own feedback $\bm p = (k_x\bm e_x + k_v\bm e_v)/m$ and integral state $\bm I$ (horizontal),
+\begin{equation}
+\bm\tau = \bm a_d - \hat{\bm F}/m - \bm p - k_i\bm I,\qquad
+\bm\tau_{xy} \leftarrow \bm\tau_{xy}\,\min\!\big(1,\ a_{\lim}/\lVert\bm\tau_{xy}\rVert\big),\qquad
+\bm a_{\mathrm{cmd}} = \bm\tau + \bm p , \label{eq:cap}
+\end{equation}
+so the limit acts on the \emph{total} horizontal command (path, feed-forward, feedback and integral) and nothing downstream undoes it.
+$a_{\lim} = 0.40\,g$ while a parcel is carried ($t\ge5$\,s and $\hat m > 0.05$\,kg), otherwise unlimited. The integral
+($k_i = 4$\,s$^{-3}$) integrates $\bm e_{x,xy}$ only while $\lVert\bm\tau_{xy}\rVert\le a_{\lim}$ and $\lVert\bm e_{x,xy}\rVert < 0.5$\,m,
+with $\lVert k_i\bm I\rVert\le 0.3\,g$.
+
+\subsection{Heading management and the gradual heading-reference governor}\label{sec:gov}
+The observer force is low-passed ($\bar{\bm F}$, time constant 1\,s). If $\lVert\bar{\bm F}\rVert > 0.06\,m g$, the wind-aware target
+places the horizontal CoM offset upwind, the stable weathervane equilibrium:
+\begin{equation}
+\psi_t = \wrap\big(\operatorname{atan2}(-\bar F_y, -\bar F_x) - \alpha\big),\qquad \alpha = \wrap\big(\operatorname{atan2}(r_{w,y}, r_{w,x}) - \psi\big),
+\end{equation}
+where $\bm r_w$ is the horizontal CoM offset in world axes ($\alpha = 0$ if $\lVert\bm r_w\rVert\le1$\,cm); otherwise $\psi_t = 0$.
+\aegis{} then applies the \textbf{governor} about the current heading $\psi$ (from the estimated attitude):
+\begin{equation}
+\psi_t' = \wrap\big(\psi + \sat_{\delta}\big(\wrap(\psi_t - \psi)\big)\big),\qquad \delta = 60^\circ, \label{eq:gov}
+\end{equation}
+followed by the unchanged rate limit ($\omega_\psi = 45^\circ$/s, $\Delta t = 2$\,ms):
+\begin{equation}
+\psi_{\mathrm{cmd},k} = \wrap\big(\psi_{\mathrm{cmd},k-1} + \sat_{\omega_\psi\Delta t}\big(\wrap(\psi_t' - \psi_{\mathrm{cmd},k-1})\big)\big). \label{eq:rate}
+\end{equation}
+\vfour{} uses $\psi_t$ in place of $\psi_t'$. The desired heading direction is $\bm b_{1,d} = (\cos\psi_{\mathrm{cmd}}, \sin\psi_{\mathrm{cmd}},0)^\top$,
+$\bm b_{2,d} = \bm b_{3,d}\times\bm b_{1,d}/\lVert\cdot\rVert$, $R_d = [\bm b_{2,d}\times\bm b_{3,d},\ \bm b_{2,d},\ \bm b_{3,d}]$.
+The governor uses only the estimated attitude and the observer force; it changes the reference, not the yaw authority.
+
+\subsection{Attitude control with configuration-dependent inertia and gust-adaptive gains}
+With $e_R = \tfrac12(R_d^\top R - R^\top R_d)^\vee$ and $\bm e_\Omega = \bm\Omega$ (no attitude feed-forward, $\bm\Omega_d = 0$), the
+moment is
+\begin{equation}
+\bm M = -K_R\bm e_R - K_\Omega\bm e_\Omega + \bm\Omega\times J_c\bm\Omega + \bm r_c\times f\bm e_3 + \bm M_h - \frac{k_{R,z}}{t_i}I_\psi\,\bm e_3,
+\label{eq:moment}
+\end{equation}
+with diagonal gains computed from the current composite inertia about the CoM (diagonal terms): $K_{R,ii} = J_{c,ii}(s_i\omega_a)^2$,
+$K_{\Omega,ii} = 2\zeta_R J_{c,ii}s_i\omega_a$, $\bm s = (1, 1, 0.3)$, $\zeta_R = 0.8$. The bandwidth follows the load and the gusts: the
+load-softened value $\omega_p = \clip\big(10\sqrt{(m/J_{c,yy})/(m/J_{c,yy})_0},\,5,\,10\big)$ (subscript 0: empty, at the start) is used
+before the grasp as $\omega_a = \omega_p + \max(\omega_g - \omega_p, 0)\gamma$; after the grasp the roll and pitch gains are rescaled to
+$\omega_a = \clip\big(\omega_p + (\omega_g - \omega_p)\gamma,\,4,\,12\big)$ with $\omega_g = 8.8835$\,rad/s (yaw gains unchanged). The
+heading integral is $I_\psi = \sat_{0.5}(I_\psi + e_\psi\Delta t)$, $e_\psi = \wrap(\psi - \psi_{\mathrm{cmd}})$, $t_i = 0.5$\,s.
+
+\paragraph{Planned arm-momentum compensation.} With the arm reference $(\bm q_d, \dot{\bm q}_d)$, the planned inertia $J_{\mathrm{plan},k}$
+and the planned arm angular momentum $\bm H_k$ about the CoM (world frame, base velocity zeroed) evaluated at the estimated attitude $R_k$,
+\begin{equation}
+\bm M_h = \frac{J_{\mathrm{plan},k} - J_{\mathrm{plan},k-1}}{\Delta t}\,\bm\Omega + R_k^\top\frac{\bm H_k - \bm H_{k-1}}{\Delta t},
+\end{equation}
+skipped for one step whenever $\hat m$ changes.
+
+\subsection{Payload identification and the temporary mass prior}
+The arm weighs the parcel with its joint-torque readings. After a bench calibration, the residual of the shoulder, elbow and wrist torque
+readings $\bm r$ (reading minus the calibrated arm, friction and offset model) is regressed on the load regressor $\bm x$ (the calibrated
+gravity and inertial torque per kilogram at the end effector, from IMU and encoders, 6\,Hz filters), over a 1\,s window updated at
+100\,Hz, using only joints moving faster than 0.05\,rad/s:
+\begin{equation}
+\hat m_{\mathrm w} = \frac{\sum\bm x^\top\bm r}{\sum\bm x^\top\bm x}. \label{eq:weigh}
+\end{equation}
+The controller's $\hat m$ is updated at 10\,Hz. From the grasp (5.0\,s) until 5.6\,s it is held at the \textbf{prior} 0.3\,kg, then it
+follows $\hat m_{\mathrm w}$. At 5.6\,s the wrist moves $+0.6$\,rad (cosine profile, 0.35\,s). The prior compensates most of a medium
+parcel at the grasp instant and delays the light-parcel reach-out (\secref{sec:ablation}).
+
+\subsection{Payload-aware arm coordination}
+\paragraph{Reach.} The arm angle from vertical is chosen so that the horizontal CoM offset never exceeds $D_{\lim} = 6$\,cm:
+\begin{equation}
+\phi_{\max}(m) = \clip\Big(\arcsin\min\Big(1,\ \frac{D_{\lim}(M_r + m)}{S_{\mathrm{arm}} + m s_e}\Big),\ \phi_{\min},\ \frac{\pi}{2}\Big),
+\end{equation}
+with $S_{\mathrm{arm}} = 0.0675$\,kg\,m, $s_e = 0.325$\,m, $\phi_{\min} = 0.3$\,rad. The goal is $\phi_{\max}(0.5)$ during the weighing window
+and $\phi_{\max}(\hat m)$ afterwards, reached by a critically damped second-order filter (8\,rad/s) that produces $(\bm q_d, \dot{\bm q}_d,
+\ddot{\bm q}_d)$.
+
+\paragraph{Inertia-scaled damping.} The servo law $\tau_j = K_j(q_{d,j} - q_j) + D_j(\dot q_{d,j} - \dot q_j) + g_j(\bm q;\hat m)$, with
+$\bm K = (6, 6, 3, 1)$\,N\,m/rad, uses
+\begin{equation}
+D_j = \max\big(D_{j,0},\ 2\zeta\sqrt{K_j I_j(\bm q,\hat m)}\big),\quad j\in\{2,3,4\},\qquad \zeta = 0.8007,
+\end{equation}
+where $I_j$ is the joint's diagonal entry of the current mass matrix (links, armature and estimated parcel) and $\bm D_0 = (0.15, 0.15,
+0.06, 0.01)$\,N\,m\,s/rad; the arm-yaw joint keeps $D_1 = 0.15$.
+
+\subsection{Rotor allocation}
+With the mixing matrix $\Gamma$ (rows: total thrust, $y_i$, $-x_i$, $c_\tau s_i$ for rotor positions $(x_i, y_i)$ and spin signs $s_i$),
+the thrusts for $(f, M_x, M_y)$ are computed first, $\bm u_0 = \Gamma^{-1}(f, M_x, M_y, 0)^\top$; if a rotor leaves $[0, 10]$\,N, all are
+shifted and clipped, preserving roll and pitch. Yaw gets the remaining room: $M_z$ is clipped to the interval for which
+$\bm u_0 + M_z\Gamma^{-1}\bm e_4\in[0,10]^4$, and $\bm u = \bm u_0 + M_z\Gamma^{-1}\bm e_4$. This yaw-last priority is why heading is the
+first channel to saturate.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{fig03_information_flow}
+\caption{One \aegis{} control step: execution order and rates, traced from the code (conceptual).}
+\label{fig:flow}
+\end{figure}
+
+\subsection{Complete control cycle}
+\begin{algorithm}[h]
+\caption{One \aegis{} control step ($\Delta t = 2$\,ms)}\label{alg:aegis}
+\begin{algorithmic}[1]
+\State read the 10\,ms-old estimate $(\bm p, R, \bm v, \bm\Omega, \bm q, \dot{\bm q})$
+\State $\hat m\gets 0.3$ if $5.0\le t<5.6$\,s, otherwise $\hat m\gets\hat m_{\mathrm w}$ (updated at 10\,Hz)
+\State $\bar{\bm F}\gets$ low-pass$_{1\,\mathrm s}(\hat{\bm F}_{xy})$;\ $\psi_t\gets$ wind-aware target or 0;\ $\psi_t'\gets$ governor \eqref{eq:gov};\ $\psi_{\mathrm{cmd}}\gets$ rate limit \eqref{eq:rate}
+\State $D_j\gets\max(D_{j,0}, 2\zeta\sqrt{K_jI_j})$;\ $K_R, K_\Omega\gets J_c$, $\omega_a(\gamma)$
+\State $\bm x, \bm v, J_c, \bm r_c\gets$ nominal model with $\hat m$;\ $(\bm q_d, \dot{\bm q}_d)\gets$ reach filter at $t$
+\State $\bm a_{\mathrm{cmd}}\gets$ \eqref{eq:cap} (feed-forward $-\hat{\bm F}/m$, integral, 0.40\,g limit while carrying)
+\State update $\hat{\bm F}$ \eqref{eq:obs} and $\bar g_2$
+\State $f, R_d\gets$ \eqref{eq:pos};\ $\bm M\gets$ \eqref{eq:moment} incl.\ $\bm M_h$ and the heading integral
+\State $\bm\tau_s\gets K(\bm q_d - \bm q) + D(\dot{\bm q}_d - \dot{\bm q}) + \bm g(\bm q;\hat m)$ (servo limits)
+\State $\bm u\gets$ allocation (roll/pitch first, yaw with the remaining room)
+\end{algorithmic}
+\end{algorithm}
+
+\begin{table}[t]
+\centering\small
+\caption{\aegis{} parameters (runtime values from the configuration manifest; implementation identifiers unchanged).}\label{tab:params}
+\begin{tabularx}{\linewidth}{lll Y}
+\toprule
+Component & Parameter & Value & Implementation \\
+\midrule
+Timing & control / physics; estimate delay & 500\,Hz; 10\,ms & \texttt{real\_sim.RealLoadEnv} \\
+Position loop & $\omega_x$, $\zeta_x$; $k_i$; $\lVert k_i\bm I\rVert$ & 2.2\,rad/s, 0.9; 4\,s$^{-3}$; $\le0.3\,g$ & \texttt{quadrotor\_sim.SE3Controller}, \texttt{harness.\_acc\_cap} \\
+Acceleration limit & $a_{\lim}$ (carrying only) & $0.40\,g = 3.924$\,m/s$^2$ & \texttt{harness.\_acc\_cap} (\texttt{cap\_task}) \\
+Wind observer & $k_o$; clip & 2.8827\,s$^{-1}$; $0.5\,mg$ & \texttt{extra\_wind\_aware.\_observe} \\
+Gust schedule & $\omega_g$; full gust; clip & 8.8835\,rad/s; $0.0324\,mg$; [4, 12]\,rad/s & \texttt{harness.\_att\_stiffness} \\
+Attitude & $\zeta_R$; yaw scale & 0.8; 0.3 & \texttt{SE3Controller}, \texttt{WindAwareEnv} \\
+Heading & low-pass; threshold; rate; integral $t_i$, clamp & 1\,s; $0.06\,mg$; 45$^\circ$/s; 0.5\,s, 0.5\,rad\,s & \texttt{harness.\_wind\_heading}, \texttt{\_yaw\_integral} \\
+\textbf{Governor} & $\delta$ & \textbf{60$^\circ$} & \texttt{v4i\_hooks.\_attach\_wind\_heading(governor)}, pert \texttt{wh\_gov} \\
+Payload & prior; window; update; wrist & 0.3\,kg; 5.0--5.6\,s; 10\,Hz; $+0.6$\,rad & \texttt{payload\_handling} (\texttt{prior03\_w}) \\
+Weighing & window; filters; min speed & 1\,s; 6\,Hz; 0.05\,rad/s & \texttt{calibrated\_load.CalibratedAnalytic} \\
+Reach & $D_{\lim}$; $\phi_{\min}$; filter & 0.06\,m; 0.3\,rad; 8\,rad/s & \texttt{extra\_reach.phi\_max}, \texttt{PostureMotion} \\
+Arm damping & $\zeta$; $\bm K$ & 0.8007; (6, 6, 3, 1)\,N\,m/rad & \texttt{armature\_damping.ArmDampEnv} \\
+Allocation & rotor range; $c_\tau$; max $\lvert M_z\rvert$ & [0, 10]\,N; 0.016\,m; 0.32\,N\,m & \texttt{real\_sim.allocate} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Established techniques versus integration.} Geometric SE(3) control, momentum observers, critically damped servo gains and
+reference governors are established. The application-specific elements are their combination for unknown-payload transport: the
+temporary mass prior across the grasp transient, the CoM-limited reach, the acceleration limit applied only while carrying, the
+wind-aware heading that turns the CoM offset upwind, and the heading governor.
+
+% Cups_Y1106

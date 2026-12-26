@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "AEGIS: Payload-Aware Aerial Manipulation in Wind"
+type: software
+authors:
+  - family-names: Sukumar
+    given-names: Ashish
+  - family-names: Gajera
+    given-names: Sahil
+date-released: 2026-12-11
+license: MIT
+repository-code: "https://github.com/Yami1106/AEGIS"
+keywords:
+  - aerial manipulation
+  - quadrotor
+  - payload transport
+  - disturbance rejection
+  - adaptive control
+  - MuJoCo
+preferred-citation:
+  type: report
+  title: "AEGIS: Payload-Aware Aerial Manipulation in Wind"
+  authors:
+    - family-names: Sukumar
+      given-names: Ashish
+    - family-names: Gajera
+      given-names: Sahil
+  institution:
+    name: "Worcester Polytechnic Institute"
+  notes: "RBE 594 Capstone Project Report"
+  year: 2026
+  month: 12
+# Cups_Y1106

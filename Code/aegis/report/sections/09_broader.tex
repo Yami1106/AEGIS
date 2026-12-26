@@ -1,0 +1,64 @@
+\section{Broader Controller Evaluation}\label{sec:broader}
+
+The evaluations in this section tested \vfour{}, \emph{not} \aegis{}; they bound the generality of the claims.
+
+\subsection{Addendum J: broader transport conditions}
+Addendum J used lighter and heavier parcels (0.075--0.475\,kg), offset parcels, two zigzag paths and two wind conditions (gusts $\times2$,
+or a 2\,m/s crosswind with gusts $\times1$), 800 missions per configuration, 20 seed clusters, with NMPC re-tuned for tracking
+(\tabref{tab:j}).
+\begin{itemize}
+\item \textbf{HJ1:} \vfour{} beat complete-system NMPC tracking: 609 vs 544, $+8.1$\pp{} [$+2.8$, $+13.4$], Holm $p = 0.0039$.
+\item \textbf{HJ1b:} against NMPC tracking with shared mass handling, 609 vs 614: $-0.6$\pp{} [$-5.9$, $+4.6$], Holm $p = 0.62$. Superiority is
+\textbf{not established}; this is inconclusive, not evidence of equivalence. NMPC (B) exceeded the payload threshold far less often on
+completed missions (40 vs 110) while tracking much worse (32.1 vs 12.7\,cm median RMSE).
+\item \textbf{HJ1c:} \vfour{} beat complete-system INDI, L1, Neural-Fly and PID+I by $+18.9$ to $+37.6$\pp{}.
+\item \textbf{HJ3:} the shared mass handling improved NMPC ($+8.8$\pp{}) and INDI ($+4.1$\pp{}), not L1, Neural-Fly or PID+I.
+\item \textbf{Per mass (descriptive):} the advantage over NMPC (B) appears only at 0.375--0.475\,kg; at 0.075\,kg NMPC (B) delivered more
+(132 vs 108 of 160).
+\item \textbf{Subsets (descriptive):} under torque, motor-error, combined and doubled-noise conditions \vfour{} delivered 110--130 of 200
+against 52--86 for L1 and INDI. With an added 20\,ms actuation latency \emph{every} configuration delivered 0 of 200: all exceeded the payload
+threshold within about 0.4--1.1\,s of the grasp.
+\end{itemize}
+
+\begin{table}[h]
+\centering\small
+\caption{Addendum J core (800 missions per configuration, \vfour{}).}
+\label{tab:j}
+\begin{tabular}{lrrrr}
+\toprule
+Configuration & Delivered & Completed & Exceeded & RMSE completed (cm) \\
+\midrule
+\vfour{} & 609 & 719 & 110 & 12.7 \\
+NMPC tracking (A, complete) & 544 & 650 & 106 & 32.1 \\
+NMPC tracking (B, shared) & 614 & 654 & 40 & 32.1 \\
+INDI / L1 / Neural-Fly / PID+I (A) & 450 / 454 / 458 / 308 & -- & -- & 22.3--26.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{AdaptiveQuadBench}
+AdaptiveQuadBench \citep{zhang2025aqb} evaluates general quadrotor controllers in RotorPy \citep{folk2023rotorpy}. We evaluated a port of
+the \vfour{} flight controller (no arm, parcel, reach, weighing, damping or wind heading; plain inverse allocation instead of the
+yaw-last allocator) against eight published controllers on 21 experiment--trajectory cells of 100 trials, disturbance-tolerance sweeps
+(50 trials per level) and the benchmark's delay-margin test, on the original seed 42 and the held-out seed 2026.
+\begin{itemize}
+\item \textbf{Ranking:} the V4 port ranked \textbf{sixth of nine} on both seeds (mean rank 5.19 and 5.29); adaptive INDI ranked first (2.19),
+followed by L1-MPC, MPC, L1-geometric and Extreme Adaptation (\figref{fig:aqb}).
+\item \textbf{Strengths:} wind ($>10$\,m/s at the 1\,m rule, shared with five other controllers) and external force (beyond 8\,N at the 5\,m rule, 4\,N at the 1\,m rule, the
+highest at that rule), and the largest delay margin (0.06\,s, tied with the geometric controller).
+\item \textbf{Weaknesses:} rotor-efficiency loss (0.2 at the 1\,m rule vs $>0.6$ for the best), torque disturbances (0.1\,N\,m) and model
+uncertainty (never 90\,\%).
+\end{itemize}
+The benchmark's delay margin (a pure delay added to a hovering or tracking controller until it fails) is a different quantity from the
+transport latency subset, which adds 20\,ms of actuation latency during a grasp-and-carry mission.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.49\linewidth]{fig20_aqb_ranking}\hfill
+\includegraphics[width=0.49\linewidth]{fig21_aqb_disturbances}
+\caption{AdaptiveQuadBench (independent, third-party): mean rank on both seeds (left) and disturbance tolerance on seed 2026 (right).
+The benchmark evaluated the V4 port, never \aegis{}.}
+\label{fig:aqb}
+\end{figure}
+
+% Cups_Y1106

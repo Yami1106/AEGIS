@@ -1,0 +1,12 @@
+horizon_ms,estimator,mae_g,p90_g,unseen_masses_g,unseen_wind_types_g,interval90_coverage,n_missions,seeds,source
+50,prior 0.3 kg,136,250,100,136,,880,3000-3009,Plots/benchmark/grasp_ml.md
+50,existing analytic weighing (value at h),300,500,300,300,,880,3000-3009,Plots/benchmark/grasp_ml.md
+50,conventional vertical dynamics (calibrated),33,64,34,32,,880,3000-3009,Plots/benchmark/grasp_ml.md
+50,ridge regression,28,58,27,27,91 %,880,3000-3009,Plots/benchmark/grasp_ml.md
+50,MLP 2x64 5-net ensemble,32,61,30,31,54 %,880,3000-3009,Plots/benchmark/grasp_ml.md
+100,prior 0.3 kg,136,250,100,136,,880,3000-3009,Plots/benchmark/grasp_ml.md
+100,conventional vertical dynamics (calibrated),24,50,23,23,,880,3000-3009,Plots/benchmark/grasp_ml.md
+100,ridge regression,17,36,15,17,95 %,880,3000-3009,Plots/benchmark/grasp_ml.md
+100,MLP 2x64 5-net ensemble,21,46,18,21,66 %,880,3000-3009,Plots/benchmark/grasp_ml.md
+300,ridge regression,9,19,9,8,95 %,880,3000-3009,Plots/benchmark/grasp_ml.md
+300,MLP 2x64 5-net ensemble,19,40,16,18,86 %,880,3000-3009,Plots/benchmark/grasp_ml.md

@@ -1,0 +1,46 @@
+\section{Learning-Assisted Payload Mass Estimation}\label{sec:mass}
+
+This is a separate investigation: \aegis{} does not use a learned model; it uses the fixed 0.3\,kg prior followed by the physics-based
+weighing \eqref{eq:weigh}. The question is whether a learned correction can estimate the parcel mass faster after the grasp.
+
+\subsection{Formulation}
+\paragraph{Physics baseline.} From the vertical momentum balance across the grasp, with the change $\Delta F$ of the commanded body-$z$ thrust
+relative to the 0.1\,s before the grasp and the vertical acceleration $a_z$ (least-squares slope of the velocity estimate over the window),
+$\tilde m = (\Delta F - M_r\Delta a_z)/(g + a_z)$, mapped to kilograms by a linear calibration fitted on the training missions.
+
+\paragraph{Residual ridge.} Twenty-eight onboard signals (joint angles, rates, torque readings and references; gyro; velocity; gravity
+direction; thrust and body moments), referenced to their mean over the 0.1\,s before the grasp, are averaged in 10\,ms bins up to the
+horizon $h$ and concatenated with the pre-grasp baseline (308 features at $h = 100$\,ms). A ridge regression on [features, physics
+estimate] predicts the residual $m - \hat m_{\mathrm{phys}}$; $\lambda\in\{0.1, 1, 10, 100, 1000\}$ is chosen by five-fold
+leave-seed-group-out cross-validation, and the output is clipped to [0, 1]\,kg. One estimate costs about 0.15\,ms in Python (physics:
+0.05\,ms).
+
+\paragraph{Data separation.} Training: 3,360 missions on seeds 2000--2029 (masses 0.05--0.55\,kg, gusts $\times1$/$\times2$, four initial
+priors), frozen and fingerprinted before the final evaluation. Model selection used seeds 3000--3009. The independent split (Addendum J,
+HJ4) is seeds 4000--4009: 3,200 short grasp flights, ten masses 0.075--0.525\,kg, four wind conditions and four priors. As registered, the
+calibration of both estimators is pooled over the four priors.
+
+\subsection{Results}
+On the independent split the residual ridge reduced the mean absolute error from 95.4 to 30.3\,g at 50\,ms ($-65.2$\,g [$-70.9$, $-59.5$])
+and from 63.3 to 22.3\,g at 100\,ms ($-41.0$\,g [$-44.8$, $-37.1$]); both Holm-adjusted exact sign-flip $p = 0.002$ (\figref{fig:mass}).
+\textbf{Caveat:} the pooled calibration penalizes the physics estimate, whose transient depends on the initial prior. With a per-prior
+calibration (development selection set) the physics error is 33--37\,g at 50\,ms and the residual ridge gains only 5--8\,g. The learned
+model also generalised poorly to actuation latency and outward offsets when used directly in flight (development).
+
+\subsection{Downstream integration: a negative result}
+No integration of the rapid estimate into the controller beat the fixed prior rule on 2,240 development missions: 1963 delivered with the
+prior, 1749 with the residual ridge and 1727 with the physics estimate. A mass-use study showed why: the payload-aware reach must not react
+to an early estimate (true mass with the reach held at the 0.3\,kg pose: 474 of 560 light-parcel missions delivered; true mass used
+everywhere: 126), and the prior's delay of the reach-out, together with grasp-instant compensation of a medium parcel, is what protects
+the payload. Accurate early mass is therefore not the bottleneck for transportation in this system.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.49\linewidth]{fig22_mass_estimation_vs_time}\hfill
+\includegraphics[width=0.49\linewidth]{fig23_mass_estimation_conventional_vs_learned}
+\caption{Rapid mass estimation. Left: error vs time after the grasp (development lines, independent J markers). Right: registered HJ4
+accuracy and the development downstream result.}
+\label{fig:mass}
+\end{figure}
+
+% Cups_Y1106

@@ -1,0 +1,50 @@
+{
+ "Ours (wind-aware + arm damping)": {
+  "old": 25,
+  "floor": 22,
+  "strict": 19,
+  "delivered": 7
+ },
+ "Ours told the true wind and mass": {
+  "old": 25,
+  "floor": 23,
+  "strict": 20,
+  "delivered": 14
+ },
+ "L1, no arm damping (as on the slide)": {
+  "old": 16,
+  "floor": 15,
+  "strict": 10,
+  "delivered": 4
+ },
+ "INDI, no arm damping (as on the slide)": {
+  "old": 16,
+  "floor": 13,
+  "strict": 8,
+  "delivered": 2
+ },
+ "PID + I, no arm damping (as on the slide)": {
+  "old": 14,
+  "floor": 11,
+  "strict": 9,
+  "delivered": 3
+ },
+ "L1 + the same arm damping": {
+  "old": 18,
+  "floor": 16,
+  "strict": 11,
+  "delivered": null
+ },
+ "INDI + the same arm damping": {
+  "old": 13,
+  "floor": 12,
+  "strict": 10,
+  "delivered": null
+ },
+ "PID + I + the same arm damping": {
+  "old": 17,
+  "floor": 15,
+  "strict": 9,
+  "delivered": null
+ }
+}

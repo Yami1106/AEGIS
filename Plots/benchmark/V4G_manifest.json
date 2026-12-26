@@ -1,0 +1,197 @@
+{
+ "frozen_v4_commit": "a5c377de71d827a7b529168e3c6be208de02d012",
+ "interpreter": "C:\\Users\\Yami\\genesis_env\\Scripts\\python.exe",
+ "python": "3.10.8",
+ "numpy": "2.1.2",
+ "mujoco": "3.3.5",
+ "definition": "method 'ours' (harness._ours: ArmDampEnv 'damp' variant), config.json settings['ours'], experiments.V4_PERT + handling prior03_w; harness wind_heading replaced by v4i_hooks wind_heading_r with governor_deg 60",
+ "config_settings_ours": {
+  "k_obs": 2.8827,
+  "wn_gust": 8.8835,
+  "gust_full": 0.0324,
+  "zeta": 0.8007
+ },
+ "pert": {
+  "wind_heading": true,
+  "yaw_ti": 0.5,
+  "acc_cap": 3.9240000000000004,
+  "att_wn": 8.8835,
+  "cmd_tau": 0.0,
+  "pos_ki": 4.0,
+  "cap_task": true,
+  "handling": {
+   "probe": 0.0,
+   "adapt_mass": false,
+   "adapt_model": false,
+   "wrist": 0.6,
+   "prior": 0.3
+  }
+ },
+ "class_mro": [
+  "ArmDampEnv",
+  "WindAwareEnv",
+  "PayloadAwareEnv",
+  "ReachEnv",
+  "CalibLoadEnv",
+  "RealLoadEnv",
+  "LoadEnv",
+  "AMEnv",
+  "object"
+ ],
+ "runtime": {
+  "dt": 0.002,
+  "control_rate_hz": 500.0,
+  "est_delay_s": 0.01,
+  "est_buffer_len": 6,
+  "mass_update_rate_hz": 10.0,
+  "mocap_hz": 100.0,
+  "WN_X": 2.2,
+  "ZETA_X": 0.9,
+  "ZETA_R": 0.8,
+  "WN_ATT_class": 10.0,
+  "YAW_SCALE": 0.3,
+  "WN_ATT_now": 8.8835,
+  "wn_now": 8.8835,
+  "arm_zeta": 0.8007,
+  "ARM_KP": [
+   6.0,
+   6.0,
+   3.0,
+   1.0
+  ],
+  "ARM_KD_base": [
+   0.15,
+   0.15,
+   0.06,
+   0.01
+  ],
+  "ARM_KD_now": [
+   0.15,
+   0.9117189376570478,
+   0.35712141309244205,
+   0.11640977438785798
+  ],
+  "K_OBS": 2.8827,
+  "observer_clip_N": 8.851322132211193,
+  "WN_GUST": 8.8835,
+  "GUST_FULL": 0.0324,
+  "acc_cap_mps2": 3.9240000000000004,
+  "cap_task": true,
+  "pos_ki": 4.0,
+  "pos_i_max": 2.943,
+  "pos_e_max": 0.5,
+  "yaw_ti": 0.5,
+  "yaw_i_max_rad_s": 0.5,
+  "wind_heading": {
+   "tau": 1.0,
+   "thr_weight_frac": 0.06,
+   "rate_deg_s": 45.0
+  },
+  "att_wn_target": 8.8835,
+  "att_wn_clip": [
+   4.0,
+   12.0
+  ],
+  "use_ff_flag_after_cap": false,
+  "posture_class": "PostureMotion",
+  "posture_W_rad_s": 8.0,
+  "posture_docstring_says": "4 rad/s (stale)",
+  "T_GRAB": 5.0,
+  "T_MEASURE": 0.6,
+  "D_LIM": 0.06,
+  "PHI_MIN": 0.3,
+  "M_DESIGN": 0.5,
+  "phi_max": {
+   "0.0": 1.5707963267948966,
+   "0.1": 1.3335974601017089,
+   "0.3": 0.7232415000319696,
+   "0.5": 0.5550155566451853
+  },
+  "prior_kg": 0.3,
+  "prior_window": [
+   5.0,
+   5.6
+  ],
+  "wrist_carry_rad": 0.6,
+  "wrist_ramp_s": 0.35,
+  "mass_handover_in_observer": false,
+  "m_hat_at_5p7": 0.28455089341716444,
+  "F_ROTOR_MAX": 10.0,
+  "TAU_MOTOR": 0.035,
+  "C_TAU": 0.016,
+  "yaw_moment_max_Nm": 0.32,
+  "SERVO_TAU": 3.0,
+  "SERVO_SPEED": 10.0,
+  "armature": 0.005,
+  "kT_hat": 1.0214431552166912,
+  "kT_hat_used_in_control": false,
+  "omega_d_passed_to_SE3": false
+ },
+ "scoring": {
+  "rule": "score.delivered(L, floor_t, blew_up, dist=1.0): completed (tilt <= 100 deg, <= 1 m from the path, no floor contact, no blow-up, to 20 s) and the payload acceleration threshold 0.5 g never exceeded for 50 ms (100 Hz log, second difference of the hand centre of mass over 10 ms)",
+  "duration_s": 20.0,
+  "tracking": "RMS distance CoM - path from 2 s",
+  "initial": "CoM on the path start, arm straight forward (ARM_POSE), rotors at the commanded hover thrust, empty gripper; parcel attached at 5.0 s at the end effector (payload_com offsets in 'combined')"
+ },
+ "canonical_pert": {
+  "yaw_ti": 0.5,
+  "acc_cap": 3.9240000000000004,
+  "att_wn": 8.8835,
+  "cmd_tau": 0.0,
+  "pos_ki": 4.0,
+  "cap_task": true,
+  "handling": {
+   "probe": 0.0,
+   "adapt_mass": false,
+   "adapt_model": false,
+   "wrist": 0.6,
+   "prior": 0.3
+  },
+  "v4i": {
+   "wind_heading_r": {
+    "governor_deg": 60.0
+   }
+  }
+ },
+ "verifier": "v4i_manifest.verify(pert) accepts exactly this difference; addk_design.verify_whgov(job)",
+ "name": "V4-G",
+ "meaning": "canonical frozen V4 with gradual heading recovery (implementation name wh_gov); a separate candidate, never merged into canonical V4",
+ "derived_from": {
+  "manifest": "addendum_J_v4_manifest.json",
+  "sha256_lf": "b3b18fad30e97e09e28d764969399edccd6b934e2bc5b72f8d1140e8a89176cb"
+ },
+ "difference": {
+  "removed": {
+   "wind_heading": true
+  },
+  "added": {
+   "v4i": {
+    "wind_heading_r": {
+     "governor_deg": 60.0
+    }
+   }
+  },
+  "hook": "v4i_hooks._attach_wind_heading (exact replica of harness._wind_heading plus the governor option)",
+  "frozen_hook_options": {
+   "tau": 1.0,
+   "thr": 0.06,
+   "rate_deg_s": 45.0,
+   "hold": false,
+   "hyst": 1.0,
+   "governor_deg": 60.0
+  },
+  "rule": "target = wrap(psi + clip(wrap(target - psi), -60 deg, +60 deg)) after the wind-aware target is computed; the 45 deg/s rate limit then applies as before; inputs: estimated attitude and observer force only"
+ },
+ "code": {
+  "frozen_v4_commit": "a5c377de71d827a7b529168e3c6be208de02d012",
+  "v4i_hooks_blob": "8e4f29c84247c360e4fcc99557067068706b8793",
+  "harness_blob": "7e04fc12499826f1457ccf4dbb00c375dc721c44",
+  "selected_by": "pert key v4i (default off)"
+ },
+ "evidence": {
+  "first_test": "failed criterion A1 (271 vs 259; bootstrap lower bound -0.9 pp) - verdict unchanged",
+  "replication": "passed every pre-registered criterion (+6.04 pp; one-sided 5th percentile +4.44 pp), protocol b6a448a",
+  "sanity": "Plots/envelope/addendum_K9_sanity.json (4 development flights, all bit-identical)"
+ },
+ "k9_jobs_checked": 1600
+}

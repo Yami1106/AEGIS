@@ -1,0 +1,358 @@
+{
+ "checks": [
+  {
+   "claim": "AEGIS delivered",
+   "expected": "1201",
+   "found": {
+    "report": true,
+    "slides": true,
+    "executive_summary": true,
+    "claims_table": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "canonical V4 delivered (K)",
+   "expected": "1104",
+   "found": {
+    "report": true,
+    "slides": true,
+    "executive_summary": true,
+    "claims_table": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "L1 delivered (K)",
+   "expected": "886",
+   "found": {
+    "report": true,
+    "slides": true,
+    "executive_summary": true,
+    "claims_table": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "NMPC+shared delivered (K)",
+   "expected": "998",
+   "found": {
+    "report": true,
+    "slides": true,
+    "executive_summary": true,
+    "claims_table": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "AEGIS vs L1 effect",
+   "expected": "+19.7 pp",
+   "found": {
+    "report": true,
+    "slides": true,
+    "executive_summary": true,
+    "claims_table": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "AEGIS vs L1 CI",
+   "expected": "[+17.3, +22.1]",
+   "found": {
+    "report": true,
+    "slides": true,
+    "executive_summary": true,
+    "claims_table": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "AEGIS vs NMPC+shared effect",
+   "expected": "+12.7 pp",
+   "found": {
+    "report": true,
+    "slides": true,
+    "executive_summary": true,
+    "claims_table": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "AEGIS vs NMPC+shared CI",
+   "expected": "[+10.4, +15.1]",
+   "found": {
+    "report": true,
+    "slides": true,
+    "executive_summary": true,
+    "claims_table": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "AEGIS vs V4 effect",
+   "expected": "+6.1 pp",
+   "found": {
+    "report": true,
+    "slides": true,
+    "executive_summary": true,
+    "recommendation": true,
+    "claims_table": true,
+    "defense": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "AEGIS vs V4 CI",
+   "expected": "[+4.8, +7.4]",
+   "found": {
+    "report": true,
+    "slides": true,
+    "executive_summary": true,
+    "recommendation": true,
+    "claims_table": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "AEGIS vs V4 discordant",
+   "expected": "109",
+   "found": {
+    "report": true,
+    "slides": true,
+    "defense": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "completion regression CI",
+   "expected": "[+4.3, +6.8]",
+   "found": {
+    "report": true,
+    "slides": true,
+    "recommendation": true,
+    "claims_table": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "exceedance regression CI",
+   "expected": "[-1.8, +0.8]",
+   "found": {
+    "report": true,
+    "slides": true,
+    "recommendation": true,
+    "claims_table": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "V4 vs L1 (HK-A)",
+   "expected": "+13.6 pp",
+   "found": {
+    "report": true,
+    "claims_table": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "V4 vs NMPC+shared (HK-B)",
+   "expected": "+6.6 pp",
+   "found": {
+    "report": true,
+    "claims_table": true,
+    "defense": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "HK-B CI",
+   "expected": "[+4.5, +8.8]",
+   "found": {
+    "report": true,
+    "claims_table": true,
+    "slides": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "AEGIS w90",
+   "expected": "2.75",
+   "found": {
+    "report": true,
+    "slides": true,
+    "executive_summary": true,
+    "claims_table": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "AEGIS w90 CI",
+   "expected": "[2.64, 2.86]",
+   "found": {
+    "report": true,
+    "slides": true,
+    "executive_summary": true,
+    "claims_table": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "AEGIS w95",
+   "expected": "2.34",
+   "found": {
+    "report": true,
+    "slides": true,
+    "executive_summary": true,
+    "claims_table": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "V4 w90",
+   "expected": "2.51",
+   "found": {
+    "report": true,
+    "slides": true,
+    "executive_summary": true,
+    "claims_table": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "AEGIS completed (descriptive)",
+   "expected": "1441",
+   "found": {
+    "report": true,
+    "defense": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "J HJ1b effect",
+   "expected": "-0.6 pp",
+   "found": {
+    "report": true,
+    "slides": true,
+    "executive_summary": true,
+    "recommendation": true,
+    "claims_table": true,
+    "defense": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "J HJ1b CI",
+   "expected": "[-5.9, +4.6]",
+   "found": {
+    "report": true,
+    "slides": true,
+    "executive_summary": true,
+    "recommendation": true,
+    "claims_table": true,
+    "defense": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "J HJ1 effect",
+   "expected": "+8.1 pp",
+   "found": {
+    "report": true,
+    "claims_table": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "J V4 delivered",
+   "expected": "609",
+   "found": {
+    "report": true,
+    "claims_table": true,
+    "defense": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "J NMPC(B) delivered",
+   "expected": "614",
+   "found": {
+    "report": true,
+    "claims_table": true,
+    "defense": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "HJ4 ridge 50 ms",
+   "expected": "30.3",
+   "found": {
+    "report": true,
+    "claims_table": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "HJ4 physics 50 ms",
+   "expected": "95.4",
+   "found": {
+    "report": true,
+    "claims_table": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "AQB V4 port rank s2026",
+   "expected": "5.29",
+   "found": {
+    "report": true,
+    "slides": true
+   },
+   "ok": true
+  },
+  {
+   "claim": "lat20 0 of 200",
+   "expected": "0 of 200",
+   "found": {
+    "report": true,
+    "slides": true,
+    "defense": true,
+    "recommendation": true
+   },
+   "ok": true
+  }
+ ],
+ "review": [
+  {
+   "doc": "report",
+   "rule": "unnegated hardware / deployment / universality",
+   "text": "40 g limit holds the command (a payload-protection trade), cases where the wind's yaw moment exceeded the available rotor yaw room (hardware-limited), and unclear cases (\\secref{sec:heading})."
+  },
+  {
+   "doc": "report",
+   "rule": "unnegated hardware / deployment / universality",
+   "text": "\\paragraph{Control versus hardware limits."
+  },
+  {
+   "doc": "report",
+   "rule": "unnegated hardware / deployment / universality",
+   "text": "} Feasible-demand heading losses and the grasp transient are control-related; failures where the wind's yaw moment exceeds the rotor yaw room, and the strongest-gust cells, are hardware-related (rotor-drag yaw authority)"
+  },
+  {
+   "doc": "report",
+   "rule": "unnegated hardware / deployment / universality",
+   "text": "\\item \\textbf{Hardware transfer."
+  },
+  {
+   "doc": "slides",
+   "rule": "AQB attributed to AEGIS?",
+   "text": "B8 AdaptiveQuadBench: disturbance tolerance THIRD-PARTY AEGIS | Payload-aware flight control for aerial transportation | RBE 594 | Backup 29 Seed 2026 tolerance grid (1 m rule)."
+  },
+  {
+   "doc": "defense",
+   "rule": "unnegated hardware / deployment / universality",
+   "text": "- **Hardware validation."
+  }
+ ],
+ "n_ok": 30,
+ "n": 30
+}

@@ -1,0 +1,65 @@
+\section{Experimental Methodology}\label{sec:method}
+
+\subsection{Development and reserved evaluation}
+All design choices, including the heading governor and the 0.2--0.4\,kg strong-gust focus, were made on development seeds. The medium
+range was identified \emph{after} development results showed where the controller's advantage lay (light parcels gave ties, the
+heaviest parcels lost delivery); it was then tested on reserved seeds that had never been flown. Two protocols were registered with
+timestamps before any reserved-seed flight:
+\begin{itemize}
+\item \textbf{Addendum K} (registered Nov 30 2026, 09:24 EST): reserved seeds 24000--24799, the specialized transport claim, with the
+\aegis{} entry K9 as its own family.
+\item \textbf{Addendum J} with amendment J-A1: seeds 1600--1619 (broader transport) and 4000--4009 (mass-estimation split), plus
+AdaptiveQuadBench seed 2026.
+\end{itemize}
+Validity gates verified file completeness, manifest conformance of every \vfour{}/\aegis{} job, identical wind across configurations in
+every matched mission, and bit-identical re-flights of sampled jobs; all passed. The registered job lists hash to recorded SHA-256
+values. Seed ranges are disjoint from every previously flown seed (215,094 flight files scanned).
+
+\subsection{Configurations and fair tuning}
+\vfour{} is frozen (configuration manifest b3b18fad\dots); \aegis{} differs from it by exactly one runtime setting (manifest ed16b669\dots).
+Five competitor families were implemented in the same simulator with the same robot, sensors, limits and failure rule: NMPC with a
+disturbance observer (NMPC+DOB), INDI, $\mathcal L_1$, Neural-Fly and PID with integral action. Each was tuned for this application with
+the same budget as our controller had: 40 candidates (its frozen setting plus 39 scrambled-Sobol points), each scored on 60 development
+missions (seeds 340--349, line and zigzag, 0.2/0.3/0.4\,kg, gusts $\times2.5$), selected by deliveries, then median tracking error.
+\aegis{} and \vfour{} were not retuned.
+
+\paragraph{Complete-system and shared-component comparisons.} A \emph{complete-system} competitor flies with its own mission handling. A
+\emph{shared-component} competitor additionally receives our mission layer and mass handling (\texttt{prior03\_w}: the 0.3\,kg prior,
+weighing and carrying wrist). The shared comparison asks whether the advantage survives when competitors get the same mission-layer
+mechanisms, isolating the flight controller.
+
+\subsection{Missions and conditions}
+\textbf{Addendum K primary set:} 20 cells (gust levels $\times1.5$--$\times3$ $\times$ masses 0.20, 0.25, 0.30, 0.35, 0.40\,kg) $\times$ 40
+seeds $\times$ 2 paths = 1,600 matched missions for \vfour{}, L1 (tuned) and NMPC+DOB (tuned) + shared mass handling; the other eight
+configurations fly a balanced 800. Secondary sets: all configurations at gust level $\times1$ (S-x1) and disturbances at $\times2$ (S-dist).
+K flew 14,120 core flights plus 1,600 \aegis{} flights on the same missions. \textbf{Addendum J core:} 20 seeds $\times$ two zigzag
+paths (abrupt stop, smooth braking) $\times$ masses 0.075--0.475\,kg $\times$ centred or 5\,cm outward parcel $\times$ two winds (gusts
+$\times2$, or a 2\,m/s crosswind plus gusts $\times1$) = 800 missions per configuration; plus disturbance and sensor subsets and the
+mass-estimation split (15,600 flights in total).
+
+\subsection{Metrics}
+\emph{Delivered}: the mission completes (tilt $\le100^\circ$, no floor contact, no numerical blow-up), never departs more than 1\,m from
+the path, and the payload acceleration never exceeds 0.5\,g for 50\,ms. \emph{Completed}: the first two conditions. \emph{Threshold
+exceeded}: completed but not delivered. Tracking: RMSE from 2\,s to the end on completed missions, failure-inclusive medians (failures
+ranked worst) and RMSE up to failure. Energy proxy: $\int\sum_i T_i^{1.5}dt$ over the true rotor thrusts. Controller time: wall-clock
+per call of the Python implementation.
+
+\subsection{Cluster-aware inference}
+Missions that share a seed share a wind realisation, so the seed is the independent unit (800 clusters in K, 20 in the J core).
+\begin{itemize}
+\item \textbf{K, delivery:} the clustered McNemar test of \citet{durkalski2003clustered}, $Z = \sum_k d_k/\sqrt{\sum_k d_k^2}$ with $d_k$ the
+treatment-only minus comparator-only count in cluster $k$, one-sided; 95\,\% CIs from a seed-cluster percentile bootstrap (2,000
+resamples). The ordinary exact McNemar test is supplementary.
+\item \textbf{J:} exact sign-flip randomisation tests over the per-seed paired sums, with $t$ intervals.
+\item \textbf{Multiplicity:} Holm's procedure \citep{holm1979simple} within each pre-specified family (K F1: 2 primary comparators; S1: 8;
+\aegis{} F2: 1; F3: 2; F4: 8; J HJ1: 2; HJ1c: 4; HJ3: 5; HJ4: 2).
+\item \textbf{Claim rule:} a claim is supported only if the Holm-adjusted $p < 0.05$ \emph{and} the cluster CI lower bound is above zero;
+``meaningful'' additionally requires at least 5 percentage points. Tracking claims add non-inferiority margins of 5\pp{} on completion
+and on threshold exceedances.
+\item \textbf{\aegis{} recommendation rule (K9.5):} recommend \aegis{} only if its gain over \vfour{} is supported and both 5\pp{}
+non-inferiority checks (completion, exceedances) pass.
+\item \textbf{Envelope:} logistic regression of delivered on horizontal RMS wind, thresholds $w_p = (\operatorname{logit}p - b_0)/b_1$ with
+cluster-bootstrap CIs, reported as estimates only, never extrapolated beyond the tested range.
+\end{itemize}
+
+% Cups_Y1106

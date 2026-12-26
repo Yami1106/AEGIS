@@ -1,0 +1,22 @@
+[
+ {
+  "check": "disabled (replica, no governor) vs stored canonical V4",
+  "flight": "ours_V4_m300_w2_line_0.3kg_seed350.npz",
+  "identical": true
+ },
+ {
+  "check": "disabled (replica, no governor) vs stored canonical V4",
+  "flight": "ours_V4_m400_w3_zigzag_0.4kg_seed350.npz",
+  "identical": true
+ },
+ {
+  "check": "enabled (60 deg governor) vs archived replication wh_gov",
+  "flight": "ours_whgov_nominal_w2_line_0.3kg_seed360.npz",
+  "identical": true
+ },
+ {
+  "check": "enabled (60 deg governor) vs archived replication wh_gov",
+  "flight": "ours_whgov_nominal_w2_zigzag_0.4kg_seed361.npz",
+  "identical": true
+ }
+]
