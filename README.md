@@ -4,7 +4,7 @@
 **drone with a robotic arm** that picks up a parcel of **unknown weight**, carries it through **strong, gusty wind**, and places it
 on a target, without shaking the parcel too hard.
 
-**Authors:** [Ashish Sukumar](https://github.com/Yami1106) and Sahil Gajera
+**Authors:** [Ashish Sukumar](https://github.com/Yami1106) and [Sahil Gajera](https://github.com/sgajera12)
 **Advisor:** Prof. Andre Rosendo
 RBE 594 Capstone Project, Robotics Engineering, Worcester Polytechnic Institute, December 2026
 
